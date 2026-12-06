@@ -6,7 +6,7 @@ int main(void) {
     if (scanf("%d %d", &r, &c) != 2) return 1;
     for (int i = 0; i < r; i++)
         for (int j = 0; j < c; j++)
-            scanf("%d", &m[i][j]);
+            if (scanf("%d", &m[i][j]) != 1) return 1;
 
     for (int i = 0; i < c; i++) {
         for (int j = 0; j < r; j++)

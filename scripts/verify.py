@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 EXERCISES_DIR = ROOT / "exercises"
 CC = os.environ.get("CC", "gcc")
-CFLAGS = ["-std=c17", "-O1"]
+CFLAGS = ["-std=c17", "-O1", "-D_FORTIFY_SOURCE=2"]
 
 
 def normalize(text):

@@ -12,7 +12,7 @@ int main(void) {
     int n, arr[100];
     if (scanf("%d", &n) != 1) return 1;
     for (int i = 0; i < n; i++)
-        scanf("%d", &arr[i]);
+        if (scanf("%d", &arr[i]) != 1) return 1;
 
     int lo = 0, hi = 0;
     min_max(arr, n, &lo, &hi);

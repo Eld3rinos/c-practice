@@ -302,7 +302,7 @@ window.EXERCISES = [
       }
     ],
     "starter": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    int arr[100];\n    scanf(\"%d\", &n);\n    // Read n numbers into arr, then print them reversed\n\n    return 0;\n}\n",
-    "solution": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    int arr[100];\n    if (scanf(\"%d\", &n) != 1) return 1;\n    for (int i = 0; i < n; i++)\n        scanf(\"%d\", &arr[i]);\n    for (int i = n - 1; i >= 0; i--) {\n        printf(\"%d\", arr[i]);\n        printf(i > 0 ? \" \" : \"\\n\");\n    }\n    return 0;\n}\n"
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    int arr[100];\n    if (scanf(\"%d\", &n) != 1) return 1;\n    for (int i = 0; i < n; i++)\n        if (scanf(\"%d\", &arr[i]) != 1) return 1;\n    for (int i = n - 1; i >= 0; i--) {\n        printf(\"%d\", arr[i]);\n        printf(i > 0 ? \" \" : \"\\n\");\n    }\n    return 0;\n}\n"
   },
   {
     "id": "average",
@@ -330,7 +330,7 @@ window.EXERCISES = [
       }
     ],
     "starter": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n    // Read n numbers and print their average with 2 decimals\n\n    return 0;\n}\n",
-    "solution": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    long long sum = 0;\n    for (int i = 0; i < n; i++) {\n        int x;\n        scanf(\"%d\", &x);\n        sum += x;\n    }\n    printf(\"%.2f\\n\", (double)sum / n);\n    return 0;\n}\n"
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    long long sum = 0;\n    for (int i = 0; i < n; i++) {\n        int x;\n        if (scanf(\"%d\", &x) != 1) return 1;\n        sum += x;\n    }\n    printf(\"%.2f\\n\", (double)sum / n);\n    return 0;\n}\n"
   },
   {
     "id": "bubble-sort",
@@ -358,7 +358,7 @@ window.EXERCISES = [
       }
     ],
     "starter": "#include <stdio.h>\n\nvoid sort(int arr[], int n) {\n    // Sort arr in ascending order\n\n}\n\nint main(void) {\n    int n, arr[100];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++)\n        scanf(\"%d\", &arr[i]);\n\n    sort(arr, n);\n\n    for (int i = 0; i < n; i++)\n        printf(i ? \" %d\" : \"%d\", arr[i]);\n    printf(\"\\n\");\n    return 0;\n}\n",
-    "solution": "#include <stdio.h>\n\nvoid sort(int arr[], int n) {\n    for (int i = 0; i < n - 1; i++) {\n        for (int j = 0; j < n - 1 - i; j++) {\n            if (arr[j] > arr[j + 1]) {\n                int tmp = arr[j];\n                arr[j] = arr[j + 1];\n                arr[j + 1] = tmp;\n            }\n        }\n    }\n}\n\nint main(void) {\n    int n, arr[100];\n    if (scanf(\"%d\", &n) != 1) return 1;\n    for (int i = 0; i < n; i++)\n        scanf(\"%d\", &arr[i]);\n\n    sort(arr, n);\n\n    for (int i = 0; i < n; i++)\n        printf(i ? \" %d\" : \"%d\", arr[i]);\n    printf(\"\\n\");\n    return 0;\n}\n"
+    "solution": "#include <stdio.h>\n\nvoid sort(int arr[], int n) {\n    for (int i = 0; i < n - 1; i++) {\n        for (int j = 0; j < n - 1 - i; j++) {\n            if (arr[j] > arr[j + 1]) {\n                int tmp = arr[j];\n                arr[j] = arr[j + 1];\n                arr[j + 1] = tmp;\n            }\n        }\n    }\n}\n\nint main(void) {\n    int n, arr[100];\n    if (scanf(\"%d\", &n) != 1) return 1;\n    for (int i = 0; i < n; i++)\n        if (scanf(\"%d\", &arr[i]) != 1) return 1;\n\n    sort(arr, n);\n\n    for (int i = 0; i < n; i++)\n        printf(i ? \" %d\" : \"%d\", arr[i]);\n    printf(\"\\n\");\n    return 0;\n}\n"
   },
   {
     "id": "matrix-transpose",
@@ -386,7 +386,7 @@ window.EXERCISES = [
       }
     ],
     "starter": "#include <stdio.h>\n\nint main(void) {\n    int r, c;\n    int m[10][10];\n    scanf(\"%d %d\", &r, &c);\n    // Read the matrix, then print its transpose\n\n    return 0;\n}\n",
-    "solution": "#include <stdio.h>\n\nint main(void) {\n    int r, c;\n    int m[10][10];\n    if (scanf(\"%d %d\", &r, &c) != 2) return 1;\n    for (int i = 0; i < r; i++)\n        for (int j = 0; j < c; j++)\n            scanf(\"%d\", &m[i][j]);\n\n    for (int i = 0; i < c; i++) {\n        for (int j = 0; j < r; j++)\n            printf(j ? \" %d\" : \"%d\", m[j][i]);\n        printf(\"\\n\");\n    }\n    return 0;\n}\n"
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    int r, c;\n    int m[10][10];\n    if (scanf(\"%d %d\", &r, &c) != 2) return 1;\n    for (int i = 0; i < r; i++)\n        for (int j = 0; j < c; j++)\n            if (scanf(\"%d\", &m[i][j]) != 1) return 1;\n\n    for (int i = 0; i < c; i++) {\n        for (int j = 0; j < r; j++)\n            printf(j ? \" %d\" : \"%d\", m[j][i]);\n        printf(\"\\n\");\n    }\n    return 0;\n}\n"
   },
   {
     "id": "string-length",
@@ -582,7 +582,7 @@ window.EXERCISES = [
       }
     ],
     "starter": "#include <stdio.h>\n\nvoid min_max(const int *arr, int n, int *min, int *max) {\n    // Find the smallest and largest elements\n\n}\n\nint main(void) {\n    int n, arr[100];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++)\n        scanf(\"%d\", &arr[i]);\n\n    int lo = 0, hi = 0;\n    min_max(arr, n, &lo, &hi);\n    printf(\"%d %d\\n\", lo, hi);\n    return 0;\n}\n",
-    "solution": "#include <stdio.h>\n\nvoid min_max(const int *arr, int n, int *min, int *max) {\n    *min = *max = arr[0];\n    for (int i = 1; i < n; i++) {\n        if (arr[i] < *min) *min = arr[i];\n        if (arr[i] > *max) *max = arr[i];\n    }\n}\n\nint main(void) {\n    int n, arr[100];\n    if (scanf(\"%d\", &n) != 1) return 1;\n    for (int i = 0; i < n; i++)\n        scanf(\"%d\", &arr[i]);\n\n    int lo = 0, hi = 0;\n    min_max(arr, n, &lo, &hi);\n    printf(\"%d %d\\n\", lo, hi);\n    return 0;\n}\n"
+    "solution": "#include <stdio.h>\n\nvoid min_max(const int *arr, int n, int *min, int *max) {\n    *min = *max = arr[0];\n    for (int i = 1; i < n; i++) {\n        if (arr[i] < *min) *min = arr[i];\n        if (arr[i] > *max) *max = arr[i];\n    }\n}\n\nint main(void) {\n    int n, arr[100];\n    if (scanf(\"%d\", &n) != 1) return 1;\n    for (int i = 0; i < n; i++)\n        if (scanf(\"%d\", &arr[i]) != 1) return 1;\n\n    int lo = 0, hi = 0;\n    min_max(arr, n, &lo, &hi);\n    printf(\"%d %d\\n\", lo, hi);\n    return 0;\n}\n"
   },
   {
     "id": "rectangle-struct",
@@ -630,7 +630,7 @@ window.EXERCISES = [
       }
     ],
     "starter": "#include <stdio.h>\n\n// Define struct Student here\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n    // Read n students and print the top one\n\n    return 0;\n}\n",
-    "solution": "#include <stdio.h>\n\nstruct Student {\n    char name[32];\n    int score;\n};\n\nint main(void) {\n    int n;\n    struct Student s[50];\n    if (scanf(\"%d\", &n) != 1) return 1;\n    for (int i = 0; i < n; i++)\n        scanf(\"%31s %d\", s[i].name, &s[i].score);\n\n    int best = 0;\n    for (int i = 1; i < n; i++)\n        if (s[i].score > s[best].score)\n            best = i;\n\n    printf(\"%s %d\\n\", s[best].name, s[best].score);\n    return 0;\n}\n"
+    "solution": "#include <stdio.h>\n\nstruct Student {\n    char name[32];\n    int score;\n};\n\nint main(void) {\n    int n;\n    struct Student s[50];\n    if (scanf(\"%d\", &n) != 1) return 1;\n    for (int i = 0; i < n; i++)\n        if (scanf(\"%31s %d\", s[i].name, &s[i].score) != 2) return 1;\n\n    int best = 0;\n    for (int i = 1; i < n; i++)\n        if (s[i].score > s[best].score)\n            best = i;\n\n    printf(\"%s %d\\n\", s[best].name, s[best].score);\n    return 0;\n}\n"
   },
   {
     "id": "dynamic-array",
@@ -658,6 +658,6 @@ window.EXERCISES = [
       }
     ],
     "starter": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n    // 1. malloc space for n ints\n    // 2. read the numbers and compute their sum\n    // 3. print the numbers greater than the average\n    // 4. free the memory\n\n    return 0;\n}\n",
-    "solution": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1 || n <= 0) return 1;\n\n    int *arr = malloc((size_t)n * sizeof *arr);\n    if (arr == NULL) return 1;\n\n    long long sum = 0;\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &arr[i]);\n        sum += arr[i];\n    }\n\n    int printed = 0;\n    for (int i = 0; i < n; i++) {\n        if ((long long)arr[i] * n > sum) {\n            printf(printed ? \" %d\" : \"%d\", arr[i]);\n            printed = 1;\n        }\n    }\n    printf(\"\\n\");\n\n    free(arr);\n    return 0;\n}\n"
+    "solution": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1 || n <= 0) return 1;\n\n    int *arr = malloc((size_t)n * sizeof *arr);\n    if (arr == NULL) return 1;\n\n    long long sum = 0;\n    for (int i = 0; i < n; i++) {\n        if (scanf(\"%d\", &arr[i]) != 1) {\n            free(arr);\n            return 1;\n        }\n        sum += arr[i];\n    }\n\n    int printed = 0;\n    for (int i = 0; i < n; i++) {\n        if ((long long)arr[i] * n > sum) {\n            printf(printed ? \" %d\" : \"%d\", arr[i]);\n            printed = 1;\n        }\n    }\n    printf(\"\\n\");\n\n    free(arr);\n    return 0;\n}\n"
   }
 ];

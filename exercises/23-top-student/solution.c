@@ -10,7 +10,7 @@ int main(void) {
     struct Student s[50];
     if (scanf("%d", &n) != 1) return 1;
     for (int i = 0; i < n; i++)
-        scanf("%31s %d", s[i].name, &s[i].score);
+        if (scanf("%31s %d", s[i].name, &s[i].score) != 2) return 1;
 
     int best = 0;
     for (int i = 1; i < n; i++)
