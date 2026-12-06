@@ -1,0 +1,29 @@
+{
+  "title": "Reverse a Number",
+  "topic": "Loops",
+  "difficulty": "medium",
+  "description": "<p>Read a non-negative integer (up to 2&nbsp;000&nbsp;000&nbsp;000) and print the number formed by its digits in reverse order. Leading zeros of the result disappear: <code>1200</code> becomes <code>21</code>.</p>\n<h4>Example</h4>\n<pre>Input:  1234\nOutput: 4321</pre>",
+  "hint": "Build the result digit by digit: <code>rev = rev * 10 + n % 10; n /= 10;</code>. The reversed value can be larger than an <code>int</code> can hold, so make <code>rev</code> a <code>long long</code>.",
+  "tests": [
+    {
+      "stdin": "1234\n",
+      "expected": "4321\n"
+    },
+    {
+      "stdin": "1200\n",
+      "expected": "21\n"
+    },
+    {
+      "stdin": "7\n",
+      "expected": "7\n"
+    },
+    {
+      "stdin": "0\n",
+      "expected": "0\n"
+    },
+    {
+      "stdin": "1000000003\n",
+      "expected": "3000000001\n"
+    }
+  ]
+}

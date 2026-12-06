@@ -1,0 +1,29 @@
+{
+  "title": "Celsius to Fahrenheit",
+  "topic": "Basics",
+  "difficulty": "easy",
+  "description": "<p>Read a temperature in degrees Celsius (it may have a fractional part) and print it in Fahrenheit with exactly one decimal place.</p>\n<p>The formula is <code>F = C &times; 9 / 5 + 32</code>.</p>\n<h4>Example</h4>\n<pre>Input:  36.6\nOutput: 97.9</pre>",
+  "hint": "Read a <code>double</code> with <code>%lf</code> and print with <code>%.1f</code>. Careful: <code>9 / 5</code> in C is integer division and equals <code>1</code>! Write <code>9.0 / 5</code> instead.",
+  "tests": [
+    {
+      "stdin": "100\n",
+      "expected": "212.0\n"
+    },
+    {
+      "stdin": "0\n",
+      "expected": "32.0\n"
+    },
+    {
+      "stdin": "-40\n",
+      "expected": "-40.0\n"
+    },
+    {
+      "stdin": "36.6\n",
+      "expected": "97.9\n"
+    },
+    {
+      "stdin": "21.5\n",
+      "expected": "70.7\n"
+    }
+  ]
+}

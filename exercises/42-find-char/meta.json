@@ -1,0 +1,25 @@
+{
+  "title": "Find a Character",
+  "topic": "Pointers",
+  "difficulty": "medium",
+  "description": "<p>Implement your own version of <code>strchr</code>:</p>\n<pre>const char *find_char(const char *s, char c);</pre>\n<p>It returns a pointer to the first occurrence of <code>c</code> in <code>s</code>, or <code>NULL</code> if there is none. Don't include <code>&lt;string.h&gt;</code>. <code>main</code> reads a word and a character, and uses your pointer to print the index (by pointer subtraction) and the rest of the word.</p>\n<h4>Example</h4>\n<pre>Input:  hello l\nOutput: found at index 2: llo</pre>",
+  "hint": "Loop while <code>*s != '\\0'</code>: if <code>*s == c</code> return <code>s</code>, otherwise <code>s++</code>. After the loop, return <code>NULL</code>.",
+  "tests": [
+    {
+      "stdin": "hello l\n",
+      "expected": "found at index 2: llo\n"
+    },
+    {
+      "stdin": "hello z\n",
+      "expected": "not found\n"
+    },
+    {
+      "stdin": "banana a\n",
+      "expected": "found at index 1: anana\n"
+    },
+    {
+      "stdin": "x x\n",
+      "expected": "found at index 0: x\n"
+    }
+  ]
+}

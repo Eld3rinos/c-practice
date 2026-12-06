@@ -1,0 +1,21 @@
+{
+  "title": "Join Two Words",
+  "topic": "Memory",
+  "difficulty": "medium",
+  "description": "<p>Implement</p>\n<pre>char *join(const char *a, const char *b);</pre>\n<p>which returns a <strong>newly allocated</strong> string containing <code>a</code>, a single space, and <code>b</code>. Allocate exactly as many bytes as needed (don't forget the <code>'\\0'</code>). <code>main</code> reads two words, prints the joined string and frees it.</p>\n<h4>Example</h4>\n<pre>Input:  hello world\nOutput: hello world</pre>",
+  "hint": "You need <code>strlen(a) + 1 + strlen(b) + 1</code> bytes. After <code>malloc</code>, build the result with <code>strcpy(r, a); strcat(r, \" \"); strcat(r, b);</code>, or copy the characters in a loop.",
+  "tests": [
+    {
+      "stdin": "hello world\n",
+      "expected": "hello world\n"
+    },
+    {
+      "stdin": "a b\n",
+      "expected": "a b\n"
+    },
+    {
+      "stdin": "C programming\n",
+      "expected": "C programming\n"
+    }
+  ]
+}

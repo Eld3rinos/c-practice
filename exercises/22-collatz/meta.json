@@ -1,0 +1,29 @@
+{
+  "title": "Collatz Steps",
+  "topic": "Functions",
+  "difficulty": "medium",
+  "description": "<p>Start with a positive integer <code>n</code>. If it's even, halve it; if it's odd, replace it with <code>3n + 1</code>. Repeat until you reach <code>1</code>. (Nobody has ever proved this always ends, but it does for every number ever tried!)</p>\n<p>Implement <code>int collatz_steps(long long n)</code> that returns how many steps it takes to reach 1. <code>main</code> reads <code>n</code> and prints the result.</p>\n<h4>Example</h4>\n<pre>Input:  6\nOutput: 8</pre>\n<p>(6 &rarr; 3 &rarr; 10 &rarr; 5 &rarr; 16 &rarr; 8 &rarr; 4 &rarr; 2 &rarr; 1)</p>",
+  "hint": "Loop <code>while (n != 1)</code>, applying the rule and counting. The parameter is <code>long long</code> because intermediate values can grow much larger than the start.",
+  "tests": [
+    {
+      "stdin": "1\n",
+      "expected": "0\n"
+    },
+    {
+      "stdin": "6\n",
+      "expected": "8\n"
+    },
+    {
+      "stdin": "7\n",
+      "expected": "16\n"
+    },
+    {
+      "stdin": "27\n",
+      "expected": "111\n"
+    },
+    {
+      "stdin": "97\n",
+      "expected": "118\n"
+    }
+  ]
+}

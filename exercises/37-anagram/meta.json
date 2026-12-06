@@ -1,0 +1,33 @@
+{
+  "title": "Anagrams",
+  "topic": "Strings",
+  "difficulty": "hard",
+  "description": "<p>Read two words made of lowercase letters (at most 100 characters each). Print <code>yes</code> if they are anagrams of each other (they use exactly the same letters the same number of times) and <code>no</code> otherwise.</p>\n<h4>Example</h4>\n<pre>Input:  listen silent\nOutput: yes</pre>",
+  "hint": "Count letters with <code>int count[26] = {0};</code>: add 1 for each letter of the first word (<code>count[c - 'a']++</code>) and subtract 1 for each letter of the second. They're anagrams exactly when every count ends at zero.",
+  "tests": [
+    {
+      "stdin": "listen silent\n",
+      "expected": "yes\n"
+    },
+    {
+      "stdin": "apple papel\n",
+      "expected": "yes\n"
+    },
+    {
+      "stdin": "rat car\n",
+      "expected": "no\n"
+    },
+    {
+      "stdin": "abc abcd\n",
+      "expected": "no\n"
+    },
+    {
+      "stdin": "a a\n",
+      "expected": "yes\n"
+    },
+    {
+      "stdin": "aab abb\n",
+      "expected": "no\n"
+    }
+  ]
+}

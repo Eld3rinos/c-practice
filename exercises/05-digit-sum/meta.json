@@ -1,0 +1,25 @@
+{
+  "title": "Digit Sum",
+  "topic": "Basics",
+  "difficulty": "easy",
+  "description": "<p>Read a three-digit positive integer and print the sum of its digits. Solve it with arithmetic only (no loops needed).</p>\n<h4>Example</h4>\n<pre>Input:  905\nOutput: 14</pre>",
+  "hint": "<code>n % 10</code> is the last digit, <code>n / 10 % 10</code> the middle one and <code>n / 100</code> the first.",
+  "tests": [
+    {
+      "stdin": "123\n",
+      "expected": "6\n"
+    },
+    {
+      "stdin": "905\n",
+      "expected": "14\n"
+    },
+    {
+      "stdin": "100\n",
+      "expected": "1\n"
+    },
+    {
+      "stdin": "999\n",
+      "expected": "27\n"
+    }
+  ]
+}

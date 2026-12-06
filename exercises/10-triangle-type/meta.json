@@ -1,0 +1,37 @@
+{
+  "title": "Triangle Type",
+  "topic": "Conditionals",
+  "difficulty": "medium",
+  "description": "<p>Read three integers: the side lengths of a triangle. Print:</p>\n<ul>\n<li><code>invalid</code> if they can't form a triangle: some side is not positive, or some side is greater than or equal to the sum of the other two;</li>\n<li>otherwise <code>equilateral</code> (all sides equal), <code>isosceles</code> (exactly two equal) or <code>scalene</code> (all different).</li>\n</ul>\n<h4>Example</h4>\n<pre>Input:  5 5 8\nOutput: isosceles</pre>",
+  "hint": "Do the validity check first. For the rest: if <code>a == b &amp;&amp; b == c</code> it's equilateral; else if any two are equal it's isosceles.",
+  "tests": [
+    {
+      "stdin": "3 3 3\n",
+      "expected": "equilateral\n"
+    },
+    {
+      "stdin": "3 4 5\n",
+      "expected": "scalene\n"
+    },
+    {
+      "stdin": "5 5 8\n",
+      "expected": "isosceles\n"
+    },
+    {
+      "stdin": "8 5 5\n",
+      "expected": "isosceles\n"
+    },
+    {
+      "stdin": "1 2 3\n",
+      "expected": "invalid\n"
+    },
+    {
+      "stdin": "2 9 2\n",
+      "expected": "invalid\n"
+    },
+    {
+      "stdin": "0 1 1\n",
+      "expected": "invalid\n"
+    }
+  ]
+}

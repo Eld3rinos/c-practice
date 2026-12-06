@@ -1,0 +1,29 @@
+{
+  "title": "Power Function",
+  "topic": "Functions",
+  "difficulty": "easy",
+  "description": "<p>Implement</p>\n<pre>long long power(int base, int exp);</pre>\n<p>which returns <code>base</code> raised to the non-negative power <code>exp</code>, without using <code>pow()</code>. <code>main</code> reads the two numbers and prints the result. All results fit in a <code>long long</code>.</p>\n<h4>Example</h4>\n<pre>Input:  2 10\nOutput: 1024</pre>",
+  "hint": "Start with <code>result = 1</code> and multiply by <code>base</code> <code>exp</code> times. Or recursively: <code>power(b, 0) = 1</code> and <code>power(b, e) = b * power(b, e - 1)</code>.",
+  "tests": [
+    {
+      "stdin": "2 10\n",
+      "expected": "1024\n"
+    },
+    {
+      "stdin": "5 0\n",
+      "expected": "1\n"
+    },
+    {
+      "stdin": "-3 3\n",
+      "expected": "-27\n"
+    },
+    {
+      "stdin": "7 1\n",
+      "expected": "7\n"
+    },
+    {
+      "stdin": "10 18\n",
+      "expected": "1000000000000000000\n"
+    }
+  ]
+}

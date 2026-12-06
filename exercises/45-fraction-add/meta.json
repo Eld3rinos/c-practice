@@ -1,0 +1,29 @@
+{
+  "title": "Adding Fractions",
+  "topic": "Structs",
+  "difficulty": "medium",
+  "description": "<p>Given</p>\n<pre>struct Fraction {\n    int num;   // numerator\n    int den;   // denominator, always positive\n};</pre>\n<p>implement <code>struct Fraction add(struct Fraction a, struct Fraction b)</code>, which returns the sum <strong>reduced to lowest terms</strong>. A zero result is written <code>0/1</code>. <code>main</code> reads two fractions like <code>1/2 1/3</code> and prints the result.</p>\n<h4>Example</h4>\n<pre>Input:  1/2 1/3\nOutput: 5/6</pre>",
+  "hint": "<code>a/b + c/d = (a&middot;d + c&middot;b) / (b&middot;d)</code>. Then divide the numerator and denominator by their greatest common divisor. Use the absolute value of the numerator when computing the gcd, since it can be negative.",
+  "tests": [
+    {
+      "stdin": "1/2 1/3\n",
+      "expected": "5/6\n"
+    },
+    {
+      "stdin": "1/4 1/4\n",
+      "expected": "1/2\n"
+    },
+    {
+      "stdin": "2/3 1/3\n",
+      "expected": "1/1\n"
+    },
+    {
+      "stdin": "-1/2 1/3\n",
+      "expected": "-1/6\n"
+    },
+    {
+      "stdin": "3/4 -3/4\n",
+      "expected": "0/1\n"
+    }
+  ]
+}

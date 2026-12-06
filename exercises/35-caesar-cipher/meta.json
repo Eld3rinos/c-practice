@@ -1,0 +1,25 @@
+{
+  "title": "Caesar Cipher",
+  "topic": "Strings",
+  "difficulty": "medium",
+  "description": "<p>The first line of input is a shift <code>k</code> (<code>0 &le; k &le; 25</code>); the second line is a message. Encrypt the message by shifting every letter <code>k</code> places forward in the alphabet, wrapping around from <code>z</code> to <code>a</code>. Keep upper and lower case; leave all other characters unchanged.</p>\n<h4>Example</h4>\n<pre>Input:  3\n        Hello, World!\nOutput: Khoor, Zruog!</pre>",
+  "hint": "For a lowercase letter: <code>'a' + (c - 'a' + k) % 26</code>. Do the same with <code>'A'</code> for uppercase. <code>islower</code> and <code>isupper</code> from <code>&lt;ctype.h&gt;</code> tell you which case you have.",
+  "tests": [
+    {
+      "stdin": "3\nHello, World!\n",
+      "expected": "Khoor, Zruog!\n"
+    },
+    {
+      "stdin": "1\nxyz XYZ\n",
+      "expected": "yza YZA\n"
+    },
+    {
+      "stdin": "13\nWhy did the chicken cross the road?\n",
+      "expected": "Jul qvq gur puvpxra pebff gur ebnq?\n"
+    },
+    {
+      "stdin": "0\nabc\n",
+      "expected": "abc\n"
+    }
+  ]
+}

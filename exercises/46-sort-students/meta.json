@@ -1,0 +1,25 @@
+{
+  "title": "Sorting Students",
+  "topic": "Structs",
+  "difficulty": "hard",
+  "description": "<p>The input starts with <code>n</code> (<code>1 &le; n &le; 50</code>), followed by <code>n</code> lines, each with a name (one word, at most 31 characters, starting with a capital letter) and a score.</p>\n<p>Print the students sorted by score from highest to lowest, one per line as <code>name score</code>. Students with the same score are ordered alphabetically by name.</p>\n<h4>Example</h4>\n<pre>Input:\n4\nCarl 90\nAlice 95\nBob 90\nDana 70\nOutput:\nAlice 95\nBob 90\nCarl 90\nDana 70</pre>",
+  "hint": "Store the students in an array of structs and sort it with any simple sort (e.g. bubble sort), swapping whole structs. Write a function <code>int comes_before(struct Student a, struct Student b)</code>: higher score first, and if the scores are equal, <code>strcmp(a.name, b.name) &lt; 0</code>.",
+  "tests": [
+    {
+      "stdin": "4\nCarl 90\nAlice 95\nBob 90\nDana 70\n",
+      "expected": "Alice 95\nBob 90\nCarl 90\nDana 70\n"
+    },
+    {
+      "stdin": "1\nSolo 42\n",
+      "expected": "Solo 42\n"
+    },
+    {
+      "stdin": "3\nZoe 50\nAmy 50\nMax 50\n",
+      "expected": "Amy 50\nMax 50\nZoe 50\n"
+    },
+    {
+      "stdin": "3\nAnn 1\nBen 2\nCid 3\n",
+      "expected": "Cid 3\nBen 2\nAnn 1\n"
+    }
+  ]
+}

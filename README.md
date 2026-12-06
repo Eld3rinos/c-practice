@@ -6,11 +6,11 @@ A small static website for learning C in the browser. Each topic starts with a *
 
 - A **learning path** of 9 topics: basics, conditionals, loops, functions, arrays, strings, pointers, structs and dynamic memory
 - **9 lessons**, one per topic, with runnable examples (▶ Run or open in the Playground), common mistakes, key takeaways and a short quiz
-- **24 exercises** with starter code, hints, reference solutions and tests
+- **49 exercises** (easy, medium and hard) with starter code, hints, reference solutions and tests
 - A code editor with C syntax highlighting; lines with errors and warnings are highlighted after you compile
 - **Run** with your own input, or **Submit** to check your code against every test
 - A free-form **Playground** for anything else
-- **Game system**: earn XP (more for hard exercises, with bonuses for first-try and hint-free solves), level up from *Hello Worlder* to *C Legend*, keep a daily 🔥 streak, and unlock 23 achievements. See your stats on the **Profile** page
+- **Game system**: earn XP (more for hard exercises, with bonuses for first-try and hint-free solves), level up from *Hello Worlder* to *C Legend*, keep a daily 🔥 streak, and unlock 26 achievements. See your stats on the **Profile** page
 - Your progress and code are saved in your browser's `localStorage` (no account, no backend)
 - Dark and light themes, and a layout that works on phones
 - Keyboard shortcuts: <kbd>Ctrl</kbd>+<kbd>Enter</kbd> runs, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd> submits
@@ -96,7 +96,7 @@ scripts/
    python3 scripts/verify.py    # needs gcc; checks every solution passes its tests
    ```
 
-   `verify.py` also checks that `starter.c` compiles and that `solution.c` compiles with `-Wall -Wextra -Werror`. CI runs both scripts on every push and pull request.
+   `verify.py` also checks that `starter.c` compiles but does *not* already pass the tests, and that `solution.c` compiles with `-Wall -Wextra -Werror`. CI runs both scripts on every push and pull request.
 
 ## Writing a lesson
 

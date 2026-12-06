@@ -1,0 +1,29 @@
+{
+  "title": "Count Digits",
+  "topic": "Loops",
+  "difficulty": "easy",
+  "description": "<p>Read an integer (it may be zero or negative) and print how many digits it has.</p>\n<h4>Example</h4>\n<pre>Input:  -907\nOutput: 3</pre>",
+  "hint": "Keep dividing by 10 until the number becomes 0, counting the steps. A <code>do ... while</code> loop handles <code>0</code> (one digit) automatically. Dividing a negative number by 10 also moves toward 0.",
+  "tests": [
+    {
+      "stdin": "12345\n",
+      "expected": "5\n"
+    },
+    {
+      "stdin": "0\n",
+      "expected": "1\n"
+    },
+    {
+      "stdin": "-907\n",
+      "expected": "3\n"
+    },
+    {
+      "stdin": "7\n",
+      "expected": "1\n"
+    },
+    {
+      "stdin": "1000000000\n",
+      "expected": "10\n"
+    }
+  ]
+}

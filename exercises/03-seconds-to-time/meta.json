@@ -1,0 +1,29 @@
+{
+  "title": "Seconds to Time",
+  "topic": "Basics",
+  "difficulty": "easy",
+  "description": "<p>Read a number of seconds <code>s</code> (<code>0 &le; s &lt; 360000</code>) and print it as <code>H:MM:SS</code>. Minutes and seconds always have two digits; hours don't need padding.</p>\n<h4>Example</h4>\n<pre>Input:  3725\nOutput: 1:02:05</pre>",
+  "hint": "An hour is 3600 seconds: <code>s / 3600</code> gives the hours, and <code>s % 3600</code> is what's left. <code>%02d</code> prints a number padded with zeros to two digits.",
+  "tests": [
+    {
+      "stdin": "3725\n",
+      "expected": "1:02:05\n"
+    },
+    {
+      "stdin": "0\n",
+      "expected": "0:00:00\n"
+    },
+    {
+      "stdin": "59\n",
+      "expected": "0:00:59\n"
+    },
+    {
+      "stdin": "86399\n",
+      "expected": "23:59:59\n"
+    },
+    {
+      "stdin": "359999\n",
+      "expected": "99:59:59\n"
+    }
+  ]
+}

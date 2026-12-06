@@ -1,0 +1,41 @@
+{
+  "title": "Letter Grade",
+  "topic": "Conditionals",
+  "difficulty": "easy",
+  "description": "<p>Read a test score and print its letter grade:</p>\n<ul>\n<li><code>90&ndash;100</code>: <code>A</code></li>\n<li><code>80&ndash;89</code>: <code>B</code></li>\n<li><code>70&ndash;79</code>: <code>C</code></li>\n<li><code>60&ndash;69</code>: <code>D</code></li>\n<li><code>0&ndash;59</code>: <code>F</code></li>\n</ul>\n<p>Scores below 0 or above 100 are not valid: print <code>invalid</code>.</p>",
+  "hint": "Check for invalid scores first, then use an <code>else if</code> chain from the highest grade down.",
+  "tests": [
+    {
+      "stdin": "95\n",
+      "expected": "A\n"
+    },
+    {
+      "stdin": "80\n",
+      "expected": "B\n"
+    },
+    {
+      "stdin": "79\n",
+      "expected": "C\n"
+    },
+    {
+      "stdin": "60\n",
+      "expected": "D\n"
+    },
+    {
+      "stdin": "59\n",
+      "expected": "F\n"
+    },
+    {
+      "stdin": "100\n",
+      "expected": "A\n"
+    },
+    {
+      "stdin": "101\n",
+      "expected": "invalid\n"
+    },
+    {
+      "stdin": "-1\n",
+      "expected": "invalid\n"
+    }
+  ]
+}

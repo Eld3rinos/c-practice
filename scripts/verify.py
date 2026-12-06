@@ -2,7 +2,8 @@
 """Compile every exercise with gcc and check it.
 
   * solution.c must compile cleanly (-Wall -Wextra -Werror) and pass every test.
-  * starter.c must compile (warnings allowed) so learners never start from broken code.
+  * starter.c must compile (warnings allowed) so learners never start from broken code,
+    and must NOT already pass every test (otherwise the exercise is free XP).
   * every runnable example (```c run) in lessons/*/lesson.md must compile cleanly and exit 0.
 
 Usage:
@@ -34,6 +35,14 @@ def normalize(text):
     return "\n".join(lines)
 
 
+def passes(exe, test):
+    try:
+        proc = subprocess.run([str(exe)], input=test.get("stdin", ""), capture_output=True, text=True, timeout=5)
+    except subprocess.TimeoutExpired:
+        return False
+    return proc.returncode == 0 and normalize(proc.stdout) == normalize(test["expected"])
+
+
 def compile_c(src, out, extra):
     proc = subprocess.run([CC, *CFLAGS, *extra, str(src), "-o", str(out), "-lm"],
                           capture_output=True, text=True)
@@ -55,6 +64,8 @@ def main():
             ok, err = compile_c(folder / "starter.c", tmp / "starter", [])
             if not ok:
                 problems.append("starter.c does not compile:\n" + err)
+            elif all(passes(tmp / "starter", t) for t in meta["tests"]):
+                problems.append("starter.c already passes every test: add a test it fails")
 
             exe = tmp / "solution"
             ok, err = compile_c(folder / "solution.c", exe, ["-Wall", "-Wextra", "-Werror"])

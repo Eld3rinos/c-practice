@@ -1,0 +1,25 @@
+{
+  "title": "Sum with Pointers",
+  "topic": "Pointers",
+  "difficulty": "easy",
+  "description": "<p>Implement</p>\n<pre>int sum(const int *begin, const int *end);</pre>\n<p>which adds up the elements from <code>begin</code> up to, but <em>not including</em>, <code>end</code>. Don't use array indexing: move a pointer from <code>begin</code> to <code>end</code> instead. <code>main</code> reads the numbers and calls <code>sum(arr, arr + n)</code>.</p>\n<h4>Example</h4>\n<pre>Input:  4\n        1 2 3 4\nOutput: 10</pre>",
+  "hint": "<code>for (const int *p = begin; p != end; p++) total += *p;</code>. <code>p++</code> moves to the next element and <code>*p</code> reads it.",
+  "tests": [
+    {
+      "stdin": "4\n1 2 3 4\n",
+      "expected": "10\n"
+    },
+    {
+      "stdin": "1\n-5\n",
+      "expected": "-5\n"
+    },
+    {
+      "stdin": "3\n0 0 0\n",
+      "expected": "0\n"
+    },
+    {
+      "stdin": "5\n10 -20 30 -40 50\n",
+      "expected": "30\n"
+    }
+  ]
+}

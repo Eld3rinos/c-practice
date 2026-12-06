@@ -1,0 +1,29 @@
+{
+  "title": "Leap Year",
+  "topic": "Conditionals",
+  "difficulty": "easy",
+  "description": "<p>Read a year and print <code>leap</code> if it is a leap year, otherwise <code>common</code>.</p>\n<p>A year is a leap year if it is divisible by 4, <strong>except</strong> years divisible by 100, which are leap years only if they are also divisible by 400. So 2000 was a leap year, but 1900 was not.</p>",
+  "hint": "Combine the rules with <code>&amp;&amp;</code> and <code>||</code>: <code>(y % 4 == 0 &amp;&amp; y % 100 != 0) || y % 400 == 0</code>.",
+  "tests": [
+    {
+      "stdin": "2024\n",
+      "expected": "leap\n"
+    },
+    {
+      "stdin": "2023\n",
+      "expected": "common\n"
+    },
+    {
+      "stdin": "1900\n",
+      "expected": "common\n"
+    },
+    {
+      "stdin": "2000\n",
+      "expected": "leap\n"
+    },
+    {
+      "stdin": "2100\n",
+      "expected": "common\n"
+    }
+  ]
+}

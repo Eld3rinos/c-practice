@@ -1,0 +1,25 @@
+{
+  "title": "Capitalize Words",
+  "topic": "Strings",
+  "difficulty": "medium",
+  "description": "<p>Read a line of text. Make the first character of every word uppercase and all other letters lowercase, then print the line. Words are separated by spaces; keep the spacing exactly as it was.</p>\n<h4>Example</h4>\n<pre>Input:  hello wORLD from c\nOutput: Hello World From C</pre>",
+  "hint": "A character starts a word if it is not a space and it is either the first character or the character before it is a space. Use <code>toupper</code> for word starts and <code>tolower</code> for everything else.",
+  "tests": [
+    {
+      "stdin": "hello wORLD from c\n",
+      "expected": "Hello World From C\n"
+    },
+    {
+      "stdin": "   the  quick brown\n",
+      "expected": "   The  Quick Brown\n"
+    },
+    {
+      "stdin": "a\n",
+      "expected": "A\n"
+    },
+    {
+      "stdin": "123abc DEF\n",
+      "expected": "123abc Def\n"
+    }
+  ]
+}

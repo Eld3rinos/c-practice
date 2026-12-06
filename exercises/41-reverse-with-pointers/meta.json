@@ -1,0 +1,25 @@
+{
+  "title": "Reverse with Two Pointers",
+  "topic": "Pointers",
+  "difficulty": "medium",
+  "description": "<p>Implement</p>\n<pre>void reverse(int *left, int *right);</pre>\n<p>which reverses the elements from <code>left</code> to <code>right</code> (both inclusive) <em>in place</em>, using two pointers that move toward each other. <code>main</code> reads the array, calls <code>reverse(arr, arr + n - 1)</code> and prints it.</p>\n<h4>Example</h4>\n<pre>Input:  5\n        1 2 3 4 5\nOutput: 5 4 3 2 1</pre>",
+  "hint": "While <code>left &lt; right</code>: swap <code>*left</code> and <code>*right</code>, then <code>left++</code> and <code>right--</code>. Comparing pointers into the same array with <code>&lt;</code> is allowed.",
+  "tests": [
+    {
+      "stdin": "5\n1 2 3 4 5\n",
+      "expected": "5 4 3 2 1\n"
+    },
+    {
+      "stdin": "1\n7\n",
+      "expected": "7\n"
+    },
+    {
+      "stdin": "4\n1 2 3 4\n",
+      "expected": "4 3 2 1\n"
+    },
+    {
+      "stdin": "2\n-1 1\n",
+      "expected": "1 -1\n"
+    }
+  ]
+}

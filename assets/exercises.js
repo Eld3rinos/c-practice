@@ -45,6 +45,98 @@ window.EXERCISES = [
     "solution": "#include <stdio.h>\n\nint main(void) {\n    int a, b;\n    if (scanf(\"%d %d\", &a, &b) != 2) return 1;\n    printf(\"%d\\n\", a + b);\n    return 0;\n}\n"
   },
   {
+    "id": "seconds-to-time",
+    "title": "Seconds to Time",
+    "topic": "Basics",
+    "difficulty": "easy",
+    "description": "<p>Read a number of seconds <code>s<\/code> (<code>0 &le; s &lt; 360000<\/code>) and print it as <code>H:MM:SS<\/code>. Minutes and seconds always have two digits; hours don't need padding.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  3725\nOutput: 1:02:05<\/pre>",
+    "hint": "An hour is 3600 seconds: <code>s / 3600<\/code> gives the hours, and <code>s % 3600<\/code> is what's left. <code>%02d<\/code> prints a number padded with zeros to two digits.",
+    "tests": [
+      {
+        "stdin": "3725\n",
+        "expected": "1:02:05\n"
+      },
+      {
+        "stdin": "0\n",
+        "expected": "0:00:00\n"
+      },
+      {
+        "stdin": "59\n",
+        "expected": "0:00:59\n"
+      },
+      {
+        "stdin": "86399\n",
+        "expected": "23:59:59\n"
+      },
+      {
+        "stdin": "359999\n",
+        "expected": "99:59:59\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n\nint main(void) {\n    int s;\n    scanf(\"%d\", &s);\n    // Split s into hours, minutes and seconds, then print H:MM:SS\n\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    int s;\n    if (scanf(\"%d\", &s) != 1) return 1;\n    int hours = s / 3600;\n    int minutes = s % 3600 / 60;\n    int seconds = s % 60;\n    printf(\"%d:%02d:%02d\\n\", hours, minutes, seconds);\n    return 0;\n}\n"
+  },
+  {
+    "id": "celsius-to-fahrenheit",
+    "title": "Celsius to Fahrenheit",
+    "topic": "Basics",
+    "difficulty": "easy",
+    "description": "<p>Read a temperature in degrees Celsius (it may have a fractional part) and print it in Fahrenheit with exactly one decimal place.<\/p>\n<p>The formula is <code>F = C &times; 9 / 5 + 32<\/code>.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  36.6\nOutput: 97.9<\/pre>",
+    "hint": "Read a <code>double<\/code> with <code>%lf<\/code> and print with <code>%.1f<\/code>. Careful: <code>9 / 5<\/code> in C is integer division and equals <code>1<\/code>! Write <code>9.0 / 5<\/code> instead.",
+    "tests": [
+      {
+        "stdin": "100\n",
+        "expected": "212.0\n"
+      },
+      {
+        "stdin": "0\n",
+        "expected": "32.0\n"
+      },
+      {
+        "stdin": "-40\n",
+        "expected": "-40.0\n"
+      },
+      {
+        "stdin": "36.6\n",
+        "expected": "97.9\n"
+      },
+      {
+        "stdin": "21.5\n",
+        "expected": "70.7\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n\nint main(void) {\n    double c;\n    scanf(\"%lf\", &c);\n    // Convert to Fahrenheit and print with one decimal\n\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    double c;\n    if (scanf(\"%lf\", &c) != 1) return 1;\n    double f = c * 9.0 / 5.0 + 32.0;\n    printf(\"%.1f\\n\", f);\n    return 0;\n}\n"
+  },
+  {
+    "id": "digit-sum",
+    "title": "Digit Sum",
+    "topic": "Basics",
+    "difficulty": "easy",
+    "description": "<p>Read a three-digit positive integer and print the sum of its digits. Solve it with arithmetic only (no loops needed).<\/p>\n<h4>Example<\/h4>\n<pre>Input:  905\nOutput: 14<\/pre>",
+    "hint": "<code>n % 10<\/code> is the last digit, <code>n / 10 % 10<\/code> the middle one and <code>n / 100<\/code> the first.",
+    "tests": [
+      {
+        "stdin": "123\n",
+        "expected": "6\n"
+      },
+      {
+        "stdin": "905\n",
+        "expected": "14\n"
+      },
+      {
+        "stdin": "100\n",
+        "expected": "1\n"
+      },
+      {
+        "stdin": "999\n",
+        "expected": "27\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n    // Print the sum of the three digits of n\n\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    int sum = n / 100 + n / 10 % 10 + n % 10;\n    printf(\"%d\\n\", sum);\n    return 0;\n}\n"
+  },
+  {
     "id": "even-or-odd",
     "title": "Even or Odd",
     "topic": "Conditionals",
@@ -99,6 +191,122 @@ window.EXERCISES = [
     ],
     "starter": "#include <stdio.h>\n\nint main(void) {\n    int a, b, c;\n    scanf(\"%d %d %d\", &a, &b, &c);\n    // Print the largest of a, b and c\n\n    return 0;\n}\n",
     "solution": "#include <stdio.h>\n\nint main(void) {\n    int a, b, c;\n    if (scanf(\"%d %d %d\", &a, &b, &c) != 3) return 1;\n    int max = a;\n    if (b > max) max = b;\n    if (c > max) max = c;\n    printf(\"%d\\n\", max);\n    return 0;\n}\n"
+  },
+  {
+    "id": "leap-year",
+    "title": "Leap Year",
+    "topic": "Conditionals",
+    "difficulty": "easy",
+    "description": "<p>Read a year and print <code>leap<\/code> if it is a leap year, otherwise <code>common<\/code>.<\/p>\n<p>A year is a leap year if it is divisible by 4, <strong>except<\/strong> years divisible by 100, which are leap years only if they are also divisible by 400. So 2000 was a leap year, but 1900 was not.<\/p>",
+    "hint": "Combine the rules with <code>&amp;&amp;<\/code> and <code>||<\/code>: <code>(y % 4 == 0 &amp;&amp; y % 100 != 0) || y % 400 == 0<\/code>.",
+    "tests": [
+      {
+        "stdin": "2024\n",
+        "expected": "leap\n"
+      },
+      {
+        "stdin": "2023\n",
+        "expected": "common\n"
+      },
+      {
+        "stdin": "1900\n",
+        "expected": "common\n"
+      },
+      {
+        "stdin": "2000\n",
+        "expected": "leap\n"
+      },
+      {
+        "stdin": "2100\n",
+        "expected": "common\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n\nint main(void) {\n    int year;\n    scanf(\"%d\", &year);\n    // Print \"leap\" or \"common\"\n\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    int y;\n    if (scanf(\"%d\", &y) != 1) return 1;\n    int leap = (y % 4 == 0 && y % 100 != 0) || y % 400 == 0;\n    printf(\"%s\\n\", leap ? \"leap\" : \"common\");\n    return 0;\n}\n"
+  },
+  {
+    "id": "grade-letter",
+    "title": "Letter Grade",
+    "topic": "Conditionals",
+    "difficulty": "easy",
+    "description": "<p>Read a test score and print its letter grade:<\/p>\n<ul>\n<li><code>90&ndash;100<\/code>: <code>A<\/code><\/li>\n<li><code>80&ndash;89<\/code>: <code>B<\/code><\/li>\n<li><code>70&ndash;79<\/code>: <code>C<\/code><\/li>\n<li><code>60&ndash;69<\/code>: <code>D<\/code><\/li>\n<li><code>0&ndash;59<\/code>: <code>F<\/code><\/li>\n<\/ul>\n<p>Scores below 0 or above 100 are not valid: print <code>invalid<\/code>.<\/p>",
+    "hint": "Check for invalid scores first, then use an <code>else if<\/code> chain from the highest grade down.",
+    "tests": [
+      {
+        "stdin": "95\n",
+        "expected": "A\n"
+      },
+      {
+        "stdin": "80\n",
+        "expected": "B\n"
+      },
+      {
+        "stdin": "79\n",
+        "expected": "C\n"
+      },
+      {
+        "stdin": "60\n",
+        "expected": "D\n"
+      },
+      {
+        "stdin": "59\n",
+        "expected": "F\n"
+      },
+      {
+        "stdin": "100\n",
+        "expected": "A\n"
+      },
+      {
+        "stdin": "101\n",
+        "expected": "invalid\n"
+      },
+      {
+        "stdin": "-1\n",
+        "expected": "invalid\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n\nint main(void) {\n    int score;\n    scanf(\"%d\", &score);\n    // Print the letter grade, or \"invalid\"\n\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    int s;\n    if (scanf(\"%d\", &s) != 1) return 1;\n    if (s < 0 || s > 100) printf(\"invalid\\n\");\n    else if (s >= 90)     printf(\"A\\n\");\n    else if (s >= 80)     printf(\"B\\n\");\n    else if (s >= 70)     printf(\"C\\n\");\n    else if (s >= 60)     printf(\"D\\n\");\n    else                  printf(\"F\\n\");\n    return 0;\n}\n"
+  },
+  {
+    "id": "triangle-type",
+    "title": "Triangle Type",
+    "topic": "Conditionals",
+    "difficulty": "medium",
+    "description": "<p>Read three integers: the side lengths of a triangle. Print:<\/p>\n<ul>\n<li><code>invalid<\/code> if they can't form a triangle: some side is not positive, or some side is greater than or equal to the sum of the other two;<\/li>\n<li>otherwise <code>equilateral<\/code> (all sides equal), <code>isosceles<\/code> (exactly two equal) or <code>scalene<\/code> (all different).<\/li>\n<\/ul>\n<h4>Example<\/h4>\n<pre>Input:  5 5 8\nOutput: isosceles<\/pre>",
+    "hint": "Do the validity check first. For the rest: if <code>a == b &amp;&amp; b == c<\/code> it's equilateral; else if any two are equal it's isosceles.",
+    "tests": [
+      {
+        "stdin": "3 3 3\n",
+        "expected": "equilateral\n"
+      },
+      {
+        "stdin": "3 4 5\n",
+        "expected": "scalene\n"
+      },
+      {
+        "stdin": "5 5 8\n",
+        "expected": "isosceles\n"
+      },
+      {
+        "stdin": "8 5 5\n",
+        "expected": "isosceles\n"
+      },
+      {
+        "stdin": "1 2 3\n",
+        "expected": "invalid\n"
+      },
+      {
+        "stdin": "2 9 2\n",
+        "expected": "invalid\n"
+      },
+      {
+        "stdin": "0 1 1\n",
+        "expected": "invalid\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n\nint main(void) {\n    int a, b, c;\n    scanf(\"%d %d %d\", &a, &b, &c);\n    // Classify the triangle\n\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    int a, b, c;\n    if (scanf(\"%d %d %d\", &a, &b, &c) != 3) return 1;\n    if (a <= 0 || b <= 0 || c <= 0 || a >= b + c || b >= a + c || c >= a + b)\n        printf(\"invalid\\n\");\n    else if (a == b && b == c)\n        printf(\"equilateral\\n\");\n    else if (a == b || b == c || a == c)\n        printf(\"isosceles\\n\");\n    else\n        printf(\"scalene\\n\");\n    return 0;\n}\n"
   },
   {
     "id": "fizzbuzz",
@@ -181,6 +389,38 @@ window.EXERCISES = [
     "solution": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    unsigned long long f = 1;\n    for (int i = 2; i <= n; i++)\n        f *= (unsigned long long)i;\n    printf(\"%llu\\n\", f);\n    return 0;\n}\n"
   },
   {
+    "id": "count-digits",
+    "title": "Count Digits",
+    "topic": "Loops",
+    "difficulty": "easy",
+    "description": "<p>Read an integer (it may be zero or negative) and print how many digits it has.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  -907\nOutput: 3<\/pre>",
+    "hint": "Keep dividing by 10 until the number becomes 0, counting the steps. A <code>do ... while<\/code> loop handles <code>0<\/code> (one digit) automatically. Dividing a negative number by 10 also moves toward 0.",
+    "tests": [
+      {
+        "stdin": "12345\n",
+        "expected": "5\n"
+      },
+      {
+        "stdin": "0\n",
+        "expected": "1\n"
+      },
+      {
+        "stdin": "-907\n",
+        "expected": "3\n"
+      },
+      {
+        "stdin": "7\n",
+        "expected": "1\n"
+      },
+      {
+        "stdin": "1000000000\n",
+        "expected": "10\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n    // Count the digits of n\n\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    int count = 0;\n    do {\n        count++;\n        n /= 10;\n    } while (n != 0);\n    printf(\"%d\\n\", count);\n    return 0;\n}\n"
+  },
+  {
     "id": "fibonacci",
     "title": "Fibonacci Sequence",
     "topic": "Loops",
@@ -207,6 +447,94 @@ window.EXERCISES = [
     ],
     "starter": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n    // Print the first n Fibonacci numbers\n\n    return 0;\n}\n",
     "solution": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    long long a = 0, b = 1;\n    for (int i = 0; i < n; i++) {\n        if (i > 0) printf(\" \");\n        printf(\"%lld\", a);\n        long long next = a + b;\n        a = b;\n        b = next;\n    }\n    printf(\"\\n\");\n    return 0;\n}\n"
+  },
+  {
+    "id": "reverse-number",
+    "title": "Reverse a Number",
+    "topic": "Loops",
+    "difficulty": "medium",
+    "description": "<p>Read a non-negative integer (up to 2&nbsp;000&nbsp;000&nbsp;000) and print the number formed by its digits in reverse order. Leading zeros of the result disappear: <code>1200<\/code> becomes <code>21<\/code>.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  1234\nOutput: 4321<\/pre>",
+    "hint": "Build the result digit by digit: <code>rev = rev * 10 + n % 10; n /= 10;<\/code>. The reversed value can be larger than an <code>int<\/code> can hold, so make <code>rev<\/code> a <code>long long<\/code>.",
+    "tests": [
+      {
+        "stdin": "1234\n",
+        "expected": "4321\n"
+      },
+      {
+        "stdin": "1200\n",
+        "expected": "21\n"
+      },
+      {
+        "stdin": "7\n",
+        "expected": "7\n"
+      },
+      {
+        "stdin": "0\n",
+        "expected": "0\n"
+      },
+      {
+        "stdin": "1000000003\n",
+        "expected": "3000000001\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n    // Print n with its digits reversed\n\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    long long rev = 0;\n    while (n > 0) {\n        rev = rev * 10 + n % 10;\n        n /= 10;\n    }\n    printf(\"%lld\\n\", rev);\n    return 0;\n}\n"
+  },
+  {
+    "id": "star-pyramid",
+    "title": "Star Pyramid",
+    "topic": "Loops",
+    "difficulty": "medium",
+    "description": "<p>Read <code>n<\/code> (<code>1 &le; n &le; 20<\/code>) and print a centred pyramid of stars with <code>n<\/code> rows. Row <code>i<\/code> (counting from 1) has <code>n - i<\/code> spaces followed by <code>2i - 1<\/code> stars.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  3\nOutput:\n  *\n ***\n*****<\/pre>",
+    "hint": "Use an outer loop for the rows and two inner loops: one printing the spaces, one printing the stars. End each row with <code>\\n<\/code>.",
+    "tests": [
+      {
+        "stdin": "3\n",
+        "expected": "  *\n ***\n*****\n"
+      },
+      {
+        "stdin": "1\n",
+        "expected": "*\n"
+      },
+      {
+        "stdin": "5\n",
+        "expected": "    *\n   ***\n  *****\n *******\n*********\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n    // Print the pyramid row by row\n\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    for (int i = 1; i <= n; i++) {\n        for (int s = 0; s < n - i; s++) printf(\" \");\n        for (int k = 0; k < 2 * i - 1; k++) printf(\"*\");\n        printf(\"\\n\");\n    }\n    return 0;\n}\n"
+  },
+  {
+    "id": "power",
+    "title": "Power Function",
+    "topic": "Functions",
+    "difficulty": "easy",
+    "description": "<p>Implement<\/p>\n<pre>long long power(int base, int exp);<\/pre>\n<p>which returns <code>base<\/code> raised to the non-negative power <code>exp<\/code>, without using <code>pow()<\/code>. <code>main<\/code> reads the two numbers and prints the result. All results fit in a <code>long long<\/code>.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  2 10\nOutput: 1024<\/pre>",
+    "hint": "Start with <code>result = 1<\/code> and multiply by <code>base<\/code> <code>exp<\/code> times. Or recursively: <code>power(b, 0) = 1<\/code> and <code>power(b, e) = b * power(b, e - 1)<\/code>.",
+    "tests": [
+      {
+        "stdin": "2 10\n",
+        "expected": "1024\n"
+      },
+      {
+        "stdin": "5 0\n",
+        "expected": "1\n"
+      },
+      {
+        "stdin": "-3 3\n",
+        "expected": "-27\n"
+      },
+      {
+        "stdin": "7 1\n",
+        "expected": "7\n"
+      },
+      {
+        "stdin": "10 18\n",
+        "expected": "1000000000000000000\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n\nlong long power(int base, int exp) {\n    // Return base to the power exp\n    return 0;\n}\n\nint main(void) {\n    int base, exp;\n    scanf(\"%d %d\", &base, &exp);\n    printf(\"%lld\\n\", power(base, exp));\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nlong long power(int base, int exp) {\n    long long result = 1;\n    for (int i = 0; i < exp; i++)\n        result *= base;\n    return result;\n}\n\nint main(void) {\n    int base, exp;\n    if (scanf(\"%d %d\", &base, &exp) != 2) return 1;\n    printf(\"%lld\\n\", power(base, exp));\n    return 0;\n}\n"
   },
   {
     "id": "is-prime",
@@ -281,6 +609,70 @@ window.EXERCISES = [
     "solution": "#include <stdio.h>\n\nint gcd(int a, int b) {\n    if (b == 0) return a;\n    return gcd(b, a % b);\n}\n\nint main(void) {\n    int a, b;\n    if (scanf(\"%d %d\", &a, &b) != 2) return 1;\n    printf(\"%d\\n\", gcd(a, b));\n    return 0;\n}\n"
   },
   {
+    "id": "primes-in-range",
+    "title": "Primes in a Range",
+    "topic": "Functions",
+    "difficulty": "medium",
+    "description": "<p>Read two integers <code>a<\/code> and <code>b<\/code> (<code>1 &le; a &le; b &le; 10000<\/code>) and print every prime number between them (inclusive) on one line, separated by spaces. If there are none, print <code>none<\/code>.<\/p>\n<p>Write a helper function <code>int is_prime(int n)<\/code> and call it from a loop in <code>main<\/code>.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  1 20\nOutput: 2 3 5 7 11 13 17 19<\/pre>",
+    "hint": "Reuse your solution to <em>Prime Check<\/em>. Keep a counter of how many primes you've printed: it tells you whether to print a space first, and whether to print <code>none<\/code> at the end.",
+    "tests": [
+      {
+        "stdin": "1 20\n",
+        "expected": "2 3 5 7 11 13 17 19\n"
+      },
+      {
+        "stdin": "14 16\n",
+        "expected": "none\n"
+      },
+      {
+        "stdin": "2 2\n",
+        "expected": "2\n"
+      },
+      {
+        "stdin": "90 110\n",
+        "expected": "97 101 103 107 109\n"
+      },
+      {
+        "stdin": "1 1\n",
+        "expected": "none\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n\nint is_prime(int n) {\n    // Return 1 if n is prime, 0 otherwise\n    return 0;\n}\n\nint main(void) {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    // Print the primes from a to b, or \"none\"\n\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nint is_prime(int n) {\n    if (n < 2) return 0;\n    for (int d = 2; d * d <= n; d++)\n        if (n % d == 0) return 0;\n    return 1;\n}\n\nint main(void) {\n    int a, b;\n    if (scanf(\"%d %d\", &a, &b) != 2) return 1;\n    int printed = 0;\n    for (int n = a; n <= b; n++) {\n        if (is_prime(n)) {\n            printf(printed ? \" %d\" : \"%d\", n);\n            printed++;\n        }\n    }\n    printf(printed ? \"\\n\" : \"none\\n\");\n    return 0;\n}\n"
+  },
+  {
+    "id": "collatz",
+    "title": "Collatz Steps",
+    "topic": "Functions",
+    "difficulty": "medium",
+    "description": "<p>Start with a positive integer <code>n<\/code>. If it's even, halve it; if it's odd, replace it with <code>3n + 1<\/code>. Repeat until you reach <code>1<\/code>. (Nobody has ever proved this always ends, but it does for every number ever tried!)<\/p>\n<p>Implement <code>int collatz_steps(long long n)<\/code> that returns how many steps it takes to reach 1. <code>main<\/code> reads <code>n<\/code> and prints the result.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  6\nOutput: 8<\/pre>\n<p>(6 &rarr; 3 &rarr; 10 &rarr; 5 &rarr; 16 &rarr; 8 &rarr; 4 &rarr; 2 &rarr; 1)<\/p>",
+    "hint": "Loop <code>while (n != 1)<\/code>, applying the rule and counting. The parameter is <code>long long<\/code> because intermediate values can grow much larger than the start.",
+    "tests": [
+      {
+        "stdin": "1\n",
+        "expected": "0\n"
+      },
+      {
+        "stdin": "6\n",
+        "expected": "8\n"
+      },
+      {
+        "stdin": "7\n",
+        "expected": "16\n"
+      },
+      {
+        "stdin": "27\n",
+        "expected": "111\n"
+      },
+      {
+        "stdin": "97\n",
+        "expected": "118\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n\nint collatz_steps(long long n) {\n    // Count the steps until n becomes 1\n    return 0;\n}\n\nint main(void) {\n    long long n;\n    scanf(\"%lld\", &n);\n    printf(\"%d\\n\", collatz_steps(n));\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nint collatz_steps(long long n) {\n    int steps = 0;\n    while (n != 1) {\n        if (n % 2 == 0) n /= 2;\n        else            n = 3 * n + 1;\n        steps++;\n    }\n    return steps;\n}\n\nint main(void) {\n    long long n;\n    if (scanf(\"%lld\", &n) != 1) return 1;\n    printf(\"%d\\n\", collatz_steps(n));\n    return 0;\n}\n"
+  },
+  {
     "id": "reverse-array",
     "title": "Reverse an Array",
     "topic": "Arrays",
@@ -333,6 +725,66 @@ window.EXERCISES = [
     "solution": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    long long sum = 0;\n    for (int i = 0; i < n; i++) {\n        int x;\n        if (scanf(\"%d\", &x) != 1) return 1;\n        sum += x;\n    }\n    printf(\"%.2f\\n\", (double)sum / n);\n    return 0;\n}\n"
   },
   {
+    "id": "second-largest",
+    "title": "Second Largest",
+    "topic": "Arrays",
+    "difficulty": "medium",
+    "description": "<p>Read <code>n<\/code> (<code>2 &le; n &le; 100<\/code>) followed by <code>n<\/code> integers. Print the second largest <em>distinct<\/em> value. If all values are equal, print <code>none<\/code>.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  5\n        3 9 4 9 7\nOutput: 7<\/pre>\n<p>(9 is the largest; the second largest distinct value is 7.)<\/p>",
+    "hint": "Find the maximum first. Then find the largest value that is <em>strictly smaller<\/em> than the maximum, remembering whether you found one at all.",
+    "tests": [
+      {
+        "stdin": "5\n3 9 4 9 7\n",
+        "expected": "7\n"
+      },
+      {
+        "stdin": "2\n5 5\n",
+        "expected": "none\n"
+      },
+      {
+        "stdin": "4\n-1 -2 -3 -4\n",
+        "expected": "-2\n"
+      },
+      {
+        "stdin": "3\n1 2 3\n",
+        "expected": "2\n"
+      },
+      {
+        "stdin": "3\n8 8 1\n",
+        "expected": "1\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n\nint main(void) {\n    int n, a[100];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++)\n        scanf(\"%d\", &a[i]);\n    // Print the second largest distinct value, or \"none\"\n\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    int n, a[100];\n    if (scanf(\"%d\", &n) != 1) return 1;\n    for (int i = 0; i < n; i++)\n        if (scanf(\"%d\", &a[i]) != 1) return 1;\n\n    int max = a[0];\n    for (int i = 1; i < n; i++)\n        if (a[i] > max) max = a[i];\n\n    int found = 0, second = 0;\n    for (int i = 0; i < n; i++) {\n        if (a[i] < max && (!found || a[i] > second)) {\n            second = a[i];\n            found = 1;\n        }\n    }\n    if (found) printf(\"%d\\n\", second);\n    else       printf(\"none\\n\");\n    return 0;\n}\n"
+  },
+  {
+    "id": "most-frequent",
+    "title": "Most Frequent Value",
+    "topic": "Arrays",
+    "difficulty": "medium",
+    "description": "<p>Read <code>n<\/code> (<code>1 &le; n &le; 1000<\/code>) followed by <code>n<\/code> integers, each between 0 and 100. Print the value that appears most often and how many times, separated by a space. If several values are tied, print the smallest one.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  7\n        1 3 3 2 1 3 5\nOutput: 3 3<\/pre>",
+    "hint": "Because the values are small, use a counting array <code>int count[101] = {0};<\/code> and do <code>count[x]++<\/code> for each number. Then scan <code>count<\/code> from 0 to 100 for the biggest entry; using <code>&gt;<\/code> (not <code>&gt;=<\/code>) keeps the smallest value on ties.",
+    "tests": [
+      {
+        "stdin": "7\n1 3 3 2 1 3 5\n",
+        "expected": "3 3\n"
+      },
+      {
+        "stdin": "4\n4 2 4 2\n",
+        "expected": "2 2\n"
+      },
+      {
+        "stdin": "1\n100\n",
+        "expected": "100 1\n"
+      },
+      {
+        "stdin": "6\n0 0 0 1 1 1\n",
+        "expected": "0 3\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n    // Count how often each value 0..100 appears\n\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    int n, count[101] = {0};\n    if (scanf(\"%d\", &n) != 1) return 1;\n    for (int i = 0; i < n; i++) {\n        int x;\n        if (scanf(\"%d\", &x) != 1) return 1;\n        count[x]++;\n    }\n    int best = 0;\n    for (int v = 1; v <= 100; v++)\n        if (count[v] > count[best]) best = v;\n    printf(\"%d %d\\n\", best, count[best]);\n    return 0;\n}\n"
+  },
+  {
     "id": "bubble-sort",
     "title": "Bubble Sort",
     "topic": "Arrays",
@@ -359,6 +811,38 @@ window.EXERCISES = [
     ],
     "starter": "#include <stdio.h>\n\nvoid sort(int arr[], int n) {\n    // Sort arr in ascending order\n\n}\n\nint main(void) {\n    int n, arr[100];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++)\n        scanf(\"%d\", &arr[i]);\n\n    sort(arr, n);\n\n    for (int i = 0; i < n; i++)\n        printf(i ? \" %d\" : \"%d\", arr[i]);\n    printf(\"\\n\");\n    return 0;\n}\n",
     "solution": "#include <stdio.h>\n\nvoid sort(int arr[], int n) {\n    for (int i = 0; i < n - 1; i++) {\n        for (int j = 0; j < n - 1 - i; j++) {\n            if (arr[j] > arr[j + 1]) {\n                int tmp = arr[j];\n                arr[j] = arr[j + 1];\n                arr[j + 1] = tmp;\n            }\n        }\n    }\n}\n\nint main(void) {\n    int n, arr[100];\n    if (scanf(\"%d\", &n) != 1) return 1;\n    for (int i = 0; i < n; i++)\n        if (scanf(\"%d\", &arr[i]) != 1) return 1;\n\n    sort(arr, n);\n\n    for (int i = 0; i < n; i++)\n        printf(i ? \" %d\" : \"%d\", arr[i]);\n    printf(\"\\n\");\n    return 0;\n}\n"
+  },
+  {
+    "id": "rotate-array",
+    "title": "Rotate an Array",
+    "topic": "Arrays",
+    "difficulty": "hard",
+    "description": "<p>Read <code>n<\/code> (<code>1 &le; n &le; 100<\/code>), then <code>n<\/code> integers, then a number <code>k<\/code> (<code>k &ge; 0<\/code>, possibly larger than <code>n<\/code>). Rotate the array <strong>left<\/strong> by <code>k<\/code> positions and print it.<\/p>\n<p>Rotating left by one moves every element one place to the left, and the first element goes to the end.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  5\n        1 2 3 4 5\n        2\nOutput: 3 4 5 1 2<\/pre>",
+    "hint": "Rotating by <code>n<\/code> changes nothing, so use <code>k % n<\/code>. The element that ends up at position <code>i<\/code> comes from position <code>(i + k) % n<\/code>, so you can fill a second array, or just print in that order.",
+    "tests": [
+      {
+        "stdin": "5\n1 2 3 4 5\n2\n",
+        "expected": "3 4 5 1 2\n"
+      },
+      {
+        "stdin": "5\n1 2 3 4 5\n0\n",
+        "expected": "1 2 3 4 5\n"
+      },
+      {
+        "stdin": "5\n1 2 3 4 5\n7\n",
+        "expected": "3 4 5 1 2\n"
+      },
+      {
+        "stdin": "1\n9\n3\n",
+        "expected": "9\n"
+      },
+      {
+        "stdin": "4\n10 20 30 40\n3\n",
+        "expected": "40 10 20 30\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n\nint main(void) {\n    int n, k, a[100];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++)\n        scanf(\"%d\", &a[i]);\n    scanf(\"%d\", &k);\n    // Print a rotated left by k positions\n\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    int n, k, a[100];\n    if (scanf(\"%d\", &n) != 1) return 1;\n    for (int i = 0; i < n; i++)\n        if (scanf(\"%d\", &a[i]) != 1) return 1;\n    if (scanf(\"%d\", &k) != 1) return 1;\n\n    k %= n;\n    for (int i = 0; i < n; i++)\n        printf(i ? \" %d\" : \"%d\", a[(i + k) % n]);\n    printf(\"\\n\");\n    return 0;\n}\n"
   },
   {
     "id": "matrix-transpose",
@@ -415,6 +899,34 @@ window.EXERCISES = [
     ],
     "starter": "#include <stdio.h>\n\nint my_strlen(const char *s) {\n    // Count characters until '\\0'\n    return 0;\n}\n\nint main(void) {\n    char line[256];\n    if (!fgets(line, sizeof line, stdin)) line[0] = '\\0';\n\n    // remove the trailing newline that fgets keeps\n    for (int i = 0; line[i]; i++)\n        if (line[i] == '\\n') { line[i] = '\\0'; break; }\n\n    printf(\"%d\\n\", my_strlen(line));\n    return 0;\n}\n",
     "solution": "#include <stdio.h>\n\nint my_strlen(const char *s) {\n    int len = 0;\n    while (s[len] != '\\0')\n        len++;\n    return len;\n}\n\nint main(void) {\n    char line[256];\n    if (!fgets(line, sizeof line, stdin)) line[0] = '\\0';\n\n    // remove the trailing newline that fgets keeps\n    for (int i = 0; line[i]; i++)\n        if (line[i] == '\\n') { line[i] = '\\0'; break; }\n\n    printf(\"%d\\n\", my_strlen(line));\n    return 0;\n}\n"
+  },
+  {
+    "id": "count-vowels",
+    "title": "Count Vowels",
+    "topic": "Strings",
+    "difficulty": "easy",
+    "description": "<p>Read one line of text and print how many vowels (<code>a e i o u<\/code>, upper or lower case) it contains.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  Hello World\nOutput: 3<\/pre>",
+    "hint": "<code>tolower()<\/code> from <code>&lt;ctype.h&gt;<\/code> lets you check only the lowercase vowels. <code>strchr(\"aeiou\", c)<\/code> is a neat trick too.",
+    "tests": [
+      {
+        "stdin": "Hello World\n",
+        "expected": "3\n"
+      },
+      {
+        "stdin": "AEIOU aeiou\n",
+        "expected": "10\n"
+      },
+      {
+        "stdin": "rhythm\n",
+        "expected": "0\n"
+      },
+      {
+        "stdin": "Programming in C\n",
+        "expected": "4\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n#include <ctype.h>\n\nint main(void) {\n    char line[256];\n    if (!fgets(line, sizeof line, stdin)) line[0] = '\\0';\n    // Count the vowels in line\n\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n#include <ctype.h>\n\nint main(void) {\n    char line[256];\n    if (!fgets(line, sizeof line, stdin)) line[0] = '\\0';\n    int count = 0;\n    for (int i = 0; line[i]; i++) {\n        char c = (char)tolower((unsigned char)line[i]);\n        if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u')\n            count++;\n    }\n    printf(\"%d\\n\", count);\n    return 0;\n}\n"
   },
   {
     "id": "reverse-string",
@@ -477,34 +989,6 @@ window.EXERCISES = [
     "solution": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char word[101];\n    if (scanf(\"%100s\", word) != 1) return 1;\n    int len = (int)strlen(word);\n    int ok = 1;\n    for (int i = 0; i < len / 2; i++) {\n        if (word[i] != word[len - 1 - i]) {\n            ok = 0;\n            break;\n        }\n    }\n    printf(\"%s\\n\", ok ? \"yes\" : \"no\");\n    return 0;\n}\n"
   },
   {
-    "id": "count-vowels",
-    "title": "Count Vowels",
-    "topic": "Strings",
-    "difficulty": "easy",
-    "description": "<p>Read one line of text and print how many vowels (<code>a e i o u<\/code>, upper or lower case) it contains.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  Hello World\nOutput: 3<\/pre>",
-    "hint": "<code>tolower()<\/code> from <code>&lt;ctype.h&gt;<\/code> lets you check only the lowercase vowels. <code>strchr(\"aeiou\", c)<\/code> is a neat trick too.",
-    "tests": [
-      {
-        "stdin": "Hello World\n",
-        "expected": "3\n"
-      },
-      {
-        "stdin": "AEIOU aeiou\n",
-        "expected": "10\n"
-      },
-      {
-        "stdin": "rhythm\n",
-        "expected": "0\n"
-      },
-      {
-        "stdin": "Programming in C\n",
-        "expected": "4\n"
-      }
-    ],
-    "starter": "#include <stdio.h>\n#include <ctype.h>\n\nint main(void) {\n    char line[256];\n    if (!fgets(line, sizeof line, stdin)) line[0] = '\\0';\n    // Count the vowels in line\n\n    return 0;\n}\n",
-    "solution": "#include <stdio.h>\n#include <ctype.h>\n\nint main(void) {\n    char line[256];\n    if (!fgets(line, sizeof line, stdin)) line[0] = '\\0';\n    int count = 0;\n    for (int i = 0; line[i]; i++) {\n        char c = (char)tolower((unsigned char)line[i]);\n        if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u')\n            count++;\n    }\n    printf(\"%d\\n\", count);\n    return 0;\n}\n"
-  },
-  {
     "id": "word-count",
     "title": "Word Count",
     "topic": "Strings",
@@ -537,6 +1021,98 @@ window.EXERCISES = [
     "solution": "#include <stdio.h>\n#include <ctype.h>\n\nint main(void) {\n    char line[256];\n    if (!fgets(line, sizeof line, stdin)) line[0] = '\\0';\n    int words = 0, in_word = 0;\n    for (int i = 0; line[i]; i++) {\n        if (isspace((unsigned char)line[i])) {\n            in_word = 0;\n        } else if (!in_word) {\n            in_word = 1;\n            words++;\n        }\n    }\n    printf(\"%d\\n\", words);\n    return 0;\n}\n"
   },
   {
+    "id": "caesar-cipher",
+    "title": "Caesar Cipher",
+    "topic": "Strings",
+    "difficulty": "medium",
+    "description": "<p>The first line of input is a shift <code>k<\/code> (<code>0 &le; k &le; 25<\/code>); the second line is a message. Encrypt the message by shifting every letter <code>k<\/code> places forward in the alphabet, wrapping around from <code>z<\/code> to <code>a<\/code>. Keep upper and lower case; leave all other characters unchanged.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  3\n        Hello, World!\nOutput: Khoor, Zruog!<\/pre>",
+    "hint": "For a lowercase letter: <code>'a' + (c - 'a' + k) % 26<\/code>. Do the same with <code>'A'<\/code> for uppercase. <code>islower<\/code> and <code>isupper<\/code> from <code>&lt;ctype.h&gt;<\/code> tell you which case you have.",
+    "tests": [
+      {
+        "stdin": "3\nHello, World!\n",
+        "expected": "Khoor, Zruog!\n"
+      },
+      {
+        "stdin": "1\nxyz XYZ\n",
+        "expected": "yza YZA\n"
+      },
+      {
+        "stdin": "13\nWhy did the chicken cross the road?\n",
+        "expected": "Jul qvq gur puvpxra pebff gur ebnq?\n"
+      },
+      {
+        "stdin": "0\nabc\n",
+        "expected": "abc\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n#include <ctype.h>\n\nint main(void) {\n    int k;\n    char line[256];\n    if (scanf(\"%d\", &k) != 1) return 1;\n    getchar();                       // skip the newline after the number\n    if (!fgets(line, sizeof line, stdin)) line[0] = '\\0';\n\n    // Shift every letter in line by k, then print it\n\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n#include <ctype.h>\n\nint main(void) {\n    int k;\n    char line[256];\n    if (scanf(\"%d\", &k) != 1) return 1;\n    getchar();                       // skip the newline after the number\n    if (!fgets(line, sizeof line, stdin)) line[0] = '\\0';\n\n    for (int i = 0; line[i]; i++) {\n        char c = line[i];\n        if (islower((unsigned char)c))      line[i] = (char)('a' + (c - 'a' + k) % 26);\n        else if (isupper((unsigned char)c)) line[i] = (char)('A' + (c - 'A' + k) % 26);\n    }\n    printf(\"%s\", line);\n    return 0;\n}\n"
+  },
+  {
+    "id": "capitalize-words",
+    "title": "Capitalize Words",
+    "topic": "Strings",
+    "difficulty": "medium",
+    "description": "<p>Read a line of text. Make the first character of every word uppercase and all other letters lowercase, then print the line. Words are separated by spaces; keep the spacing exactly as it was.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  hello wORLD from c\nOutput: Hello World From C<\/pre>",
+    "hint": "A character starts a word if it is not a space and it is either the first character or the character before it is a space. Use <code>toupper<\/code> for word starts and <code>tolower<\/code> for everything else.",
+    "tests": [
+      {
+        "stdin": "hello wORLD from c\n",
+        "expected": "Hello World From C\n"
+      },
+      {
+        "stdin": "   the  quick brown\n",
+        "expected": "   The  Quick Brown\n"
+      },
+      {
+        "stdin": "a\n",
+        "expected": "A\n"
+      },
+      {
+        "stdin": "123abc DEF\n",
+        "expected": "123abc Def\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n#include <ctype.h>\n\nint main(void) {\n    char line[256];\n    if (!fgets(line, sizeof line, stdin)) line[0] = '\\0';\n    // Capitalize each word, then print line\n\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n#include <ctype.h>\n\nint main(void) {\n    char line[256];\n    if (!fgets(line, sizeof line, stdin)) line[0] = '\\0';\n    for (int i = 0; line[i]; i++) {\n        unsigned char c = (unsigned char)line[i];\n        int starts_word = !isspace(c) && (i == 0 || isspace((unsigned char)line[i - 1]));\n        line[i] = (char)(starts_word ? toupper(c) : tolower(c));\n    }\n    printf(\"%s\", line);\n    return 0;\n}\n"
+  },
+  {
+    "id": "anagram",
+    "title": "Anagrams",
+    "topic": "Strings",
+    "difficulty": "hard",
+    "description": "<p>Read two words made of lowercase letters (at most 100 characters each). Print <code>yes<\/code> if they are anagrams of each other (they use exactly the same letters the same number of times) and <code>no<\/code> otherwise.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  listen silent\nOutput: yes<\/pre>",
+    "hint": "Count letters with <code>int count[26] = {0};<\/code>: add 1 for each letter of the first word (<code>count[c - 'a']++<\/code>) and subtract 1 for each letter of the second. They're anagrams exactly when every count ends at zero.",
+    "tests": [
+      {
+        "stdin": "listen silent\n",
+        "expected": "yes\n"
+      },
+      {
+        "stdin": "apple papel\n",
+        "expected": "yes\n"
+      },
+      {
+        "stdin": "rat car\n",
+        "expected": "no\n"
+      },
+      {
+        "stdin": "abc abcd\n",
+        "expected": "no\n"
+      },
+      {
+        "stdin": "a a\n",
+        "expected": "yes\n"
+      },
+      {
+        "stdin": "aab abb\n",
+        "expected": "no\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n\nint main(void) {\n    char a[101], b[101];\n    scanf(\"%100s %100s\", a, b);\n    // Print \"yes\" if a and b are anagrams, otherwise \"no\"\n\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    char a[101], b[101];\n    if (scanf(\"%100s %100s\", a, b) != 2) return 1;\n\n    int count[26] = {0};\n    for (int i = 0; a[i]; i++) count[a[i] - 'a']++;\n    for (int i = 0; b[i]; i++) count[b[i] - 'a']--;\n\n    int same = 1;\n    for (int i = 0; i < 26; i++)\n        if (count[i] != 0) same = 0;\n    printf(\"%s\\n\", same ? \"yes\" : \"no\");\n    return 0;\n}\n"
+  },
+  {
     "id": "swap",
     "title": "Swap with Pointers",
     "topic": "Pointers",
@@ -561,6 +1137,34 @@ window.EXERCISES = [
     "solution": "#include <stdio.h>\n\nvoid swap(int *a, int *b) {\n    int tmp = *a;\n    *a = *b;\n    *b = tmp;\n}\n\nint main(void) {\n    int x, y;\n    if (scanf(\"%d %d\", &x, &y) != 2) return 1;\n    swap(&x, &y);\n    printf(\"%d %d\\n\", x, y);\n    return 0;\n}\n"
   },
   {
+    "id": "pointer-sum",
+    "title": "Sum with Pointers",
+    "topic": "Pointers",
+    "difficulty": "easy",
+    "description": "<p>Implement<\/p>\n<pre>int sum(const int *begin, const int *end);<\/pre>\n<p>which adds up the elements from <code>begin<\/code> up to, but <em>not including<\/em>, <code>end<\/code>. Don't use array indexing: move a pointer from <code>begin<\/code> to <code>end<\/code> instead. <code>main<\/code> reads the numbers and calls <code>sum(arr, arr + n)<\/code>.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  4\n        1 2 3 4\nOutput: 10<\/pre>",
+    "hint": "<code>for (const int *p = begin; p != end; p++) total += *p;<\/code>. <code>p++<\/code> moves to the next element and <code>*p<\/code> reads it.",
+    "tests": [
+      {
+        "stdin": "4\n1 2 3 4\n",
+        "expected": "10\n"
+      },
+      {
+        "stdin": "1\n-5\n",
+        "expected": "-5\n"
+      },
+      {
+        "stdin": "3\n0 0 0\n",
+        "expected": "0\n"
+      },
+      {
+        "stdin": "5\n10 -20 30 -40 50\n",
+        "expected": "30\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n\nint sum(const int *begin, const int *end) {\n    // Walk a pointer from begin to end\n    return 0;\n}\n\nint main(void) {\n    int n, arr[100];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++)\n        scanf(\"%d\", &arr[i]);\n    printf(\"%d\\n\", sum(arr, arr + n));\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nint sum(const int *begin, const int *end) {\n    int total = 0;\n    for (const int *p = begin; p != end; p++)\n        total += *p;\n    return total;\n}\n\nint main(void) {\n    int n, arr[100];\n    if (scanf(\"%d\", &n) != 1) return 1;\n    for (int i = 0; i < n; i++)\n        if (scanf(\"%d\", &arr[i]) != 1) return 1;\n    printf(\"%d\\n\", sum(arr, arr + n));\n    return 0;\n}\n"
+  },
+  {
     "id": "min-max-pointers",
     "title": "Min and Max via Pointers",
     "topic": "Pointers",
@@ -583,6 +1187,62 @@ window.EXERCISES = [
     ],
     "starter": "#include <stdio.h>\n\nvoid min_max(const int *arr, int n, int *min, int *max) {\n    // Find the smallest and largest elements\n\n}\n\nint main(void) {\n    int n, arr[100];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++)\n        scanf(\"%d\", &arr[i]);\n\n    int lo = 0, hi = 0;\n    min_max(arr, n, &lo, &hi);\n    printf(\"%d %d\\n\", lo, hi);\n    return 0;\n}\n",
     "solution": "#include <stdio.h>\n\nvoid min_max(const int *arr, int n, int *min, int *max) {\n    *min = *max = arr[0];\n    for (int i = 1; i < n; i++) {\n        if (arr[i] < *min) *min = arr[i];\n        if (arr[i] > *max) *max = arr[i];\n    }\n}\n\nint main(void) {\n    int n, arr[100];\n    if (scanf(\"%d\", &n) != 1) return 1;\n    for (int i = 0; i < n; i++)\n        if (scanf(\"%d\", &arr[i]) != 1) return 1;\n\n    int lo = 0, hi = 0;\n    min_max(arr, n, &lo, &hi);\n    printf(\"%d %d\\n\", lo, hi);\n    return 0;\n}\n"
+  },
+  {
+    "id": "reverse-with-pointers",
+    "title": "Reverse with Two Pointers",
+    "topic": "Pointers",
+    "difficulty": "medium",
+    "description": "<p>Implement<\/p>\n<pre>void reverse(int *left, int *right);<\/pre>\n<p>which reverses the elements from <code>left<\/code> to <code>right<\/code> (both inclusive) <em>in place<\/em>, using two pointers that move toward each other. <code>main<\/code> reads the array, calls <code>reverse(arr, arr + n - 1)<\/code> and prints it.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  5\n        1 2 3 4 5\nOutput: 5 4 3 2 1<\/pre>",
+    "hint": "While <code>left &lt; right<\/code>: swap <code>*left<\/code> and <code>*right<\/code>, then <code>left++<\/code> and <code>right--<\/code>. Comparing pointers into the same array with <code>&lt;<\/code> is allowed.",
+    "tests": [
+      {
+        "stdin": "5\n1 2 3 4 5\n",
+        "expected": "5 4 3 2 1\n"
+      },
+      {
+        "stdin": "1\n7\n",
+        "expected": "7\n"
+      },
+      {
+        "stdin": "4\n1 2 3 4\n",
+        "expected": "4 3 2 1\n"
+      },
+      {
+        "stdin": "2\n-1 1\n",
+        "expected": "1 -1\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n\nvoid reverse(int *left, int *right) {\n    // Swap the ends and move inward\n\n}\n\nint main(void) {\n    int n, arr[100];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++)\n        scanf(\"%d\", &arr[i]);\n\n    reverse(arr, arr + n - 1);\n\n    for (int i = 0; i < n; i++)\n        printf(i ? \" %d\" : \"%d\", arr[i]);\n    printf(\"\\n\");\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nvoid reverse(int *left, int *right) {\n    while (left < right) {\n        int tmp = *left;\n        *left = *right;\n        *right = tmp;\n        left++;\n        right--;\n    }\n}\n\nint main(void) {\n    int n, arr[100];\n    if (scanf(\"%d\", &n) != 1) return 1;\n    for (int i = 0; i < n; i++)\n        if (scanf(\"%d\", &arr[i]) != 1) return 1;\n\n    reverse(arr, arr + n - 1);\n\n    for (int i = 0; i < n; i++)\n        printf(i ? \" %d\" : \"%d\", arr[i]);\n    printf(\"\\n\");\n    return 0;\n}\n"
+  },
+  {
+    "id": "find-char",
+    "title": "Find a Character",
+    "topic": "Pointers",
+    "difficulty": "medium",
+    "description": "<p>Implement your own version of <code>strchr<\/code>:<\/p>\n<pre>const char *find_char(const char *s, char c);<\/pre>\n<p>It returns a pointer to the first occurrence of <code>c<\/code> in <code>s<\/code>, or <code>NULL<\/code> if there is none. Don't include <code>&lt;string.h&gt;<\/code>. <code>main<\/code> reads a word and a character, and uses your pointer to print the index (by pointer subtraction) and the rest of the word.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  hello l\nOutput: found at index 2: llo<\/pre>",
+    "hint": "Loop while <code>*s != '\\0'<\/code>: if <code>*s == c<\/code> return <code>s<\/code>, otherwise <code>s++<\/code>. After the loop, return <code>NULL<\/code>.",
+    "tests": [
+      {
+        "stdin": "hello l\n",
+        "expected": "found at index 2: llo\n"
+      },
+      {
+        "stdin": "hello z\n",
+        "expected": "not found\n"
+      },
+      {
+        "stdin": "banana a\n",
+        "expected": "found at index 1: anana\n"
+      },
+      {
+        "stdin": "x x\n",
+        "expected": "found at index 0: x\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n\nconst char *find_char(const char *s, char c) {\n    // Return a pointer to the first c in s, or NULL\n    return NULL;\n}\n\nint main(void) {\n    char word[100], c;\n    scanf(\"%99s %c\", word, &c);\n\n    const char *p = find_char(word, c);\n    if (p == NULL)\n        printf(\"not found\\n\");\n    else\n        printf(\"found at index %d: %s\\n\", (int)(p - word), p);\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nconst char *find_char(const char *s, char c) {\n    while (*s != '\\0') {\n        if (*s == c) return s;\n        s++;\n    }\n    return NULL;\n}\n\nint main(void) {\n    char word[100], c;\n    if (scanf(\"%99s %c\", word, &c) != 2) return 1;\n\n    const char *p = find_char(word, c);\n    if (p == NULL)\n        printf(\"not found\\n\");\n    else\n        printf(\"found at index %d: %s\\n\", (int)(p - word), p);\n    return 0;\n}\n"
   },
   {
     "id": "rectangle-struct",
@@ -633,6 +1293,90 @@ window.EXERCISES = [
     "solution": "#include <stdio.h>\n\nstruct Student {\n    char name[32];\n    int score;\n};\n\nint main(void) {\n    int n;\n    struct Student s[50];\n    if (scanf(\"%d\", &n) != 1) return 1;\n    for (int i = 0; i < n; i++)\n        if (scanf(\"%31s %d\", s[i].name, &s[i].score) != 2) return 1;\n\n    int best = 0;\n    for (int i = 1; i < n; i++)\n        if (s[i].score > s[best].score)\n            best = i;\n\n    printf(\"%s %d\\n\", s[best].name, s[best].score);\n    return 0;\n}\n"
   },
   {
+    "id": "fraction-add",
+    "title": "Adding Fractions",
+    "topic": "Structs",
+    "difficulty": "medium",
+    "description": "<p>Given<\/p>\n<pre>struct Fraction {\n    int num;   // numerator\n    int den;   // denominator, always positive\n};<\/pre>\n<p>implement <code>struct Fraction add(struct Fraction a, struct Fraction b)<\/code>, which returns the sum <strong>reduced to lowest terms<\/strong>. A zero result is written <code>0/1<\/code>. <code>main<\/code> reads two fractions like <code>1/2 1/3<\/code> and prints the result.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  1/2 1/3\nOutput: 5/6<\/pre>",
+    "hint": "<code>a/b + c/d = (a&middot;d + c&middot;b) / (b&middot;d)<\/code>. Then divide the numerator and denominator by their greatest common divisor. Use the absolute value of the numerator when computing the gcd, since it can be negative.",
+    "tests": [
+      {
+        "stdin": "1/2 1/3\n",
+        "expected": "5/6\n"
+      },
+      {
+        "stdin": "1/4 1/4\n",
+        "expected": "1/2\n"
+      },
+      {
+        "stdin": "2/3 1/3\n",
+        "expected": "1/1\n"
+      },
+      {
+        "stdin": "-1/2 1/3\n",
+        "expected": "-1/6\n"
+      },
+      {
+        "stdin": "3/4 -3/4\n",
+        "expected": "0/1\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n\nstruct Fraction {\n    int num;\n    int den;\n};\n\nstruct Fraction add(struct Fraction a, struct Fraction b) {\n    struct Fraction result = {0, 1};\n    // Compute a + b and reduce it\n    return result;\n}\n\nint main(void) {\n    struct Fraction a, b;\n    scanf(\"%d/%d %d/%d\", &a.num, &a.den, &b.num, &b.den);\n    struct Fraction s = add(a, b);\n    printf(\"%d/%d\\n\", s.num, s.den);\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nstruct Fraction {\n    int num;\n    int den;\n};\n\nint gcd(int a, int b) {\n    return b == 0 ? a : gcd(b, a % b);\n}\n\nstruct Fraction add(struct Fraction a, struct Fraction b) {\n    struct Fraction r;\n    r.num = a.num * b.den + b.num * a.den;\n    r.den = a.den * b.den;\n    int g = gcd(r.num < 0 ? -r.num : r.num, r.den);\n    r.num /= g;\n    r.den /= g;\n    return r;\n}\n\nint main(void) {\n    struct Fraction a, b;\n    if (scanf(\"%d/%d %d/%d\", &a.num, &a.den, &b.num, &b.den) != 4) return 1;\n    struct Fraction s = add(a, b);\n    printf(\"%d/%d\\n\", s.num, s.den);\n    return 0;\n}\n"
+  },
+  {
+    "id": "sort-students",
+    "title": "Sorting Students",
+    "topic": "Structs",
+    "difficulty": "hard",
+    "description": "<p>The input starts with <code>n<\/code> (<code>1 &le; n &le; 50<\/code>), followed by <code>n<\/code> lines, each with a name (one word, at most 31 characters, starting with a capital letter) and a score.<\/p>\n<p>Print the students sorted by score from highest to lowest, one per line as <code>name score<\/code>. Students with the same score are ordered alphabetically by name.<\/p>\n<h4>Example<\/h4>\n<pre>Input:\n4\nCarl 90\nAlice 95\nBob 90\nDana 70\nOutput:\nAlice 95\nBob 90\nCarl 90\nDana 70<\/pre>",
+    "hint": "Store the students in an array of structs and sort it with any simple sort (e.g. bubble sort), swapping whole structs. Write a function <code>int comes_before(struct Student a, struct Student b)<\/code>: higher score first, and if the scores are equal, <code>strcmp(a.name, b.name) &lt; 0<\/code>.",
+    "tests": [
+      {
+        "stdin": "4\nCarl 90\nAlice 95\nBob 90\nDana 70\n",
+        "expected": "Alice 95\nBob 90\nCarl 90\nDana 70\n"
+      },
+      {
+        "stdin": "1\nSolo 42\n",
+        "expected": "Solo 42\n"
+      },
+      {
+        "stdin": "3\nZoe 50\nAmy 50\nMax 50\n",
+        "expected": "Amy 50\nMax 50\nZoe 50\n"
+      },
+      {
+        "stdin": "3\nAnn 1\nBen 2\nCid 3\n",
+        "expected": "Cid 3\nBen 2\nAnn 1\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n#include <string.h>\n\nstruct Student {\n    char name[32];\n    int score;\n};\n\nint main(void) {\n    int n;\n    struct Student s[50];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++)\n        scanf(\"%31s %d\", s[i].name, &s[i].score);\n\n    // Sort s, then print every student\n\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n#include <string.h>\n\nstruct Student {\n    char name[32];\n    int score;\n};\n\nint comes_before(struct Student a, struct Student b) {\n    if (a.score != b.score) return a.score > b.score;\n    return strcmp(a.name, b.name) < 0;\n}\n\nint main(void) {\n    int n;\n    struct Student s[50];\n    if (scanf(\"%d\", &n) != 1) return 1;\n    for (int i = 0; i < n; i++)\n        if (scanf(\"%31s %d\", s[i].name, &s[i].score) != 2) return 1;\n\n    for (int i = 0; i < n - 1; i++) {\n        for (int j = 0; j < n - 1 - i; j++) {\n            if (comes_before(s[j + 1], s[j])) {\n                struct Student tmp = s[j];\n                s[j] = s[j + 1];\n                s[j + 1] = tmp;\n            }\n        }\n    }\n\n    for (int i = 0; i < n; i++)\n        printf(\"%s %d\\n\", s[i].name, s[i].score);\n    return 0;\n}\n"
+  },
+  {
+    "id": "join-words",
+    "title": "Join Two Words",
+    "topic": "Memory",
+    "difficulty": "medium",
+    "description": "<p>Implement<\/p>\n<pre>char *join(const char *a, const char *b);<\/pre>\n<p>which returns a <strong>newly allocated<\/strong> string containing <code>a<\/code>, a single space, and <code>b<\/code>. Allocate exactly as many bytes as needed (don't forget the <code>'\\0'<\/code>). <code>main<\/code> reads two words, prints the joined string and frees it.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  hello world\nOutput: hello world<\/pre>",
+    "hint": "You need <code>strlen(a) + 1 + strlen(b) + 1<\/code> bytes. After <code>malloc<\/code>, build the result with <code>strcpy(r, a); strcat(r, \" \"); strcat(r, b);<\/code>, or copy the characters in a loop.",
+    "tests": [
+      {
+        "stdin": "hello world\n",
+        "expected": "hello world\n"
+      },
+      {
+        "stdin": "a b\n",
+        "expected": "a b\n"
+      },
+      {
+        "stdin": "C programming\n",
+        "expected": "C programming\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nchar *join(const char *a, const char *b) {\n    // malloc a buffer of the right size and fill it\n    return NULL;\n}\n\nint main(void) {\n    char a[101], b[101];\n    scanf(\"%100s %100s\", a, b);\n\n    char *joined = join(a, b);\n    if (joined == NULL) {\n        printf(\"(null)\\n\");\n        return 0;\n    }\n    printf(\"%s\\n\", joined);\n    free(joined);\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nchar *join(const char *a, const char *b) {\n    size_t len = strlen(a) + 1 + strlen(b) + 1;\n    char *r = malloc(len);\n    if (r == NULL) return NULL;\n    strcpy(r, a);\n    strcat(r, \" \");\n    strcat(r, b);\n    return r;\n}\n\nint main(void) {\n    char a[101], b[101];\n    if (scanf(\"%100s %100s\", a, b) != 2) return 1;\n\n    char *joined = join(a, b);\n    if (joined == NULL) {\n        printf(\"(null)\\n\");\n        return 0;\n    }\n    printf(\"%s\\n\", joined);\n    free(joined);\n    return 0;\n}\n"
+  },
+  {
     "id": "dynamic-array",
     "title": "Dynamic Array",
     "topic": "Memory",
@@ -659,5 +1403,33 @@ window.EXERCISES = [
     ],
     "starter": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n    // 1. malloc space for n ints\n    // 2. read the numbers and compute their sum\n    // 3. print the numbers greater than the average\n    // 4. free the memory\n\n    return 0;\n}\n",
     "solution": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1 || n <= 0) return 1;\n\n    int *arr = malloc((size_t)n * sizeof *arr);\n    if (arr == NULL) return 1;\n\n    long long sum = 0;\n    for (int i = 0; i < n; i++) {\n        if (scanf(\"%d\", &arr[i]) != 1) {\n            free(arr);\n            return 1;\n        }\n        sum += arr[i];\n    }\n\n    int printed = 0;\n    for (int i = 0; i < n; i++) {\n        if ((long long)arr[i] * n > sum) {\n            printf(printed ? \" %d\" : \"%d\", arr[i]);\n            printed = 1;\n        }\n    }\n    printf(\"\\n\");\n\n    free(arr);\n    return 0;\n}\n"
+  },
+  {
+    "id": "read-until-eof",
+    "title": "Read Until End of Input",
+    "topic": "Memory",
+    "difficulty": "hard",
+    "description": "<p>This time you're not told how many numbers there are: read integers until the input runs out. Store them in an array that <strong>grows as needed<\/strong> with <code>realloc<\/code>, then print how many numbers you read on the first line, and the numbers in reverse order on the second line (an empty line if there were none).<\/p>\n<h4>Example<\/h4>\n<pre>Input:  1 2 3\nOutput:\n3\n3 2 1<\/pre>",
+    "hint": "<code>while (scanf(\"%d\", &amp;x) == 1)<\/code> stops at the end of the input. Start with a small capacity and double it whenever the array is full. Assign <code>realloc<\/code>'s result to a temporary pointer and check it for <code>NULL<\/code>. The Memory lesson has a worked example.",
+    "tests": [
+      {
+        "stdin": "1 2 3\n",
+        "expected": "3\n3 2 1\n"
+      },
+      {
+        "stdin": "",
+        "expected": "0\n\n"
+      },
+      {
+        "stdin": "42\n",
+        "expected": "1\n42\n"
+      },
+      {
+        "stdin": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 133 134 135 136 137 138 139 140 141 142 143 144 145 146 147 148 149 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 170 171 172 173 174 175 176 177 178 179 180 181 182 183 184 185 186 187 188 189 190 191 192 193 194 195 196 197 198 199 200 201 202 203 204 205 206 207 208 209 210 211 212 213 214 215 216 217 218 219 220 221 222 223 224 225 226 227 228 229 230 231 232 233 234 235 236 237 238 239 240 241 242 243 244 245 246 247 248 249 250 251 252 253 254 255 256 257 258 259 260 261 262 263 264 265 266 267 268 269 270 271 272 273 274 275 276 277 278 279 280 281 282 283 284 285 286 287 288 289 290 291 292 293 294 295 296 297 298 299 300 301 302 303 304 305 306 307 308 309 310 311 312 313 314 315 316 317 318 319 320 321 322 323 324 325 326 327 328 329 330 331 332 333 334 335 336 337 338 339 340 341 342 343 344 345 346 347 348 349 350 351 352 353 354 355 356 357 358 359 360 361 362 363 364 365 366 367 368 369 370 371 372 373 374 375 376 377 378 379 380 381 382 383 384 385 386 387 388 389 390 391 392 393 394 395 396 397 398 399 400 401 402 403 404 405 406 407 408 409 410 411 412 413 414 415 416 417 418 419 420 421 422 423 424 425 426 427 428 429 430 431 432 433 434 435 436 437 438 439 440 441 442 443 444 445 446 447 448 449 450 451 452 453 454 455 456 457 458 459 460 461 462 463 464 465 466 467 468 469 470 471 472 473 474 475 476 477 478 479 480 481 482 483 484 485 486 487 488 489 490 491 492 493 494 495 496 497 498 499 500 501 502 503 504 505 506 507 508 509 510 511 512 513 514 515 516 517 518 519 520 521 522 523 524 525 526 527 528 529 530 531 532 533 534 535 536 537 538 539 540 541 542 543 544 545 546 547 548 549 550 551 552 553 554 555 556 557 558 559 560 561 562 563 564 565 566 567 568 569 570 571 572 573 574 575 576 577 578 579 580 581 582 583 584 585 586 587 588 589 590 591 592 593 594 595 596 597 598 599 600 601 602 603 604 605 606 607 608 609 610 611 612 613 614 615 616 617 618 619 620 621 622 623 624 625 626 627 628 629 630 631 632 633 634 635 636 637 638 639 640 641 642 643 644 645 646 647 648 649 650 651 652 653 654 655 656 657 658 659 660 661 662 663 664 665 666 667 668 669 670 671 672 673 674 675 676 677 678 679 680 681 682 683 684 685 686 687 688 689 690 691 692 693 694 695 696 697 698 699 700 701 702 703 704 705 706 707 708 709 710 711 712 713 714 715 716 717 718 719 720 721 722 723 724 725 726 727 728 729 730 731 732 733 734 735 736 737 738 739 740 741 742 743 744 745 746 747 748 749 750 751 752 753 754 755 756 757 758 759 760 761 762 763 764 765 766 767 768 769 770 771 772 773 774 775 776 777 778 779 780 781 782 783 784 785 786 787 788 789 790 791 792 793 794 795 796 797 798 799 800 801 802 803 804 805 806 807 808 809 810 811 812 813 814 815 816 817 818 819 820 821 822 823 824 825 826 827 828 829 830 831 832 833 834 835 836 837 838 839 840 841 842 843 844 845 846 847 848 849 850 851 852 853 854 855 856 857 858 859 860 861 862 863 864 865 866 867 868 869 870 871 872 873 874 875 876 877 878 879 880 881 882 883 884 885 886 887 888 889 890 891 892 893 894 895 896 897 898 899 900 901 902 903 904 905 906 907 908 909 910 911 912 913 914 915 916 917 918 919 920 921 922 923 924 925 926 927 928 929 930 931 932 933 934 935 936 937 938 939 940 941 942 943 944 945 946 947 948 949 950 951 952 953 954 955 956 957 958 959 960 961 962 963 964 965 966 967 968 969 970 971 972 973 974 975 976 977 978 979 980 981 982 983 984 985 986 987 988 989 990 991 992 993 994 995 996 997 998 999 1000\n",
+        "expected": "1000\n1000 999 998 997 996 995 994 993 992 991 990 989 988 987 986 985 984 983 982 981 980 979 978 977 976 975 974 973 972 971 970 969 968 967 966 965 964 963 962 961 960 959 958 957 956 955 954 953 952 951 950 949 948 947 946 945 944 943 942 941 940 939 938 937 936 935 934 933 932 931 930 929 928 927 926 925 924 923 922 921 920 919 918 917 916 915 914 913 912 911 910 909 908 907 906 905 904 903 902 901 900 899 898 897 896 895 894 893 892 891 890 889 888 887 886 885 884 883 882 881 880 879 878 877 876 875 874 873 872 871 870 869 868 867 866 865 864 863 862 861 860 859 858 857 856 855 854 853 852 851 850 849 848 847 846 845 844 843 842 841 840 839 838 837 836 835 834 833 832 831 830 829 828 827 826 825 824 823 822 821 820 819 818 817 816 815 814 813 812 811 810 809 808 807 806 805 804 803 802 801 800 799 798 797 796 795 794 793 792 791 790 789 788 787 786 785 784 783 782 781 780 779 778 777 776 775 774 773 772 771 770 769 768 767 766 765 764 763 762 761 760 759 758 757 756 755 754 753 752 751 750 749 748 747 746 745 744 743 742 741 740 739 738 737 736 735 734 733 732 731 730 729 728 727 726 725 724 723 722 721 720 719 718 717 716 715 714 713 712 711 710 709 708 707 706 705 704 703 702 701 700 699 698 697 696 695 694 693 692 691 690 689 688 687 686 685 684 683 682 681 680 679 678 677 676 675 674 673 672 671 670 669 668 667 666 665 664 663 662 661 660 659 658 657 656 655 654 653 652 651 650 649 648 647 646 645 644 643 642 641 640 639 638 637 636 635 634 633 632 631 630 629 628 627 626 625 624 623 622 621 620 619 618 617 616 615 614 613 612 611 610 609 608 607 606 605 604 603 602 601 600 599 598 597 596 595 594 593 592 591 590 589 588 587 586 585 584 583 582 581 580 579 578 577 576 575 574 573 572 571 570 569 568 567 566 565 564 563 562 561 560 559 558 557 556 555 554 553 552 551 550 549 548 547 546 545 544 543 542 541 540 539 538 537 536 535 534 533 532 531 530 529 528 527 526 525 524 523 522 521 520 519 518 517 516 515 514 513 512 511 510 509 508 507 506 505 504 503 502 501 500 499 498 497 496 495 494 493 492 491 490 489 488 487 486 485 484 483 482 481 480 479 478 477 476 475 474 473 472 471 470 469 468 467 466 465 464 463 462 461 460 459 458 457 456 455 454 453 452 451 450 449 448 447 446 445 444 443 442 441 440 439 438 437 436 435 434 433 432 431 430 429 428 427 426 425 424 423 422 421 420 419 418 417 416 415 414 413 412 411 410 409 408 407 406 405 404 403 402 401 400 399 398 397 396 395 394 393 392 391 390 389 388 387 386 385 384 383 382 381 380 379 378 377 376 375 374 373 372 371 370 369 368 367 366 365 364 363 362 361 360 359 358 357 356 355 354 353 352 351 350 349 348 347 346 345 344 343 342 341 340 339 338 337 336 335 334 333 332 331 330 329 328 327 326 325 324 323 322 321 320 319 318 317 316 315 314 313 312 311 310 309 308 307 306 305 304 303 302 301 300 299 298 297 296 295 294 293 292 291 290 289 288 287 286 285 284 283 282 281 280 279 278 277 276 275 274 273 272 271 270 269 268 267 266 265 264 263 262 261 260 259 258 257 256 255 254 253 252 251 250 249 248 247 246 245 244 243 242 241 240 239 238 237 236 235 234 233 232 231 230 229 228 227 226 225 224 223 222 221 220 219 218 217 216 215 214 213 212 211 210 209 208 207 206 205 204 203 202 201 200 199 198 197 196 195 194 193 192 191 190 189 188 187 186 185 184 183 182 181 180 179 178 177 176 175 174 173 172 171 170 169 168 167 166 165 164 163 162 161 160 159 158 157 156 155 154 153 152 151 150 149 148 147 146 145 144 143 142 141 140 139 138 137 136 135 134 133 132 131 130 129 128 127 126 125 124 123 122 121 120 119 118 117 116 115 114 113 112 111 110 109 108 107 106 105 104 103 102 101 100 99 98 97 96 95 94 93 92 91 90 89 88 87 86 85 84 83 82 81 80 79 78 77 76 75 74 73 72 71 70 69 68 67 66 65 64 63 62 61 60 59 58 57 56 55 54 53 52 51 50 49 48 47 46 45 44 43 42 41 40 39 38 37 36 35 34 33 32 31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 15 14 13 12 11 10 9 8 7 6 5 4 3 2 1\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int capacity = 4, count = 0;\n    int *a = malloc(capacity * sizeof *a);\n    if (a == NULL) return 1;\n\n    // Read numbers until scanf fails, growing a with realloc when full\n\n    // Print count, then the numbers in reverse order\n\n    free(a);\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int capacity = 4, count = 0;\n    int *a = malloc(capacity * sizeof *a);\n    if (a == NULL) return 1;\n\n    int x;\n    while (scanf(\"%d\", &x) == 1) {\n        if (count == capacity) {\n            capacity *= 2;\n            int *bigger = realloc(a, capacity * sizeof *a);\n            if (bigger == NULL) {\n                free(a);\n                return 1;\n            }\n            a = bigger;\n        }\n        a[count++] = x;\n    }\n\n    printf(\"%d\\n\", count);\n    for (int i = count - 1; i >= 0; i--)\n        printf(i < count - 1 ? \" %d\" : \"%d\", a[i]);\n    printf(\"\\n\");\n\n    free(a);\n    return 0;\n}\n"
   }
 ];

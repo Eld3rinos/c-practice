@@ -1,0 +1,29 @@
+{
+  "title": "Primes in a Range",
+  "topic": "Functions",
+  "difficulty": "medium",
+  "description": "<p>Read two integers <code>a</code> and <code>b</code> (<code>1 &le; a &le; b &le; 10000</code>) and print every prime number between them (inclusive) on one line, separated by spaces. If there are none, print <code>none</code>.</p>\n<p>Write a helper function <code>int is_prime(int n)</code> and call it from a loop in <code>main</code>.</p>\n<h4>Example</h4>\n<pre>Input:  1 20\nOutput: 2 3 5 7 11 13 17 19</pre>",
+  "hint": "Reuse your solution to <em>Prime Check</em>. Keep a counter of how many primes you've printed: it tells you whether to print a space first, and whether to print <code>none</code> at the end.",
+  "tests": [
+    {
+      "stdin": "1 20\n",
+      "expected": "2 3 5 7 11 13 17 19\n"
+    },
+    {
+      "stdin": "14 16\n",
+      "expected": "none\n"
+    },
+    {
+      "stdin": "2 2\n",
+      "expected": "2\n"
+    },
+    {
+      "stdin": "90 110\n",
+      "expected": "97 101 103 107 109\n"
+    },
+    {
+      "stdin": "1 1\n",
+      "expected": "none\n"
+    }
+  ]
+}

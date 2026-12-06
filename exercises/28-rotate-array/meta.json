@@ -1,0 +1,29 @@
+{
+  "title": "Rotate an Array",
+  "topic": "Arrays",
+  "difficulty": "hard",
+  "description": "<p>Read <code>n</code> (<code>1 &le; n &le; 100</code>), then <code>n</code> integers, then a number <code>k</code> (<code>k &ge; 0</code>, possibly larger than <code>n</code>). Rotate the array <strong>left</strong> by <code>k</code> positions and print it.</p>\n<p>Rotating left by one moves every element one place to the left, and the first element goes to the end.</p>\n<h4>Example</h4>\n<pre>Input:  5\n        1 2 3 4 5\n        2\nOutput: 3 4 5 1 2</pre>",
+  "hint": "Rotating by <code>n</code> changes nothing, so use <code>k % n</code>. The element that ends up at position <code>i</code> comes from position <code>(i + k) % n</code>, so you can fill a second array, or just print in that order.",
+  "tests": [
+    {
+      "stdin": "5\n1 2 3 4 5\n2\n",
+      "expected": "3 4 5 1 2\n"
+    },
+    {
+      "stdin": "5\n1 2 3 4 5\n0\n",
+      "expected": "1 2 3 4 5\n"
+    },
+    {
+      "stdin": "5\n1 2 3 4 5\n7\n",
+      "expected": "3 4 5 1 2\n"
+    },
+    {
+      "stdin": "1\n9\n3\n",
+      "expected": "9\n"
+    },
+    {
+      "stdin": "4\n10 20 30 40\n3\n",
+      "expected": "40 10 20 30\n"
+    }
+  ]
+}
