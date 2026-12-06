@@ -7,6 +7,8 @@
 
   var KEY = "cpractice.game";
   var EXERCISES = window.EXERCISES || [];
+  var LESSONS = window.LESSONS || [];
+  var LESSON_XP = 10;
 
   var BASE_XP = { easy: 10, medium: 25, hard: 50 };
   var FIRST_TRY_BONUS = 0.5;   // +50% of base
@@ -31,6 +33,7 @@
       exercises: {},           // id -> { attempts, failed, hint, solution, solved, firstTry, xp, solvedAt, lastCompileFailed }
       streak: { current: 0, best: 0, last: null },
       achievements: {},        // id -> unlocked timestamp
+      lessons: {},             // id -> { read, quiz: { questionIndex: firstChosenOption } }
       stats: { submits: 0, playgroundRuns: 0 },
     };
   }
@@ -155,6 +158,23 @@
       progress: function () { return [items.filter(function (e) { return state.exercises[e.id] && state.exercises[e.id].solved; }).length, items.length]; },
     });
   });
+
+  function lessonsRead() {
+    return LESSONS.filter(function (l) { return state.lessons[l.id] && state.lessons[l.id].read; }).length;
+  }
+  function perfectQuiz(l) {
+    var ls = state.lessons[l.id];
+    return !!(ls && l.quiz.length && l.quiz.every(function (q, i) { return ls.quiz[i] === q.answer; }));
+  }
+
+  if (LESSONS.length) {
+    ACHIEVEMENTS.push({ id: "first-lesson", icon: "📖", name: "Student", desc: "Read your first lesson.", xp: 5,
+      check: function () { return lessonsRead() >= 1; } });
+    ACHIEVEMENTS.push({ id: "quiz-whiz", icon: "🎓", name: "Quiz Whiz", desc: "Answer every quiz question of a lesson correctly on the first try.", xp: 15,
+      check: function () { return LESSONS.some(perfectQuiz); } });
+    ACHIEVEMENTS.push({ id: "bookworm", icon: "📚", name: "Bookworm", desc: "Read every lesson.", xp: 30,
+      progress: function () { return [lessonsRead(), LESSONS.length]; } });
+  }
 
   ACHIEVEMENTS.push({ id: "completionist", icon: "👑", name: "Completionist", desc: "Solve every exercise.", xp: 100,
     progress: function () { return [solvedList().length, EXERCISES.length]; } });
@@ -283,6 +303,29 @@
       return out;
     }),
 
+    lessonState: function (id) {
+      var ls = state.lessons[id];
+      return ls ? { read: !!ls.read, quiz: ls.quiz || {} } : { read: false, quiz: {} };
+    },
+
+    LESSON_XP: LESSON_XP,
+
+    markLessonRead: wrap(function (id) {
+      var ls = state.lessons[id] || (state.lessons[id] = { read: false, quiz: {} });
+      if (ls.read) return {};
+      ls.read = true;
+      state.xp += LESSON_XP;
+      return { breakdown: [{ label: "Lesson read", xp: LESSON_XP }], achievements: checkAchievements({}) };
+    }),
+
+    /* Only the first answer to each question is recorded. */
+    answerQuiz: wrap(function (id, index, choice) {
+      var ls = state.lessons[id] || (state.lessons[id] = { read: false, quiz: {} });
+      if (index in ls.quiz) return {};
+      ls.quiz[index] = choice;
+      return { achievements: checkAchievements({}) };
+    }),
+
     recordPlaygroundRun: wrap(function () {
       state.stats.playgroundRuns++;
       return { achievements: checkAchievements({}) };
@@ -325,6 +368,8 @@
         noHelp: count(function (s) { return !s.hint && !s.solution; }),
         submits: state.stats.submits,
         playgroundRuns: state.stats.playgroundRuns,
+        lessonsRead: lessonsRead(),
+        lessonsTotal: LESSONS.length,
         achievements: Object.keys(state.achievements).length,
         achievementsTotal: ACHIEVEMENTS.length,
       };

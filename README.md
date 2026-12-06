@@ -1,10 +1,12 @@
 # C Practice
 
-A small static website for practicing C by writing short programs in the browser. Every exercise has a problem statement, starter code, a hint, a reference solution, and tests. Press **Submit** and your code is compiled with GCC and checked against every test.
+A small static website for learning C in the browser. Each topic starts with a **lesson** (explanations, runnable examples and a quiz) followed by **exercises**: write a short program, press **Submit**, and your code is compiled with GCC and checked against tests.
 
 **Features**
 
-- 24 exercises across 9 topics: basics, conditionals, loops, functions, arrays, strings, pointers, structs and dynamic memory
+- A **learning path** of 9 topics: basics, conditionals, loops, functions, arrays, strings, pointers, structs and dynamic memory
+- **9 lessons**, one per topic, with runnable examples (▶ Run or open in the Playground), common mistakes, key takeaways and a short quiz
+- **24 exercises** with starter code, hints, reference solutions and tests
 - A code editor with C syntax highlighting; lines with errors and warnings are highlighted after you compile
 - **Run** with your own input, or **Submit** to check your code against every test
 - A free-form **Playground** for anything else
@@ -47,6 +49,12 @@ assets/
   runner.js             talks to the online compilers
   game.js               XP, levels, streaks and achievements
   exercises.js          GENERATED from exercises/ by scripts/build.py
+  lessons.js            GENERATED from lessons/ by scripts/build.py
+lessons/
+  01-basics/
+    lesson.md           the lesson text (small Markdown dialect, see below)
+    meta.json           topic, title, summary, quiz
+  ...
 exercises/
   01-hello-world/
     meta.json           title, topic, difficulty, description, hint, tests
@@ -54,8 +62,8 @@ exercises/
     solution.c          reference solution
   ...
 scripts/
-  build.py              bundles exercises/ into assets/exercises.js
-  verify.py             compiles every solution with gcc and runs the tests
+  build.py              bundles exercises/ and lessons/ into assets/
+  verify.py             compiles every solution and lesson example with gcc
 ```
 
 ## Adding an exercise
@@ -89,6 +97,43 @@ scripts/
    ```
 
    `verify.py` also checks that `starter.c` compiles and that `solution.c` compiles with `-Wall -Wextra -Werror`. CI runs both scripts on every push and pull request.
+
+## Writing a lesson
+
+1. Create `lessons/NN-your-slug/`. Its `meta.json` must name a `topic` that matches the exercises' topic exactly:
+
+   ```json
+   {
+     "topic": "Loops",
+     "title": "Repeating Things with Loops",
+     "summary": "One sentence shown on the learning path.",
+     "quiz": [
+       {
+         "q": "How many times does <code>for (int i = 0; i &lt; 10; i++)</code> run?",
+         "options": ["9", "10", "11"],
+         "answer": 1,
+         "explain": "i goes from 0 to 9."
+       }
+     ]
+   }
+   ```
+
+   `answer` is the index of the correct option. `q`, `options` and `explain` are HTML.
+
+2. Write `lesson.md`. Supported syntax: `#` / `##` headings (the title comes from `meta.json`), paragraphs, `-` and `1.` lists, `> ` callouts, `| tables |` (`\|` for a literal pipe), inline `` `code` ``, `**bold**`, `*italic*`, `[links](url)`, and fenced code blocks.
+
+   A block fenced with ` ```c run ` becomes a runnable example on the page. Add `stdin="..."` to give it input (use `\n` for new lines):
+
+   ````md
+   ```c run stdin="3 4"
+   #include <stdio.h>
+   int main(void) { ... }
+   ```
+   ````
+
+   `verify.py` compiles every runnable example with `-Wall -Wextra -Werror` and checks that it exits with status 0. Plain ` ```c ` blocks are only highlighted and not compiled.
+
+3. Run `python3 scripts/build.py` and `python3 scripts/verify.py`.
 
 ## License
 

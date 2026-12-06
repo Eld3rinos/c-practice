@@ -3,6 +3,7 @@
   "use strict";
 
   var EXERCISES = window.EXERCISES || [];
+  var LESSONS = window.LESSONS || [];
   var Runner = window.Runner;
   var Game = window.Game;
   var KEY = "cpractice.";
@@ -36,6 +37,32 @@
   function byId(id) {
     for (var i = 0; i < EXERCISES.length; i++) if (EXERCISES[i].id === id) return i;
     return -1;
+  }
+  function lessonFor(topic) {
+    for (var i = 0; i < LESSONS.length; i++) if (LESSONS[i].topic === topic) return LESSONS[i];
+    return null;
+  }
+  function lessonIndex(id) {
+    for (var i = 0; i < LESSONS.length; i++) if (LESSONS[i].id === id) return i;
+    return -1;
+  }
+  /* Syntax-highlight a static <pre> with CodeMirror's runMode, if available. */
+  function highlight(pre, code) {
+    if (window.CodeMirror && window.CodeMirror.runMode) {
+      pre.textContent = "";
+      window.CodeMirror.runMode(code, "text/x-csrc", pre);
+    } else {
+      pre.textContent = code;
+    }
+  }
+  function openInPlayground(code, stdin) {
+    var existing = pgEditor ? pgEditor.get() : store.get("playground.code", PLAYGROUND_STARTER);
+    if (existing.trim() && existing !== PLAYGROUND_STARTER && existing !== code &&
+        !confirm("Replace the code currently in the Playground with this example?")) return;
+    store.set("playground.code", code);
+    store.set("playground.stdin", stdin || "");
+    if (pgEditor) { pgEditor.set(code); $("pg-stdin").value = stdin || ""; }
+    location.hash = "#/playground";
   }
   function showWhitespace(s) {
     return s === "" ? '<span class="muted">(empty)</span>' : esc(s);
@@ -203,7 +230,13 @@
           e.difficulty.indexOf(filter) === 0);
       });
       if (!items.length) return;
-      html += '<div class="topic-group"><div class="topic-name">' + esc(topic) + "</div>";
+      var lesson = lessonFor(topic);
+      var lessonLink = lesson
+        ? '<a class="topic-lesson' + (Game.lessonState(lesson.id).read ? " read" : "") + (activeId === "lesson:" + lesson.id ? " active" : "") +
+          '" href="#/learn/' + lesson.id + '" title="Read the ' + esc(topic) + ' lesson">' +
+          (Game.lessonState(lesson.id).read ? "✓ Lesson" : "📖 Lesson") + "</a>"
+        : "";
+      html += '<div class="topic-group"><div class="topic-name"><span>' + esc(topic) + "</span>" + lessonLink + "</div>";
       items.forEach(function (e) {
         var n = EXERCISES.indexOf(e) + 1;
         var gs = Game.exerciseState(e.id);
@@ -230,7 +263,7 @@
   var busy = false;
 
   function showView(name) {
-    ["home", "exercise", "playground", "profile"].forEach(function (v) {
+    ["home", "exercise", "playground", "profile", "lesson"].forEach(function (v) {
       $("view-" + v).hidden = v !== name;
     });
     var navName = name === "playground" || name === "profile" ? name : "exercises";
@@ -246,22 +279,50 @@
     return EXERCISES[0];
   }
 
+  /* The next thing to do: the first unread lesson or unsolved exercise, in course order. */
+  function nextStep() {
+    var ts = topics();
+    for (var i = 0; i < ts.length; i++) {
+      var lesson = lessonFor(ts[i]);
+      if (lesson && !Game.lessonState(lesson.id).read) return { href: "#/learn/" + lesson.id, label: "Read: " + lesson.title };
+      var ex = EXERCISES.filter(function (e) { return e.topic === ts[i] && !solved[e.id]; })[0];
+      if (ex) return { href: "#/ex/" + ex.id, label: "Practice: " + ex.title };
+    }
+    return null;
+  }
+
   function renderHome() {
     showView("home");
     renderSidebar(null);
-    var next = firstUnsolved();
-    $("start-btn").href = next ? "#/ex/" + next.id : "#/";
-    $("start-btn").textContent = EXERCISES.some(function (e) { return solved[e.id]; }) ? "Continue practicing" : "Start practicing";
+    var next = nextStep();
+    var started = EXERCISES.some(function (e) { return solved[e.id]; }) ||
+      LESSONS.some(function (l) { return Game.lessonState(l.id).read; });
+    $("start-btn").href = next ? next.href : "#/profile";
+    $("start-btn").textContent = !next ? "🎉 Course complete: see your profile" : started ? "Continue → " + next.label : "Start learning";
 
-    $("topic-grid").innerHTML = topics().map(function (topic) {
+    $("topic-grid").innerHTML = topics().map(function (topic, i) {
       var items = EXERCISES.filter(function (e) { return e.topic === topic; });
       var done = items.filter(function (e) { return solved[e.id]; }).length;
       var target = items.filter(function (e) { return !solved[e.id]; })[0] || items[0];
-      return '<a class="topic-card" href="#/ex/' + target.id + '">' +
-        "<h3>" + esc(topic) + "</h3>" +
-        "<p>" + items.map(function (e) { return esc(e.title); }).join(" · ") + "</p>" +
-        '<div class="topic-meta"><span>' + done + " / " + items.length + " solved</span>" +
-        '<div class="mini-bar"><div style="width:' + (100 * done / items.length) + '%"></div></div></div></a>';
+      var lesson = lessonFor(topic);
+      var read = lesson && Game.lessonState(lesson.id).read;
+      var complete = done === items.length && (!lesson || read);
+      return '<li class="path-step' + (complete ? " complete" : "") + '">' +
+        '<div class="path-marker">' + (complete ? "✓" : i + 1) + "</div>" +
+        '<div class="path-card">' +
+          '<div class="path-head"><h3>' + esc(topic) + "</h3>" +
+          (lesson ? '<span class="muted">' + esc(lesson.title) + "</span>" : "") + "</div>" +
+          (lesson ? "<p>" + esc(lesson.summary) + "</p>" : "") +
+          '<div class="path-progress">' +
+            (lesson ? '<span class="pill' + (read ? " done" : "") + '">' + (read ? "✓ Lesson read" : "📖 " + lesson.minutes + " min read") + "</span>" : "") +
+            '<span class="pill' + (done === items.length ? " done" : "") + '">🏋️ ' + done + " / " + items.length + " exercises</span>" +
+            '<div class="mini-bar"><div style="width:' + (100 * done / items.length) + '%"></div></div>' +
+          "</div>" +
+          '<div class="path-actions">' +
+            (lesson ? '<a class="btn small' + (read ? " ghost" : " primary") + '" href="#/learn/' + lesson.id + '">' + (read ? "Review lesson" : "Read lesson") + "</a>" : "") +
+            '<a class="btn small' + (read || !lesson ? " primary" : " ghost") + '" href="#/ex/' + target.id + '">' + (done === items.length ? "Review exercises" : "Practice →") + "</a>" +
+          "</div>" +
+        "</div></li>";
     }).join("");
   }
 
@@ -276,6 +337,9 @@
     renderSidebar(ex.id);
 
     $("ex-topic").textContent = ex.topic;
+    var exLesson = lessonFor(ex.topic);
+    if (exLesson) { $("ex-topic").href = "#/learn/" + exLesson.id; $("ex-topic").textContent = "📖 " + ex.topic; }
+    else $("ex-topic").removeAttribute("href");
     $("ex-diff").textContent = ex.difficulty;
     $("ex-diff").className = "badge diff " + ex.difficulty;
     $("ex-title").textContent = (idx + 1) + ". " + ex.title;
@@ -285,7 +349,7 @@
     $("hint-box").hidden = !ex.hint;
     $("hint-box").open = false;
     $("solution-box").open = false;
-    $("ex-solution").textContent = ex.solution;
+    highlight($("ex-solution"), ex.solution);
     Game.openExercise(ex.id);
     renderReward(ex);
     $("prev-ex").disabled = idx === 0;
@@ -341,6 +405,7 @@
 
     var stats = [
       ["✅", st.solved + " / " + st.total, "Exercises solved"],
+      ["📖", st.lessonsRead + " / " + st.lessonsTotal, "Lessons read"],
       ["⭐", L.xp, "Total XP"],
       ["🔥", streak.current, "Current streak (days)"],
       ["🏆", streak.best, "Best streak (days)"],
@@ -370,6 +435,148 @@
         '<div class="ach-body"><div class="ach-name">' + esc(a.name) + '<span class="ach-xp">+' + a.xp + " XP</span></div>" +
         '<div class="ach-desc">' + esc(a.desc) + "</div>" + prog + "</div></div>";
     }).join("");
+  }
+
+  /* ---------- lessons ---------- */
+  var currentLesson = null;
+  var quizUI = {};               // question index -> chosen option (what's shown on screen)
+
+  function renderLesson(id) {
+    var idx = lessonIndex(id);
+    if (idx < 0) { location.hash = "#/"; return; }
+    var lesson = LESSONS[idx];
+    currentLesson = lesson;
+    showView("lesson");
+    renderSidebar("lesson:" + lesson.id);
+    document.title = lesson.title + " · C Practice";
+
+    $("ls-crumb").textContent = lesson.topic;
+    $("ls-step").textContent = "Lesson " + (idx + 1) + " of " + LESSONS.length;
+    $("ls-time").textContent = "⏱ " + lesson.minutes + " min read";
+    $("ls-title").textContent = lesson.title;
+    $("ls-summary").textContent = lesson.summary;
+
+    var body = $("ls-body");
+    body.innerHTML = lesson.html;
+
+    // Table of contents from the section headings.
+    var heads = body.querySelectorAll("h2");
+    $("ls-toc").innerHTML = heads.length ? '<div class="toc-title">In this lesson</div><ol>' +
+      Array.prototype.map.call(heads, function (h, i) {
+        return '<li><a href="#" data-sec="' + i + '">' + esc(h.textContent) + "</a></li>";
+      }).join("") + "</ol>" : "";
+    $("ls-toc").onclick = function (e) {
+      var a = e.target.closest("a[data-sec]");
+      if (!a) return;
+      e.preventDefault();
+      heads[Number(a.dataset.sec)].scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    // Highlight code; turn runnable examples into mini editors.
+    body.querySelectorAll("pre.code").forEach(function (pre) {
+      var code = pre.textContent;
+      if (!pre.classList.contains("run")) { highlight(pre, code); return; }
+      var stdin = pre.dataset.stdin || "";
+      var box = document.createElement("div");
+      box.className = "example";
+      pre.parentNode.insertBefore(box, pre);
+      var bar = document.createElement("div");
+      bar.className = "example-bar";
+      bar.innerHTML = '<span class="example-label">Example' +
+        (stdin ? ' · input: <code>' + esc(stdin.replace(/\n/g, " ⏎ ")) + "</code>" : "") + "</span>" +
+        '<span class="example-actions"><button class="btn ghost small" data-act="pg">Open in Playground</button>' +
+        '<button class="btn small" data-act="run">▶ Run</button></span>';
+      box.appendChild(bar);
+      box.appendChild(pre);
+      highlight(pre, code);
+      var out = document.createElement("div");
+      out.className = "example-out";
+      out.hidden = true;
+      box.appendChild(out);
+      bar.addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-act]");
+        if (!btn) return;
+        if (btn.dataset.act === "pg") { openInPlayground(code + "\n", stdin); return; }
+        btn.disabled = true;
+        out.hidden = false;
+        out.innerHTML = spinner("Compiling and running…");
+        Runner.run(code, stdin).then(function (r) {
+          out.innerHTML = runOutputHTML(r);
+        }, function (err) {
+          out.innerHTML = errorHTML(err);
+        }).finally(function () { btn.disabled = false; });
+      });
+    });
+
+    renderQuiz(lesson, false);
+    renderLessonFooter(lesson);
+
+    var prev = LESSONS[idx - 1], next = LESSONS[idx + 1];
+    $("ls-prev").style.visibility = prev ? "" : "hidden";
+    $("ls-next").style.visibility = next ? "" : "hidden";
+    if (prev) { $("ls-prev").href = "#/learn/" + prev.id; $("ls-prev").textContent = "← " + prev.topic; }
+    if (next) { $("ls-next").href = "#/learn/" + next.id; $("ls-next").textContent = next.topic + " →"; }
+  }
+
+  function renderLessonFooter(lesson) {
+    var read = Game.lessonState(lesson.id).read;
+    $("ls-read").hidden = !read;
+    var mark = $("ls-mark");
+    mark.disabled = read;
+    mark.className = "btn " + (read ? "ghost" : "primary");
+    mark.textContent = read ? "✓ Lesson read" : "✓ Mark lesson as read (+" + Game.LESSON_XP + " XP)";
+
+    var items = EXERCISES.filter(function (e) { return e.topic === lesson.topic; });
+    $("ls-exercises").innerHTML = items.map(function (e) {
+      var gs = Game.exerciseState(e.id);
+      return '<a class="practice-item' + (solved[e.id] ? " done" : "") + '" href="#/ex/' + e.id + '">' +
+        '<span class="check">' + (solved[e.id] ? "✓" : EXERCISES.indexOf(e) + 1) + "</span>" +
+        '<span class="ex-title">' + esc(e.title) + "</span>" +
+        '<span class="badge diff ' + e.difficulty + '">' + e.difficulty + "</span>" +
+        '<span class="xp-tag ' + e.difficulty + '">' + (solved[e.id] && gs ? gs.xp + " XP" : "+" + Game.BASE_XP[e.difficulty]) + "</span></a>";
+    }).join("");
+  }
+
+  function renderQuiz(lesson, retry) {
+    var wrap = $("ls-quiz-wrap");
+    wrap.hidden = !lesson.quiz.length;
+    if (!lesson.quiz.length) return;
+    var saved = Game.lessonState(lesson.id).quiz;
+    quizUI = {};
+    if (!retry) for (var k in saved) quizUI[k] = saved[k];
+
+    $("ls-quiz").innerHTML = lesson.quiz.map(function (q, i) {
+      return '<div class="q" data-q="' + i + '">' +
+        '<div class="q-text"><span class="q-num">' + (i + 1) + ".</span><div>" + q.q + "</div></div>" +
+        '<div class="q-opts">' + q.options.map(function (o, j) {
+          return '<button class="q-opt" data-opt="' + j + '">' + o + "</button>";
+        }).join("") + "</div>" +
+        '<div class="q-explain" hidden></div></div>';
+    }).join("");
+    lesson.quiz.forEach(function (q, i) { if (i in quizUI) showAnswer(lesson, i); });
+    updateQuizScore(lesson);
+  }
+
+  function showAnswer(lesson, i) {
+    var q = lesson.quiz[i], chosen = quizUI[i];
+    var box = $("ls-quiz").querySelector('.q[data-q="' + i + '"]');
+    box.querySelectorAll(".q-opt").forEach(function (b) {
+      var j = Number(b.dataset.opt);
+      b.disabled = true;
+      b.classList.toggle("correct", j === q.answer);
+      b.classList.toggle("wrong", j === chosen && j !== q.answer);
+    });
+    var ex = box.querySelector(".q-explain");
+    ex.hidden = false;
+    ex.className = "q-explain " + (chosen === q.answer ? "ok" : "bad");
+    ex.innerHTML = "<b>" + (chosen === q.answer ? "✓ Correct." : "✗ Not quite.") + "</b> " + (q.explain || "");
+  }
+
+  function updateQuizScore(lesson) {
+    var answered = Object.keys(quizUI).length, total = lesson.quiz.length;
+    var correct = lesson.quiz.filter(function (q, i) { return quizUI[i] === q.answer; }).length;
+    $("ls-quiz-score").textContent = answered ? correct + " / " + total + " correct" + (answered < total ? " so far" : "") : "";
+    $("ls-quiz-retry").hidden = answered < total;
   }
 
   function renderPlayground() {
@@ -548,6 +755,7 @@
     if (h.indexOf("ex/") === 0) renderExercise(decodeURIComponent(h.slice(3)));
     else if (h === "playground") renderPlayground();
     else if (h === "profile") { current = null; renderProfile(); }
+    else if (h.indexOf("learn/") === 0) { current = null; renderLesson(decodeURIComponent(h.slice(6))); }
     else { current = null; document.title = "C Practice: small exercises for learning C"; renderHome(); }
   }
 
@@ -574,6 +782,28 @@
       }
       Game.revealSolution(current.id);
       renderReward(current);
+    });
+
+    $("ls-quiz").addEventListener("click", function (e) {
+      var btn = e.target.closest(".q-opt");
+      if (!btn || !currentLesson) return;
+      var i = Number(btn.closest(".q").dataset.q), choice = Number(btn.dataset.opt);
+      if (i in quizUI) return;
+      quizUI[i] = choice;
+      showAnswer(currentLesson, i);
+      updateQuizScore(currentLesson);
+      celebrate(Game.answerQuiz(currentLesson.id, i, choice));
+    });
+    $("ls-quiz-retry").addEventListener("click", function () {
+      if (currentLesson) renderQuiz(currentLesson, true);
+    });
+    $("ls-mark").addEventListener("click", function () {
+      if (!currentLesson) return;
+      var events = Game.markLessonRead(currentLesson.id);
+      if (events.xpGained) toast({ icon: "📖", title: "Lesson complete: +" + Game.LESSON_XP + " XP", text: "Now try the exercises below." });
+      celebrate(events);
+      renderLessonFooter(currentLesson);
+      renderSidebar("lesson:" + currentLesson.id);
     });
 
     $("run-btn").addEventListener("click", runCustom);

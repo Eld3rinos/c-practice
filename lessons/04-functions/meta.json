@@ -1,0 +1,25 @@
+{
+  "topic": "Functions",
+  "title": "Writing Your Own Functions",
+  "summary": "Defining functions, return values, void, prototypes, pass-by-value, scope and recursion.",
+  "quiz": [
+    {
+      "q": "What does this print?<pre>void inc(int n) { n = n + 1; }\nint main(void) {\n    int a = 1;\n    inc(a);\n    printf(\"%d\", a);\n}</pre>",
+      "options": ["1", "2", "Garbage", "Compile error"],
+      "answer": 0,
+      "explain": "<code>inc</code> gets a copy of <code>a</code>. Changing the copy doesn't change <code>a</code>."
+    },
+    {
+      "q": "What return type should a function have if it returns nothing?",
+      "options": ["<code>int</code>", "<code>null</code>", "<code>void</code>", "<code>empty</code>"],
+      "answer": 2,
+      "explain": "<code>void</code> means \"no value\"."
+    },
+    {
+      "q": "What is missing from this recursive function?<pre>int sum_to(int n) {\n    return n + sum_to(n - 1);\n}</pre>",
+      "options": ["A prototype", "A base case such as <code>if (n == 0) return 0;</code>", "A loop", "Nothing, it works"],
+      "answer": 1,
+      "explain": "Without a base case it recurses forever (until the stack overflows)."
+    }
+  ]
+}

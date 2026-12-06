@@ -1,0 +1,25 @@
+{
+  "topic": "Pointers",
+  "title": "Understanding Pointers",
+  "summary": "Addresses, & and *, pointer parameters, output parameters, pointers and arrays, const and NULL.",
+  "quiz": [
+    {
+      "q": "After <code>int x = 3; int *p = &amp;x; *p = 10;</code>, what is <code>x</code>?",
+      "options": ["3", "10", "The address of p", "Undefined"],
+      "answer": 1,
+      "explain": "<code>p</code> points at <code>x</code>, so writing through <code>*p</code> changes <code>x</code>."
+    },
+    {
+      "q": "Given <code>int a[5]</code> and <code>int *p = a;</code>, which expression is the same as <code>a[2]</code>?",
+      "options": ["<code>p + 2</code>", "<code>*p + 2</code>", "<code>*(p + 2)</code>", "<code>&amp;p[2]</code>"],
+      "answer": 2,
+      "explain": "<code>a[i]</code> is defined as <code>*(a + i)</code>. <code>*p + 2</code> would add 2 to the first element."
+    },
+    {
+      "q": "What's wrong with this code?<pre>int *p;\n*p = 5;</pre>",
+      "options": ["Nothing", "p is uninitialised, so it writes to an unknown address", "You must write <code>p = 5</code>", "Pointers can't hold ints"],
+      "answer": 1,
+      "explain": "An uninitialised pointer contains garbage. Dereferencing it is undefined behaviour."
+    }
+  ]
+}

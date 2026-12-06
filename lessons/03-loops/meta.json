@@ -1,0 +1,25 @@
+{
+  "topic": "Loops",
+  "title": "Repeating Things with Loops",
+  "summary": "while, for and do-while loops, accumulators, break and continue, nested loops and off-by-one errors.",
+  "quiz": [
+    {
+      "q": "How many times does the body of <code>for (int i = 0; i &lt; 10; i++)</code> run?",
+      "options": ["9", "10", "11", "It depends"],
+      "answer": 1,
+      "explain": "i takes the values 0 through 9: that's 10 passes."
+    },
+    {
+      "q": "What does this print?<pre>for (int i = 0; i &lt; 3; i++);\n    printf(\"hi\\n\");</pre>",
+      "options": ["hi three times", "hi once", "Nothing", "Compile error"],
+      "answer": 1,
+      "explain": "The <code>;</code> right after the for header is an empty loop body. The printf is not part of the loop, so it runs once."
+    },
+    {
+      "q": "Which loop always runs its body at least once?",
+      "options": ["<code>while</code>", "<code>for</code>", "<code>do ... while</code>", "None of them"],
+      "answer": 2,
+      "explain": "<code>do-while</code> checks its condition after the body."
+    }
+  ]
+}

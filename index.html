@@ -26,7 +26,7 @@
       <span class="brand-name">C Practice</span>
     </a>
     <nav class="topnav">
-      <a href="#/" data-nav="exercises">Exercises</a>
+      <a href="#/" data-nav="exercises">Course</a>
       <a href="#/playground" data-nav="playground">Playground</a>
       <a href="#/profile" data-nav="profile">Profile</a>
     </nav>
@@ -67,7 +67,7 @@
       <section id="view-exercise" class="view workspace" hidden>
         <article class="problem">
           <div class="problem-head">
-            <span class="badge" id="ex-topic"></span>
+            <a class="badge topic-link" id="ex-topic" title="Read the lesson for this topic"></a>
             <span class="badge diff" id="ex-diff"></span>
             <span class="solved-mark" id="ex-solved" hidden>✓ Solved</span>
           </div>
@@ -82,7 +82,7 @@
           <details class="reveal" id="solution-box">
             <summary>🔑 Show solution <span class="cost" id="solution-cost"></span></summary>
             <div class="solution-wrap">
-              <pre class="code" id="ex-solution"></pre>
+              <pre class="code cm-s-default" id="ex-solution"></pre>
               <button class="btn small" id="load-solution">Load into editor</button>
             </div>
           </details>
@@ -159,6 +159,43 @@
         </div>
       </section>
 
+      <!-- Lesson view -->
+      <section id="view-lesson" class="view lesson-view" hidden>
+        <article class="lesson">
+          <div class="crumbs"><a href="#/">Course</a> <span>›</span> <span id="ls-crumb"></span></div>
+          <div class="lesson-meta">
+            <span class="badge" id="ls-step"></span>
+            <span class="muted" id="ls-time"></span>
+            <span class="solved-mark" id="ls-read" hidden>✓ Read</span>
+          </div>
+          <h1 id="ls-title"></h1>
+          <p class="lesson-summary" id="ls-summary"></p>
+          <nav class="toc" id="ls-toc" aria-label="In this lesson"></nav>
+          <div class="lesson-body" id="ls-body"></div>
+
+          <section class="quiz" id="ls-quiz-wrap">
+            <h2>✍️ Check yourself</h2>
+            <p class="muted">Answer from memory first. Only your first answer to each question counts for achievements.</p>
+            <div id="ls-quiz"></div>
+            <div class="quiz-footer"><span id="ls-quiz-score" class="muted"></span><button class="btn ghost small" id="ls-quiz-retry" hidden>Try again</button></div>
+          </section>
+
+          <div class="lesson-finish">
+            <button class="btn primary" id="ls-mark">✓ Mark lesson as read</button>
+          </div>
+
+          <section class="practice">
+            <h2>🏋️ Practice what you learned</h2>
+            <div id="ls-exercises" class="practice-list"></div>
+          </section>
+
+          <div class="problem-nav">
+            <a class="btn ghost" id="ls-prev">← Previous lesson</a>
+            <a class="btn ghost" id="ls-next">Next lesson →</a>
+          </div>
+        </article>
+      </section>
+
       <!-- Profile view -->
       <section id="view-profile" class="view profile" hidden>
         <div class="level-card">
@@ -180,6 +217,7 @@
             <li><b>First try bonus</b> (+50%): pass every test on your first submit.</li>
             <li><b>No hint bonus</b> (+25%): solve it without opening the hint.</li>
             <li><b>Revealing the solution</b> before solving keeps only 25% of the base XP and no bonuses.</li>
+            <li><b>Lessons</b>: marking a lesson as read gives 10 XP.</li>
             <li><b>Achievements</b> give extra XP. Pass at least one submit every day to grow your 🔥 streak.</li>
           </ul>
         </div>
@@ -189,13 +227,14 @@
       <section id="view-home" class="view home" hidden>
         <div class="hero">
           <h1>Practice C, one small program at a time.</h1>
-          <p>Short exercises on the basics of C: loops, arrays, strings, pointers, structs and memory. Write your solution in the browser, run it, and check it against tests. Your code and progress stay in this browser.</p>
+          <p>Learn C step by step: read a short lesson with examples you can run, check yourself with a quiz, then write real programs that are tested automatically. Everything runs in your browser, and your code and progress stay on this device.</p>
           <div class="hero-actions">
             <a class="btn primary" id="start-btn" href="#/">Start practicing</a>
             <a class="btn ghost" href="#/playground">Open the playground</a>
           </div>
         </div>
-        <div id="topic-grid" class="topic-grid"></div>
+        <h2 class="section-title">Learning path</h2>
+        <ol id="topic-grid" class="path"></ol>
       </section>
     </main>
   </div>
@@ -207,7 +246,9 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/clike/clike.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/runmode/runmode.min.js"></script>
   <script src="assets/exercises.js"></script>
+  <script src="assets/lessons.js"></script>
   <script src="assets/runner.js"></script>
   <script src="assets/game.js"></script>
   <script src="assets/app.js"></script>

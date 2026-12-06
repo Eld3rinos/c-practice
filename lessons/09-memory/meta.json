@@ -1,0 +1,25 @@
+{
+  "topic": "Memory",
+  "title": "Dynamic Memory",
+  "summary": "Stack vs heap, malloc and free, calloc and realloc, growing arrays and the classic memory bugs.",
+  "quiz": [
+    {
+      "q": "Which call allocates room for <code>n</code> doubles?",
+      "options": ["<code>malloc(n)</code>", "<code>malloc(n * sizeof(double))</code>", "<code>malloc(sizeof(n))</code>", "<code>new double[n]</code>"],
+      "answer": 1,
+      "explain": "malloc takes a size in bytes, so multiply the count by the size of one element. (<code>new</code> is C++, not C.)"
+    },
+    {
+      "q": "What is a memory leak?",
+      "options": ["Reading past the end of an array", "Allocated memory that is never freed", "Freeing memory twice", "Using a NULL pointer"],
+      "answer": 1,
+      "explain": "Memory that's allocated but never freed stays reserved until the program exits."
+    },
+    {
+      "q": "Why is <code>p = realloc(p, bigger);</code> risky?",
+      "options": ["realloc can't make blocks bigger", "If realloc fails it returns NULL and you lose the only pointer to the old block", "realloc frees p twice", "It isn't risky"],
+      "answer": 1,
+      "explain": "On failure the original block is still allocated. Store the result in a temporary, check it, then assign."
+    }
+  ]
+}

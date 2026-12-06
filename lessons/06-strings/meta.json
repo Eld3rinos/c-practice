@@ -1,0 +1,25 @@
+{
+  "topic": "Strings",
+  "title": "Text and Strings",
+  "summary": "Null-terminated char arrays, characters as numbers, reading words and lines, string.h and strcmp.",
+  "quiz": [
+    {
+      "q": "How many bytes does <code>char s[] = \"hello\";</code> occupy?",
+      "options": ["5", "6", "4", "It depends on the compiler"],
+      "answer": 1,
+      "explain": "Five letters plus the terminating <code>'\\0'</code>."
+    },
+    {
+      "q": "How do you check whether two strings <code>a</code> and <code>b</code> have the same contents?",
+      "options": ["<code>a == b</code>", "<code>strcmp(a, b) == 0</code>", "<code>strlen(a) == strlen(b)</code>", "<code>a.equals(b)</code>"],
+      "answer": 1,
+      "explain": "<code>==</code> compares addresses. <code>strcmp</code> compares characters and returns 0 when they match."
+    },
+    {
+      "q": "You read <code>\"hi\"</code> with <code>fgets</code> into a large buffer. What is <code>strlen(buf)</code>?",
+      "options": ["2", "3", "4", "100"],
+      "answer": 1,
+      "explain": "<code>fgets</code> keeps the newline, so the buffer holds <code>\"hi\\n\"</code>: three characters before the terminator."
+    }
+  ]
+}

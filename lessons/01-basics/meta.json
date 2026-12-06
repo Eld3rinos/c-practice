@@ -1,0 +1,25 @@
+{
+  "topic": "Basics",
+  "title": "Your First C Programs",
+  "summary": "How C programs are built and run, variables and types, printf, scanf and arithmetic.",
+  "quiz": [
+    {
+      "q": "What does <code>printf(\"%d\\n\", 7 / 2);</code> print?",
+      "options": ["3.5", "3", "4", "It doesn't compile"],
+      "answer": 1,
+      "explain": "Both operands are <code>int</code>, so this is integer division and the fraction is discarded."
+    },
+    {
+      "q": "Why does <code>scanf(\"%d\", &amp;x)</code> need the <code>&amp;</code>?",
+      "options": ["It marks the variable as an integer", "It passes the address of x so scanf can store the value there", "It is optional style", "It makes x a constant"],
+      "answer": 1,
+      "explain": "C passes arguments by value. To let <code>scanf</code> change <code>x</code>, you give it the address of <code>x</code>."
+    },
+    {
+      "q": "Which placeholder prints a <code>double</code> with two decimal places?",
+      "options": ["<code>%d</code>", "<code>%2d</code>", "<code>%.2f</code>", "<code>%lf2</code>"],
+      "answer": 2,
+      "explain": "<code>%f</code> prints a double; <code>.2</code> sets the precision to two digits after the point."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "topic": "Arrays",
+  "title": "Working with Arrays",
+  "summary": "Declaring and indexing arrays, looping over them, bounds, passing arrays to functions and 2D arrays.",
+  "quiz": [
+    {
+      "q": "For <code>int a[10];</code>, which index is the last valid one?",
+      "options": ["10", "9", "11", "0"],
+      "answer": 1,
+      "explain": "Indices start at 0, so 10 elements have indices 0 to 9."
+    },
+    {
+      "q": "A function <code>void clear(int arr[], int n)</code> sets every element to 0. After calling <code>clear(a, 5)</code>, what does the caller's array contain?",
+      "options": ["Its original values, because arrays are copied", "Zeros, because the function received the array's address", "Garbage", "It doesn't compile"],
+      "answer": 1,
+      "explain": "Arrays are passed as the address of their first element, so the function works on the caller's array."
+    },
+    {
+      "q": "What happens when you read <code>a[20]</code> from <code>int a[10]</code>?",
+      "options": ["A compile error", "It returns 0", "Undefined behaviour: it may return garbage, crash, or seem to work", "C automatically grows the array"],
+      "answer": 2,
+      "explain": "C doesn't check bounds. Accessing outside the array is undefined behaviour."
+    }
+  ]
+}

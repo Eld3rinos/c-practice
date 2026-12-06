@@ -1,0 +1,25 @@
+{
+  "topic": "Conditionals",
+  "title": "Making Decisions",
+  "summary": "if/else, comparison and logical operators, else-if chains, switch and the ternary operator.",
+  "quiz": [
+    {
+      "q": "What is printed?<pre>int x = 0;\nif (x = 5) printf(\"yes\");\nelse printf(\"no\");</pre>",
+      "options": ["no", "yes", "Nothing: compile error", "It depends on the compiler"],
+      "answer": 1,
+      "explain": "<code>x = 5</code> is an assignment, whose value is 5, which is non-zero and therefore true. You almost certainly meant <code>==</code>."
+    },
+    {
+      "q": "In C, what is the value of <code>-7 % 2</code>?",
+      "options": ["1", "-1", "0", "3"],
+      "answer": 1,
+      "explain": "The remainder takes the sign of the left operand in C, so it's -1. That's why <code>n % 2 == 1</code> fails for negative odd numbers."
+    },
+    {
+      "q": "What happens if you leave out <code>break</code> at the end of a <code>case</code>?",
+      "options": ["Compile error", "The switch exits anyway", "Execution falls through into the next case", "The default case runs"],
+      "answer": 2,
+      "explain": "Without <code>break</code>, C keeps executing the following case's statements. That's called fall-through."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "topic": "Structs",
+  "title": "Grouping Data with Structs",
+  "summary": "Defining structs, member access, initialisation, typedef, arrays of structs and the -> operator.",
+  "quiz": [
+    {
+      "q": "Given <code>struct Point *p</code>, how do you access its <code>x</code> member?",
+      "options": ["<code>p.x</code>", "<code>p-&gt;x</code>", "<code>*p.x</code>", "<code>&amp;p.x</code>"],
+      "answer": 1,
+      "explain": "<code>p-&gt;x</code> is shorthand for <code>(*p).x</code>. Note that <code>*p.x</code> parses as <code>*(p.x)</code>, which is wrong."
+    },
+    {
+      "q": "A function <code>void reset(struct Point pt) { pt.x = 0; }</code> is called as <code>reset(a)</code>. What happens to <code>a.x</code>?",
+      "options": ["It becomes 0", "It is unchanged", "Compile error", "Undefined behaviour"],
+      "answer": 1,
+      "explain": "Structs are passed by value, so the function changes a copy. Pass <code>&amp;a</code> and use <code>-&gt;</code> to modify the original."
+    },
+    {
+      "q": "Which of these is allowed for two variables <code>a</code> and <code>b</code> of the same struct type?",
+      "options": ["<code>a == b</code>", "<code>a = b</code>", "<code>a + b</code>", "<code>a &lt; b</code>"],
+      "answer": 1,
+      "explain": "Structs can be assigned (copying every member) but not compared or added with operators."
+    }
+  ]
+}
