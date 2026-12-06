@@ -1,0 +1,27 @@
+{
+  "title": "Broken Average",
+  "topic": "Basics",
+  "difficulty": "easy",
+  "kind": "bug",
+  "description": "<p>🐞 <b>This program has a bug.</b> It compiles, but it doesn't do what it should. Find the mistake and fix it.</p><p>It should read two integers and print their average with one decimal place.</p><p>Input <code>3 4</code> should print <code>3.5</code>, but it prints <code>3.0</code>.</p>",
+  "hint": "What type is <code>(a + b) / 2</code> when <code>a</code> and <code>b</code> are both <code>int</code>?",
+  "explain": "<code>(a + b) / 2</code> is computed with <b>integer</b> division, so the fraction is thrown away <i>before</i> the result is stored in the <code>double</code>. Dividing by <code>2.0</code> (or casting first) makes it a floating-point division.",
+  "tests": [
+    {
+      "stdin": "3 4\n",
+      "expected": "3.5\n"
+    },
+    {
+      "stdin": "10 20\n",
+      "expected": "15.0\n"
+    },
+    {
+      "stdin": "-3 -4\n",
+      "expected": "-3.5\n"
+    },
+    {
+      "stdin": "0 1\n",
+      "expected": "0.5\n"
+    }
+  ]
+}

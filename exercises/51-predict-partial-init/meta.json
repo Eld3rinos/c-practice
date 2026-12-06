@@ -1,0 +1,11 @@
+{
+  "title": "Half-Filled Array",
+  "topic": "Arrays",
+  "difficulty": "easy",
+  "kind": "predict",
+  "description": "<p>🔮 <b>Read the program and predict exactly what it prints.</b> Don't run it: work it out in your head (or on paper), then type the output below the code.</p>",
+  "hint": "If an array initialiser has fewer values than the array has elements, what happens to the rest?",
+  "explain": "<p>When an initialiser lists fewer values than the array holds, the remaining elements are set to <b>0</b>. <code>sizeof a / sizeof a[0]</code> is the number of elements: <b>5</b>.</p>",
+  "stdin": "",
+  "expected": "1 2 0 0 0\n5\n"
+}

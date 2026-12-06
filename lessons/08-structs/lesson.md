@@ -121,6 +121,11 @@ int main(void) {
 
 > **Rule of thumb:** use `.` when you have the struct itself, `->` when you have a pointer to it.
 
+See what actually gets passed when you call a function with `&pt`:
+
+```viz struct-pointer
+```
+
 # Structs inside structs
 
 Members can be structs too, which lets you model richer data:

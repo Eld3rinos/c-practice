@@ -4,6 +4,7 @@
 
   var EXERCISES = window.EXERCISES || [];
   var LESSONS = window.LESSONS || [];
+  var VISUALS = window.VISUALS || [];
   var Runner = window.Runner;
   var Game = window.Game;
   var KEY = "cpractice.";
@@ -41,6 +42,25 @@
   function lessonFor(topic) {
     for (var i = 0; i < LESSONS.length; i++) if (LESSONS[i].topic === topic) return LESSONS[i];
     return null;
+  }
+  function kindOf(e) { return e.kind || "code"; }
+  var KIND_LABEL = { bug: "🐞 Find the bug", predict: "🔮 Predict the output" };
+  var KIND_ICON = { bug: "🐞", predict: "🔮" };
+  function visualById(id) {
+    for (var i = 0; i < VISUALS.length; i++) if (VISUALS[i].id === id) return VISUALS[i];
+    return null;
+  }
+  /* Mount every <div class="memviz" data-viz="..."> inside root. */
+  function mountVisuals(root) {
+    if (!window.MemViz) return;
+    root.querySelectorAll(".memviz[data-viz]").forEach(function (el) {
+      var v = visualById(el.dataset.viz);
+      if (v) window.MemViz.mount(el, v, { onFinish: finishVisual });
+    });
+  }
+  function finishVisual(id) {
+    var events = Game.recordVisual(id);
+    if (events.achievements.length) celebrate(events);
   }
   function lessonIndex(id) {
     for (var i = 0; i < LESSONS.length; i++) if (LESSONS[i].id === id) return i;
@@ -177,6 +197,7 @@
         onChange: function (fn) { cm.on("change", fn); },
         refresh: function () { cm.refresh(); },
         focus: function () { cm.focus(); },
+        setReadOnly: function (on) { cm.setOption("readOnly", on); },
         mark: function (diags) {
           marked.forEach(function (h) { cm.removeLineClass(h, "background"); });
           marked = [];
@@ -209,6 +230,7 @@
       onChange: function (fn) { ta.addEventListener("input", fn); },
       refresh: function () {},
       focus: function () { ta.focus(); },
+      setReadOnly: function (on) { ta.readOnly = on; },
       mark: function () {},
     };
   }
@@ -220,12 +242,14 @@
     return order;
   }
 
+  var kindFilter = "all";
+
   function renderSidebar(activeId) {
     var filter = $("search").value.trim().toLowerCase();
     var html = "";
     topics().forEach(function (topic) {
       var items = EXERCISES.filter(function (e) {
-        return e.topic === topic && (!filter ||
+        return e.topic === topic && (kindFilter === "all" || kindOf(e) === kindFilter) && (!filter ||
           e.title.toLowerCase().indexOf(filter) >= 0 || topic.toLowerCase().indexOf(filter) >= 0 ||
           e.difficulty.indexOf(filter) === 0);
       });
@@ -244,7 +268,7 @@
         html += '<a class="ex-link' + (e.id === activeId ? " active" : "") + (solved[e.id] ? " done" : "") +
           '" href="#/ex/' + e.id + '">' +
           '<span class="check">' + (solved[e.id] ? "✓" : n) + "</span>" +
-          '<span class="ex-title">' + esc(e.title) + "</span>" +
+          '<span class="ex-title">' + (KIND_ICON[kindOf(e)] ? '<span class="kind-icon" title="' + KIND_LABEL[kindOf(e)] + '">' + KIND_ICON[kindOf(e)] + "</span>" : "") + esc(e.title) + "</span>" +
           '<span class="xp-tag ' + e.difficulty + '" title="' + e.difficulty + (solved[e.id] ? ", XP earned" : ", base XP") + '">' + xpTag + "</span></a>";
       });
       html += "</div>";
@@ -263,10 +287,10 @@
   var busy = false;
 
   function showView(name) {
-    ["home", "exercise", "playground", "profile", "lesson"].forEach(function (v) {
+    ["home", "exercise", "playground", "profile", "lesson", "visualize"].forEach(function (v) {
       $("view-" + v).hidden = v !== name;
     });
-    var navName = name === "playground" || name === "profile" ? name : "exercises";
+    var navName = name === "playground" || name === "profile" || name === "visualize" ? name : "exercises";
     document.querySelectorAll("[data-nav]").forEach(function (a) {
       a.classList.toggle("active", a.dataset.nav === navName);
     });
@@ -342,6 +366,17 @@
     else $("ex-topic").removeAttribute("href");
     $("ex-diff").textContent = ex.difficulty;
     $("ex-diff").className = "badge diff " + ex.difficulty;
+    var kind = kindOf(ex), predict = kind === "predict";
+    $("ex-kind").hidden = kind === "code";
+    $("ex-kind").textContent = KIND_LABEL[kind] || "";
+    $("ex-kind").className = "badge kind " + kind;
+    $("view-exercise").classList.toggle("predict-mode", predict);
+    $("ex-file").textContent = predict ? "program.c · read only" : "main.c";
+    $("solution-label").textContent = predict ? "🔑 Show the answer" : "🔑 Show solution";
+    $("load-solution").hidden = predict;
+    $("reset-code").title = kind === "bug" ? "Restore the original buggy program" : "Restore the starter code";
+    $("ex-explain").hidden = !ex.explain;
+    $("ex-explain").innerHTML = ex.explain ? '<div class="explain-title">' + (kind === "bug" ? "🐞 What was wrong" : "💡 Why") + "</div>" + ex.explain : "";
     $("ex-title").textContent = (idx + 1) + ". " + ex.title;
     $("ex-description").innerHTML = ex.description;
     $("ex-solved").hidden = !solved[ex.id];
@@ -349,7 +384,13 @@
     $("hint-box").hidden = !ex.hint;
     $("hint-box").open = false;
     $("solution-box").open = false;
-    highlight($("ex-solution"), ex.solution);
+    if (predict) {
+      $("ex-solution").classList.add("output");
+      $("ex-solution").textContent = ex.expected;
+    } else {
+      $("ex-solution").classList.remove("output");
+      highlight($("ex-solution"), ex.solution);
+    }
     Game.openExercise(ex.id);
     renderReward(ex);
     $("prev-ex").disabled = idx === 0;
@@ -359,13 +400,25 @@
     if (!exEditor) {
       exEditor = createEditor($("editor-host"), runCustom, runTests);
       exEditor.onChange(function () {
-        if (current) store.set(codeKey(current), exEditor.get());
+        if (current && kindOf(current) !== "predict") store.set(codeKey(current), exEditor.get());
       });
     }
-    var saved = store.get(codeKey(ex), null);
-    exEditor.set(saved !== null ? saved : ex.starter);
+    exEditor.setReadOnly(predict);
+    if (predict) {
+      exEditor.set(ex.code.replace(/\n$/, ""));
+    } else {
+      var saved = store.get(codeKey(ex), null);
+      exEditor.set(saved !== null ? saved : ex.starter);
+    }
     exEditor.mark([]);
     exEditor.refresh();
+
+    if (predict) {
+      $("predict-input").value = store.get("predict." + ex.id, "");
+      $("predict-stdin").innerHTML = ex.stdin ? "Input given to the program: <code>" + esc(ex.stdin.replace(/\n/g, " ⏎ ")) + "</code>" : "";
+      $("predict-feedback").innerHTML = solved[ex.id] ? predictSolvedHTML(ex) : "";
+      return;
+    }
 
     $("custom-stdin").value = ex.tests[0] ? ex.tests[0].stdin : "";
     $("tests-panel").innerHTML = '<p class="muted">Press <kbd>Submit</kbd> to check your code against ' +
@@ -406,6 +459,7 @@
     var stats = [
       ["✅", st.solved + " / " + st.total, "Exercises solved"],
       ["📖", st.lessonsRead + " / " + st.lessonsTotal, "Lessons read"],
+      ["🔬", st.visualsDone + " / " + st.visualsTotal, "Visualizations finished"],
       ["⭐", L.xp, "Total XP"],
       ["🔥", streak.current, "Current streak (days)"],
       ["🏆", streak.best, "Best streak (days)"],
@@ -508,6 +562,7 @@
       });
     });
 
+    mountVisuals(body);
     renderQuiz(lesson, false);
     renderLessonFooter(lesson);
 
@@ -579,6 +634,34 @@
     $("ls-quiz-retry").hidden = answered < total;
   }
 
+  function renderVisualize(id) {
+    showView("visualize");
+    renderSidebar(null);
+    document.title = "Memory visualizer · C Practice";
+    if (!VISUALS.length) { $("vz-host").innerHTML = '<p class="muted">No visualizations yet.</p>'; return; }
+    var v = visualById(id) || VISUALS[0];
+    var order = topics();
+    var groups = {};
+    VISUALS.forEach(function (x) { (groups[x.topic] = groups[x.topic] || []).push(x); });
+    var done = Game.visualState();
+    $("vz-picker").innerHTML = Object.keys(groups).sort(function (a, b) { return order.indexOf(a) - order.indexOf(b); }).map(function (t) {
+      return '<div class="vz-group"><div class="vz-group-name">' + esc(t) + "</div>" + groups[t].map(function (x) {
+        return '<a class="vz-chip' + (x === v ? " active" : "") + (done[x.id] ? " done" : "") + '" href="#/visualize/' + x.id + '">' +
+          (done[x.id] ? "✓ " : "") + esc(x.title) + "</a>";
+      }).join("") + "</div>";
+    }).join("");
+    $("vz-summary").textContent = v.summary;
+    window.MemViz.mount($("vz-host"), v, {
+      onFinish: function (vid) {
+        finishVisual(vid);
+        var chip = $("vz-picker").querySelector('.vz-chip.active');
+        if (chip && !chip.classList.contains("done")) { chip.classList.add("done"); chip.textContent = "✓ " + chip.textContent; }
+      },
+    });
+    var lesson = LESSONS.filter(function (l) { return l.html.indexOf('data-viz="' + v.id + '"') >= 0; })[0];
+    $("vz-lesson").innerHTML = lesson ? 'This visualization is part of the lesson <a href="#/learn/' + lesson.id + '">' + esc(lesson.title) + "</a>." : "";
+  }
+
   function renderPlayground() {
     showView("playground");
     renderSidebar(null);
@@ -640,7 +723,7 @@
   }
 
   function runCustom() {
-    if (busy || !current) return;
+    if (busy || !current || kindOf(current) === "predict") return;
     selectTab("output");
     setBusy(true, "run-btn");
     $("output-panel").innerHTML = spinner("Compiling and running…");
@@ -653,7 +736,7 @@
   }
 
   function runTests() {
-    if (busy || !current) return;
+    if (busy || !current || kindOf(current) === "predict") return;
     var ex = current;
     var code = exEditor.get();
     selectTab("tests");
@@ -702,9 +785,12 @@
 
     var summary = '<div class="summary ' + (all ? "pass" : "fail") + '">' +
       (all ? "🎉 All " + results.length + " tests passed!" : passedCount + " / " + results.length + " tests passed") +
-      (all && byId(ex.id) < EXERCISES.length - 1 ? ' <a class="btn small primary" href="#/ex/' + EXERCISES[byId(ex.id) + 1].id + '">Next exercise →</a>' : "") +
+      (all ? nextExerciseButton(ex) : "") +
       "</div>";
     summary += xpCard(events);
+    if (all && ex.explain) {
+      summary += '<div class="explain"><div class="explain-title">' + (kindOf(ex) === "bug" ? "🐞 What was wrong" : "💡 Notes") + "</div>" + ex.explain + "</div>";
+    }
 
     if (all && !solved[ex.id]) {
       solved[ex.id] = true;
@@ -719,6 +805,65 @@
     }
     renderSidebar(current && current.id);
     celebrate(events);
+  }
+
+  /* ---------- predict-the-output exercises ---------- */
+  function nextExerciseButton(ex) {
+    var i = byId(ex.id);
+    return i < EXERCISES.length - 1 ? ' <a class="btn small primary" href="#/ex/' + EXERCISES[i + 1].id + '">Next exercise →</a>' : "";
+  }
+
+  function predictSolvedHTML(ex) {
+    return (ex.explain ? '<div class="explain"><div class="explain-title">💡 Why</div>' + ex.explain + "</div>" : "") +
+      '<div class="predict-actions"><button class="btn small" data-act="real-run">▶ Run it for real</button>' +
+      '<button class="btn ghost small" data-act="pg">Open in Playground</button></div>' +
+      '<div class="predict-real" hidden></div>';
+  }
+
+  function checkPrediction() {
+    if (!current || kindOf(current) !== "predict") return;
+    var ex = current, guess = $("predict-input").value;
+    if (!guess.trim()) { toast({ icon: "✍️", title: "Type your prediction first" }); return; }
+    store.set("predict." + ex.id, guess);
+    var want = Runner.normalize(ex.expected).split("\n"), got = Runner.normalize(guess).split("\n");
+    var ok = want.join("\n") === got.join("\n");
+    var wasSolved = !!solved[ex.id];
+    var events = Game.recordSubmit(ex, { compiled: true, passed: ok });
+    if (ok && !wasSolved) { solved[ex.id] = true; store.set("solved", solved); }
+
+    var html;
+    if (ok) {
+      html = '<div class="summary pass">🎯 Exactly right!' + nextExerciseButton(ex) + "</div>" + xpCard(events) + predictSolvedHTML(ex);
+    } else {
+      var rows = got.map(function (line, i) {
+        var good = line === want[i];
+        return '<div class="pline ' + (good ? "ok" : "bad") + '"><span class="pmark">' + (good ? "✓" : "✗") + "</span><code>" +
+          showWhitespace(line) + "</code></div>";
+      }).join("");
+      var note = got.length < want.length ? "The program prints " + (want.length - got.length) + " more line" + (want.length - got.length === 1 ? "" : "s") + " than that." :
+        got.length > want.length ? "The program prints fewer lines than that." : "";
+      html = '<div class="summary fail">Not quite. Lines marked ✗ are different from the real output.</div>' +
+        '<div class="plines">' + rows + "</div>" + (note ? '<p class="muted">' + note + "</p>" : "") +
+        '<p class="muted">Trace it again line by line, or open the 💡 hint.</p>';
+    }
+    $("predict-feedback").innerHTML = html;
+    $("ex-solved").hidden = !solved[ex.id];
+    renderReward(ex);
+    renderSidebar(ex.id);
+    celebrate(events);
+  }
+
+  function runPredictForReal(btn) {
+    var ex = current, box = $("predict-feedback").querySelector(".predict-real");
+    if (!ex || !box) return;
+    btn.disabled = true;
+    box.hidden = false;
+    box.innerHTML = spinner("Compiling and running…");
+    Runner.run(ex.code, ex.stdin).then(function (r) {
+      if (current === ex) box.innerHTML = runOutputHTML(r);
+    }, function (err) {
+      if (current === ex) box.innerHTML = errorHTML(err);
+    }).finally(function () { btn.disabled = false; });
   }
 
   /* XP breakdown shown after a successful first solve. */
@@ -755,6 +900,7 @@
     if (h.indexOf("ex/") === 0) renderExercise(decodeURIComponent(h.slice(3)));
     else if (h === "playground") renderPlayground();
     else if (h === "profile") { current = null; renderProfile(); }
+    else if (h === "visualize" || h.indexOf("visualize/") === 0) { current = null; renderVisualize(decodeURIComponent(h.slice(10))); }
     else if (h.indexOf("learn/") === 0) { current = null; renderLesson(decodeURIComponent(h.slice(6))); }
     else { current = null; document.title = "C Practice: small exercises for learning C"; renderHome(); }
   }
@@ -775,7 +921,7 @@
       if (!box.open || !current) return;
       var r = Game.reward(current);
       if (!r.solved && !r.solutionSeen &&
-          !confirm("Revealing the solution before solving keeps only " + r.reduced +
+          !confirm("Revealing the " + (kindOf(current) === "predict" ? "answer" : "solution") + " before solving keeps only " + r.reduced +
                    " XP for this exercise (instead of up to " + (r.base + r.firstTry + r.noHint) + "). Show it anyway?")) {
         box.open = false;
         return;
@@ -804,6 +950,27 @@
       celebrate(events);
       renderLessonFooter(currentLesson);
       renderSidebar("lesson:" + currentLesson.id);
+    });
+
+    $("predict-check").addEventListener("click", checkPrediction);
+    $("predict-input").addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); checkPrediction(); }
+    });
+    $("predict-input").addEventListener("input", function () {
+      if (current && kindOf(current) === "predict") store.set("predict." + current.id, $("predict-input").value);
+    });
+    $("predict-feedback").addEventListener("click", function (e) {
+      var btn = e.target.closest("button[data-act]");
+      if (!btn || !current) return;
+      if (btn.dataset.act === "real-run") runPredictForReal(btn);
+      else if (btn.dataset.act === "pg") openInPlayground(current.code, current.stdin);
+    });
+    $("kind-filter").addEventListener("click", function (e) {
+      var btn = e.target.closest("button[data-kind]");
+      if (!btn) return;
+      kindFilter = btn.dataset.kind;
+      $("kind-filter").querySelectorAll("button").forEach(function (b) { b.classList.toggle("active", b === btn); });
+      renderSidebar(current && current.id);
     });
 
     $("run-btn").addEventListener("click", runCustom);

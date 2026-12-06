@@ -1,0 +1,11 @@
+{
+  "title": "Off by How Much?",
+  "topic": "Loops",
+  "difficulty": "medium",
+  "kind": "predict",
+  "description": "<p>🔮 <b>Read the program and predict exactly what it prints.</b> Don't run it: work it out in your head (or on paper), then type the output below the code.</p>",
+  "hint": "<code>i++ &lt; 3</code> compares the <i>old</i> value of <code>i</code>, then increments it, even when the comparison fails.",
+  "explain": "<p>Each check compares the old value and then increments:</p><ul><li>0 &lt; 3 is true, <code>i</code> becomes 1, prints 1</li><li>1 &lt; 3 is true, <code>i</code> becomes 2, prints 2</li><li>2 &lt; 3 is true, <code>i</code> becomes 3, prints 3</li><li>3 &lt; 3 is false, but <code>i</code> is <b>still incremented</b> to 4</li></ul><p>So the first line is <code>1 2 3</code> and the last line is <code>4</code>.</p>",
+  "stdin": "",
+  "expected": "1 2 3\n4\n"
+}

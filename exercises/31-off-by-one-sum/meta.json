@@ -1,0 +1,23 @@
+{
+  "title": "One Short",
+  "topic": "Loops",
+  "difficulty": "easy",
+  "kind": "bug",
+  "description": "<p>🐞 <b>This program has a bug.</b> It compiles, but it doesn't do what it should. Find the mistake and fix it.</p><p>It should read <code>n</code> and print the sum <code>1 + 2 + … + n</code>. For <code>5</code> it should print <code>15</code>, but it prints <code>10</code>.</p>",
+  "hint": "Which numbers does the loop actually visit? Try it by hand with <code>n = 3</code>.",
+  "explain": "The condition <code>i &lt; n</code> stops <b>before</b> <code>n</code>, so the last number is never added. This is the classic <i>off-by-one</i> error: the loop must run while <code>i &lt;= n</code>.",
+  "tests": [
+    {
+      "stdin": "5\n",
+      "expected": "15\n"
+    },
+    {
+      "stdin": "1\n",
+      "expected": "1\n"
+    },
+    {
+      "stdin": "10\n",
+      "expected": "55\n"
+    }
+  ]
+}

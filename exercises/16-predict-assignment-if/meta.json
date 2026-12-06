@@ -1,0 +1,11 @@
+{
+  "title": "A Sneaky if",
+  "topic": "Conditionals",
+  "difficulty": "medium",
+  "kind": "predict",
+  "description": "<p>🔮 <b>Read the program and predict exactly what it prints.</b> Don't run it: work it out in your head (or on paper), then type the output below the code.</p>",
+  "hint": "Count the <code>=</code> signs in the condition.",
+  "explain": "<p><code>if (x = 0)</code> is an <b>assignment</b>, not a comparison. It stores 0 in <code>x</code>, and the value of the whole expression is 0, which is false. So the <code>else</code> branch runs, and by then <code>x</code> is 0. (The compiler warns about this: always read warnings!)</p>",
+  "stdin": "",
+  "expected": "not zero, x = 0\n"
+}

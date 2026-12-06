@@ -1,0 +1,11 @@
+{
+  "title": "Falling Through",
+  "topic": "Conditionals",
+  "difficulty": "medium",
+  "kind": "predict",
+  "description": "<p>🔮 <b>Read the program and predict exactly what it prints.</b> Don't run it: work it out in your head (or on paper), then type the output below the code.</p>",
+  "hint": "Which <code>case</code> does it jump to, and where is the first <code>break</code> after it?",
+  "explain": "<p><code>switch</code> jumps to <code>case 2</code> and prints <b>two</b>. There's no <code>break</code>, so it keeps going into <code>case 3</code> and prints <b>three</b>, then stops at the <code>break</code>. <code>case 1</code> and <code>default</code> are never reached.</p>",
+  "stdin": "",
+  "expected": "two\nthree\n"
+}

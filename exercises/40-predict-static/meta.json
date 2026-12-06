@@ -1,0 +1,11 @@
+{
+  "title": "A Variable That Remembers",
+  "topic": "Functions",
+  "difficulty": "medium",
+  "kind": "predict",
+  "description": "<p>🔮 <b>Read the program and predict exactly what it prints.</b> Don't run it: work it out in your head (or on paper), then type the output below the code.</p>",
+  "hint": "A <code>static</code> local variable is initialised only once and keeps its value between calls.",
+  "explain": "<p><code>plain</code> creates a fresh <code>n = 0</code> on every call, so it always returns 1. <code>counter</code>'s <code>static int n</code> is set to 0 only once, before the program starts, and keeps its value between calls, so it returns 1, 2, 3.</p>",
+  "stdin": "",
+  "expected": "1 1 1\n1 2 3\n"
+}

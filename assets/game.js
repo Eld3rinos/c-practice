@@ -8,6 +8,7 @@
   var KEY = "cpractice.game";
   var EXERCISES = window.EXERCISES || [];
   var LESSONS = window.LESSONS || [];
+  var VISUALS = window.VISUALS || [];
   var LESSON_XP = 10;
 
   var BASE_XP = { easy: 10, medium: 25, hard: 50 };
@@ -35,6 +36,7 @@
       achievements: {},        // id -> unlocked timestamp
       lessons: {},             // id -> { read, quiz: { questionIndex: firstChosenOption } }
       stats: { submits: 0, playgroundRuns: 0 },
+      visuals: {},             // id -> timestamp when stepped through to the end
     };
   }
 
@@ -146,6 +148,31 @@
     { id: "halfway", icon: "🧭", name: "Halfway There", desc: "Solve half of all exercises.", xp: 30,
       progress: function () { return [solvedList().length, Math.ceil(EXERCISES.length / 2)]; } },
   ];
+
+  function kindOf(e) { return e.kind || "code"; }
+  function ofKind(kind) { return EXERCISES.filter(function (e) { return kindOf(e) === kind; }); }
+
+  if (ofKind("bug").length) {
+    ACHIEVEMENTS.push({ id: "bug-hunter", icon: "🔎", name: "Bug Hunter", desc: "Fix your first buggy program.", xp: 10,
+      check: function () { return count(function (s, e) { return kindOf(e) === "bug"; }) >= 1; } });
+    ACHIEVEMENTS.push({ id: "exterminator", icon: "🪲", name: "Exterminator", desc: "Fix every buggy program.", xp: 40,
+      progress: function () { return [count(function (s, e) { return kindOf(e) === "bug"; }), ofKind("bug").length]; } });
+  }
+  if (ofKind("predict").length) {
+    ACHIEVEMENTS.push({ id: "mind-reader", icon: "🔮", name: "Mind Reader", desc: "Predict 5 programs' output correctly on the first try.", xp: 25,
+      progress: function () { return [count(function (s, e) { return kindOf(e) === "predict" && s.firstTry; }), Math.min(5, ofKind("predict").length)]; } });
+    ACHIEVEMENTS.push({ id: "oracle", icon: "🧙", name: "Oracle", desc: "Predict the output of every program.", xp: 40,
+      progress: function () { return [count(function (s, e) { return kindOf(e) === "predict"; }), ofKind("predict").length]; } });
+  }
+  function visualsDone() {
+    return VISUALS.filter(function (v) { return state.visuals[v.id]; }).length;
+  }
+  if (VISUALS.length) {
+    ACHIEVEMENTS.push({ id: "x-ray", icon: "🩻", name: "X-Ray Vision", desc: "Step through a memory visualization to the end.", xp: 10,
+      check: function () { return visualsDone() >= 1; } });
+    ACHIEVEMENTS.push({ id: "memory-mapper", icon: "🗺️", name: "Memory Mapper", desc: "Finish every memory visualization.", xp: 30,
+      progress: function () { return [visualsDone(), VISUALS.length]; } });
+  }
 
   // One mastery badge per topic.
   var topicOrder = [];
@@ -326,6 +353,15 @@
       return { achievements: checkAchievements({}) };
     }),
 
+    visualState: function () { return state.visuals; },
+
+    /* Called when the learner reaches the last step of a visualization. */
+    recordVisual: wrap(function (id) {
+      if (state.visuals[id]) return {};
+      state.visuals[id] = Date.now();
+      return { achievements: checkAchievements({}) };
+    }),
+
     recordPlaygroundRun: wrap(function () {
       state.stats.playgroundRuns++;
       return { achievements: checkAchievements({}) };
@@ -368,6 +404,8 @@
         noHelp: count(function (s) { return !s.hint && !s.solution; }),
         submits: state.stats.submits,
         playgroundRuns: state.stats.playgroundRuns,
+        visualsDone: visualsDone(),
+        visualsTotal: VISUALS.length,
         lessonsRead: lessonsRead(),
         lessonsTotal: LESSONS.length,
         achievements: Object.keys(state.achievements).length,

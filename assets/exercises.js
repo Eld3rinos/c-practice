@@ -2,11 +2,13 @@
 window.EXERCISES = [
   {
     "id": "hello-world",
+    "kind": "code",
     "title": "Hello, World!",
     "topic": "Basics",
     "difficulty": "easy",
     "description": "<p>Every C journey starts here. Write a program that prints exactly:<\/p>\n<pre>Hello, World!<\/pre>\n<p>followed by a newline.<\/p>",
     "hint": "Use <code>printf<\/code> from <code>&lt;stdio.h&gt;<\/code>. Don't forget the <code>\\n<\/code> at the end.",
+    "explain": "",
     "tests": [
       {
         "stdin": "",
@@ -18,11 +20,13 @@ window.EXERCISES = [
   },
   {
     "id": "sum-of-two",
+    "kind": "code",
     "title": "Sum of Two Numbers",
     "topic": "Basics",
     "difficulty": "easy",
     "description": "<p>Read two integers <code>a<\/code> and <code>b<\/code> from standard input and print their sum.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  2 3\nOutput: 5<\/pre>",
     "hint": "<code>scanf(\"%d %d\", &amp;a, &amp;b);<\/code> reads two integers. The <code>&amp;<\/code> passes the variable's address so <code>scanf<\/code> can write into it.",
+    "explain": "",
     "tests": [
       {
         "stdin": "2 3\n",
@@ -46,11 +50,13 @@ window.EXERCISES = [
   },
   {
     "id": "seconds-to-time",
+    "kind": "code",
     "title": "Seconds to Time",
     "topic": "Basics",
     "difficulty": "easy",
     "description": "<p>Read a number of seconds <code>s<\/code> (<code>0 &le; s &lt; 360000<\/code>) and print it as <code>H:MM:SS<\/code>. Minutes and seconds always have two digits; hours don't need padding.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  3725\nOutput: 1:02:05<\/pre>",
     "hint": "An hour is 3600 seconds: <code>s / 3600<\/code> gives the hours, and <code>s % 3600<\/code> is what's left. <code>%02d<\/code> prints a number padded with zeros to two digits.",
+    "explain": "",
     "tests": [
       {
         "stdin": "3725\n",
@@ -78,11 +84,13 @@ window.EXERCISES = [
   },
   {
     "id": "celsius-to-fahrenheit",
+    "kind": "code",
     "title": "Celsius to Fahrenheit",
     "topic": "Basics",
     "difficulty": "easy",
     "description": "<p>Read a temperature in degrees Celsius (it may have a fractional part) and print it in Fahrenheit with exactly one decimal place.<\/p>\n<p>The formula is <code>F = C &times; 9 / 5 + 32<\/code>.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  36.6\nOutput: 97.9<\/pre>",
     "hint": "Read a <code>double<\/code> with <code>%lf<\/code> and print with <code>%.1f<\/code>. Careful: <code>9 / 5<\/code> in C is integer division and equals <code>1<\/code>! Write <code>9.0 / 5<\/code> instead.",
+    "explain": "",
     "tests": [
       {
         "stdin": "100\n",
@@ -110,11 +118,13 @@ window.EXERCISES = [
   },
   {
     "id": "digit-sum",
+    "kind": "code",
     "title": "Digit Sum",
     "topic": "Basics",
     "difficulty": "easy",
     "description": "<p>Read a three-digit positive integer and print the sum of its digits. Solve it with arithmetic only (no loops needed).<\/p>\n<h4>Example<\/h4>\n<pre>Input:  905\nOutput: 14<\/pre>",
     "hint": "<code>n % 10<\/code> is the last digit, <code>n / 10 % 10<\/code> the middle one and <code>n / 100<\/code> the first.",
+    "explain": "",
     "tests": [
       {
         "stdin": "123\n",
@@ -137,12 +147,133 @@ window.EXERCISES = [
     "solution": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    int sum = n / 100 + n / 10 % 10 + n % 10;\n    printf(\"%d\\n\", sum);\n    return 0;\n}\n"
   },
   {
+    "id": "predict-division",
+    "kind": "predict",
+    "title": "Dividing Integers",
+    "topic": "Basics",
+    "difficulty": "medium",
+    "description": "<p>🔮 <b>Read the program and predict exactly what it prints.<\/b> Don't run it: work it out in your head (or on paper), then type the output below the code.<\/p>",
+    "hint": "When both operands are <code>int<\/code>, <code>/<\/code> drops the fraction (it rounds toward zero).",
+    "explain": "<ul><li><code>7 / 2<\/code> is integer division: <b>3<\/b>.<\/li><li><code>7 % 2<\/code> is the remainder: <b>1<\/b>.<\/li><li><code>-7 / 2<\/code> rounds <i>toward zero<\/i>, so it's <b>-3<\/b>, not -4.<\/li><li><code>7 / 2.0<\/code> has a <code>double<\/code> operand, so it's real division: <b>3.5<\/b>.<\/li><li><code>(double)(7 / 2)<\/code> divides first (giving 3) and only then converts: <b>3.0<\/b>.<\/li><\/ul>",
+    "tests": [
+      {
+        "stdin": "",
+        "expected": "3\n1\n-3\n3.5\n3.0\n"
+      }
+    ],
+    "starter": "",
+    "solution": "",
+    "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"%d\\n\", 7 / 2);\n    printf(\"%d\\n\", 7 % 2);\n    printf(\"%d\\n\", -7 / 2);\n    printf(\"%.1f\\n\", 7 / 2.0);\n    printf(\"%.1f\\n\", (double)(7 / 2));\n    return 0;\n}\n",
+    "stdin": "",
+    "expected": "3\n1\n-3\n3.5\n3.0\n"
+  },
+  {
+    "id": "predict-increment",
+    "kind": "predict",
+    "title": "Before or After?",
+    "topic": "Basics",
+    "difficulty": "easy",
+    "description": "<p>🔮 <b>Read the program and predict exactly what it prints.<\/b> Don't run it: work it out in your head (or on paper), then type the output below the code.<\/p>",
+    "hint": "<code>a++<\/code> gives the <i>old<\/i> value and then increments. <code>++a<\/code> increments first and gives the <i>new<\/i> value.",
+    "explain": "<ul><li><code>int b = a++;<\/code> stores the old value 5 in <code>b<\/code>, then <code>a<\/code> becomes 6.<\/li><li><code>int c = ++a;<\/code> makes <code>a<\/code> 7 first, then stores 7 in <code>c<\/code>.<\/li><\/ul><p>So <code>a<\/code> = 7, <code>b<\/code> = 5, <code>c<\/code> = 7.<\/p>",
+    "tests": [
+      {
+        "stdin": "",
+        "expected": "7 5 7\n"
+      }
+    ],
+    "starter": "",
+    "solution": "",
+    "code": "#include <stdio.h>\n\nint main(void) {\n    int a = 5;\n    int b = a++;\n    int c = ++a;\n    printf(\"%d %d %d\\n\", a, b, c);\n    return 0;\n}\n",
+    "stdin": "",
+    "expected": "7 5 7\n"
+  },
+  {
+    "id": "predict-char-math",
+    "kind": "predict",
+    "title": "Letters Are Numbers",
+    "topic": "Basics",
+    "difficulty": "easy",
+    "description": "<p>🔮 <b>Read the program and predict exactly what it prints.<\/b> Don't run it: work it out in your head (or on paper), then type the output below the code.<\/p>",
+    "hint": "A <code>char<\/code> is a small integer (its ASCII code). <code>'A'<\/code> is 65 and <code>'a'<\/code> is 97.",
+    "explain": "<ul><li><code>'A' + 2<\/code> is the code two places after 'A', printed with <code>%c<\/code>: <b>C<\/b>.<\/li><li><code>'a' - 'A'<\/code> is 97 − 65 = <b>32<\/b>, the distance between lowercase and uppercase.<\/li><li><code>'0' + 7<\/code> is the character <b>7<\/b>: digits are consecutive in ASCII too.<\/li><\/ul>",
+    "tests": [
+      {
+        "stdin": "",
+        "expected": "C 32\n7\n"
+      }
+    ],
+    "starter": "",
+    "solution": "",
+    "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"%c %d\\n\", 'A' + 2, 'a' - 'A');\n    printf(\"%c\\n\", '0' + 7);\n    return 0;\n}\n",
+    "stdin": "",
+    "expected": "C 32\n7\n"
+  },
+  {
+    "id": "fix-average",
+    "kind": "bug",
+    "title": "Broken Average",
+    "topic": "Basics",
+    "difficulty": "easy",
+    "description": "<p>🐞 <b>This program has a bug.<\/b> It compiles, but it doesn't do what it should. Find the mistake and fix it.<\/p><p>It should read two integers and print their average with one decimal place.<\/p><p>Input <code>3 4<\/code> should print <code>3.5<\/code>, but it prints <code>3.0<\/code>.<\/p>",
+    "hint": "What type is <code>(a + b) / 2<\/code> when <code>a<\/code> and <code>b<\/code> are both <code>int<\/code>?",
+    "explain": "<code>(a + b) / 2<\/code> is computed with <b>integer<\/b> division, so the fraction is thrown away <i>before<\/i> the result is stored in the <code>double<\/code>. Dividing by <code>2.0<\/code> (or casting first) makes it a floating-point division.",
+    "tests": [
+      {
+        "stdin": "3 4\n",
+        "expected": "3.5\n"
+      },
+      {
+        "stdin": "10 20\n",
+        "expected": "15.0\n"
+      },
+      {
+        "stdin": "-3 -4\n",
+        "expected": "-3.5\n"
+      },
+      {
+        "stdin": "0 1\n",
+        "expected": "0.5\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n\nint main(void) {\n    int a, b;\n    if (scanf(\"%d %d\", &a, &b) != 2) return 1;\n    double avg = (a + b) / 2;\n    printf(\"%.1f\\n\", avg);\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    int a, b;\n    if (scanf(\"%d %d\", &a, &b) != 2) return 1;\n    double avg = (a + b) / 2.0;\n    printf(\"%.1f\\n\", avg);\n    return 0;\n}\n"
+  },
+  {
+    "id": "missing-ampersand",
+    "kind": "bug",
+    "title": "The Missing Symbol",
+    "topic": "Basics",
+    "difficulty": "easy",
+    "description": "<p>🐞 <b>This program has a bug.<\/b> It compiles, but it doesn't do what it should. Find the mistake and fix it.<\/p><p>It should read your age and print how old you will be in 10 years:<\/p><pre>In 10 years you will be 30.<\/pre><p>for input <code>20<\/code>. Instead it crashes. Look closely at the warnings the compiler prints!<\/p>",
+    "hint": "<code>scanf<\/code> needs to know <i>where<\/i> to store the number.",
+    "explain": "<code>scanf<\/code> must be given the <b>address<\/b> of the variable (<code>&amp;age<\/code>). Passing <code>age<\/code> itself hands it a garbage number, which <code>scanf<\/code> then treats as an address and writes to, so the program crashes. The compiler even warns: <i>format '%d' expects argument of type 'int *'<\/i>.",
+    "tests": [
+      {
+        "stdin": "20\n",
+        "expected": "In 10 years you will be 30.\n"
+      },
+      {
+        "stdin": "0\n",
+        "expected": "In 10 years you will be 10.\n"
+      },
+      {
+        "stdin": "85\n",
+        "expected": "In 10 years you will be 95.\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n\nint main(void) {\n    int age;\n    if (scanf(\"%d\", age) != 1) return 1;\n    printf(\"In 10 years you will be %d.\\n\", age + 10);\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    int age;\n    if (scanf(\"%d\", &age) != 1) return 1;\n    printf(\"In 10 years you will be %d.\\n\", age + 10);\n    return 0;\n}\n"
+  },
+  {
     "id": "even-or-odd",
+    "kind": "code",
     "title": "Even or Odd",
     "topic": "Conditionals",
     "difficulty": "easy",
     "description": "<p>Read an integer <code>n<\/code>. Print <code>even<\/code> if it is even, otherwise print <code>odd<\/code>.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  7\nOutput: odd<\/pre>\n<p>Watch out: <code>n<\/code> can be negative.<\/p>",
     "hint": "The remainder operator <code>%<\/code> helps. In C, <code>-3 % 2<\/code> is <code>-1<\/code>, not <code>1<\/code>, so compare against <code>0<\/code>.",
+    "explain": "",
     "tests": [
       {
         "stdin": "4\n",
@@ -166,11 +297,13 @@ window.EXERCISES = [
   },
   {
     "id": "largest-of-three",
+    "kind": "code",
     "title": "Largest of Three",
     "topic": "Conditionals",
     "difficulty": "easy",
     "description": "<p>Read three integers and print the largest one.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  4 9 2\nOutput: 9<\/pre>",
     "hint": "Start with <code>max = a<\/code>, then update it if <code>b<\/code> or <code>c<\/code> is bigger.",
+    "explain": "",
     "tests": [
       {
         "stdin": "4 9 2\n",
@@ -194,11 +327,13 @@ window.EXERCISES = [
   },
   {
     "id": "leap-year",
+    "kind": "code",
     "title": "Leap Year",
     "topic": "Conditionals",
     "difficulty": "easy",
     "description": "<p>Read a year and print <code>leap<\/code> if it is a leap year, otherwise <code>common<\/code>.<\/p>\n<p>A year is a leap year if it is divisible by 4, <strong>except<\/strong> years divisible by 100, which are leap years only if they are also divisible by 400. So 2000 was a leap year, but 1900 was not.<\/p>",
     "hint": "Combine the rules with <code>&amp;&amp;<\/code> and <code>||<\/code>: <code>(y % 4 == 0 &amp;&amp; y % 100 != 0) || y % 400 == 0<\/code>.",
+    "explain": "",
     "tests": [
       {
         "stdin": "2024\n",
@@ -226,11 +361,13 @@ window.EXERCISES = [
   },
   {
     "id": "grade-letter",
+    "kind": "code",
     "title": "Letter Grade",
     "topic": "Conditionals",
     "difficulty": "easy",
     "description": "<p>Read a test score and print its letter grade:<\/p>\n<ul>\n<li><code>90&ndash;100<\/code>: <code>A<\/code><\/li>\n<li><code>80&ndash;89<\/code>: <code>B<\/code><\/li>\n<li><code>70&ndash;79<\/code>: <code>C<\/code><\/li>\n<li><code>60&ndash;69<\/code>: <code>D<\/code><\/li>\n<li><code>0&ndash;59<\/code>: <code>F<\/code><\/li>\n<\/ul>\n<p>Scores below 0 or above 100 are not valid: print <code>invalid<\/code>.<\/p>",
     "hint": "Check for invalid scores first, then use an <code>else if<\/code> chain from the highest grade down.",
+    "explain": "",
     "tests": [
       {
         "stdin": "95\n",
@@ -270,11 +407,13 @@ window.EXERCISES = [
   },
   {
     "id": "triangle-type",
+    "kind": "code",
     "title": "Triangle Type",
     "topic": "Conditionals",
     "difficulty": "medium",
     "description": "<p>Read three integers: the side lengths of a triangle. Print:<\/p>\n<ul>\n<li><code>invalid<\/code> if they can't form a triangle: some side is not positive, or some side is greater than or equal to the sum of the other two;<\/li>\n<li>otherwise <code>equilateral<\/code> (all sides equal), <code>isosceles<\/code> (exactly two equal) or <code>scalene<\/code> (all different).<\/li>\n<\/ul>\n<h4>Example<\/h4>\n<pre>Input:  5 5 8\nOutput: isosceles<\/pre>",
     "hint": "Do the validity check first. For the rest: if <code>a == b &amp;&amp; b == c<\/code> it's equilateral; else if any two are equal it's isosceles.",
+    "explain": "",
     "tests": [
       {
         "stdin": "3 3 3\n",
@@ -309,12 +448,133 @@ window.EXERCISES = [
     "solution": "#include <stdio.h>\n\nint main(void) {\n    int a, b, c;\n    if (scanf(\"%d %d %d\", &a, &b, &c) != 3) return 1;\n    if (a <= 0 || b <= 0 || c <= 0 || a >= b + c || b >= a + c || c >= a + b)\n        printf(\"invalid\\n\");\n    else if (a == b && b == c)\n        printf(\"equilateral\\n\");\n    else if (a == b || b == c || a == c)\n        printf(\"isosceles\\n\");\n    else\n        printf(\"scalene\\n\");\n    return 0;\n}\n"
   },
   {
+    "id": "predict-assignment-if",
+    "kind": "predict",
+    "title": "A Sneaky if",
+    "topic": "Conditionals",
+    "difficulty": "medium",
+    "description": "<p>🔮 <b>Read the program and predict exactly what it prints.<\/b> Don't run it: work it out in your head (or on paper), then type the output below the code.<\/p>",
+    "hint": "Count the <code>=<\/code> signs in the condition.",
+    "explain": "<p><code>if (x = 0)<\/code> is an <b>assignment<\/b>, not a comparison. It stores 0 in <code>x<\/code>, and the value of the whole expression is 0, which is false. So the <code>else<\/code> branch runs, and by then <code>x<\/code> is 0. (The compiler warns about this: always read warnings!)<\/p>",
+    "tests": [
+      {
+        "stdin": "",
+        "expected": "not zero, x = 0\n"
+      }
+    ],
+    "starter": "",
+    "solution": "",
+    "code": "#include <stdio.h>\n\nint main(void) {\n    int x = 5;\n    if (x = 0)\n        printf(\"zero\\n\");\n    else\n        printf(\"not zero, x = %d\\n\", x);\n    return 0;\n}\n",
+    "stdin": "",
+    "expected": "not zero, x = 0\n"
+  },
+  {
+    "id": "predict-fallthrough",
+    "kind": "predict",
+    "title": "Falling Through",
+    "topic": "Conditionals",
+    "difficulty": "medium",
+    "description": "<p>🔮 <b>Read the program and predict exactly what it prints.<\/b> Don't run it: work it out in your head (or on paper), then type the output below the code.<\/p>",
+    "hint": "Which <code>case<\/code> does it jump to, and where is the first <code>break<\/code> after it?",
+    "explain": "<p><code>switch<\/code> jumps to <code>case 2<\/code> and prints <b>two<\/b>. There's no <code>break<\/code>, so it keeps going into <code>case 3<\/code> and prints <b>three<\/b>, then stops at the <code>break<\/code>. <code>case 1<\/code> and <code>default<\/code> are never reached.<\/p>",
+    "tests": [
+      {
+        "stdin": "",
+        "expected": "two\nthree\n"
+      }
+    ],
+    "starter": "",
+    "solution": "",
+    "code": "#include <stdio.h>\n\nint main(void) {\n    int n = 2;\n    switch (n) {\n        case 1:\n            printf(\"one\\n\");\n        case 2:\n            printf(\"two\\n\");\n        case 3:\n            printf(\"three\\n\");\n            break;\n        default:\n            printf(\"other\\n\");\n    }\n    return 0;\n}\n",
+    "stdin": "",
+    "expected": "two\nthree\n"
+  },
+  {
+    "id": "predict-short-circuit",
+    "kind": "predict",
+    "title": "Short-Circuit",
+    "topic": "Conditionals",
+    "difficulty": "hard",
+    "description": "<p>🔮 <b>Read the program and predict exactly what it prints.<\/b> Don't run it: work it out in your head (or on paper), then type the output below the code.<\/p>",
+    "hint": "<code>&amp;&amp;<\/code> stops as soon as the left side is false; <code>||<\/code> stops as soon as the left side is true.",
+    "explain": "<ul><li><code>5 &gt; 3<\/code> is <b>1<\/b> and <code>2 == 3<\/code> is <b>0<\/b>: comparisons produce 1 or 0.<\/li><li><code>0 &amp;&amp; check()<\/code>: the left side is false, so <code>check<\/code> is <b>never called<\/b>.<\/li><li><code>1 || check()<\/code>: the left side is true, so again <code>check<\/code> is skipped.<\/li><li><code>1 &amp;&amp; check()<\/code>: the result depends on the right side, so <code>check<\/code> runs once.<\/li><\/ul><p>So <code>calls<\/code> is <b>1<\/b>.<\/p>",
+    "tests": [
+      {
+        "stdin": "",
+        "expected": "1 0\nB\nC\n1\n"
+      }
+    ],
+    "starter": "",
+    "solution": "",
+    "code": "#include <stdio.h>\n\nint calls = 0;\n\nint check(void) {\n    calls++;\n    return 1;\n}\n\nint main(void) {\n    printf(\"%d %d\\n\", 5 > 3, 2 == 3);\n    if (0 && check()) printf(\"A\\n\");\n    if (1 || check()) printf(\"B\\n\");\n    if (1 && check()) printf(\"C\\n\");\n    printf(\"%d\\n\", calls);\n    return 0;\n}\n",
+    "stdin": "",
+    "expected": "1 0\nB\nC\n1\n"
+  },
+  {
+    "id": "assign-vs-compare",
+    "kind": "bug",
+    "title": "Always Negative",
+    "topic": "Conditionals",
+    "difficulty": "easy",
+    "description": "<p>🐞 <b>This program has a bug.<\/b> It compiles, but it doesn't do what it should. Find the mistake and fix it.<\/p><p>It should read an integer and print <code>positive<\/code>, <code>negative<\/code> or <code>zero<\/code>. But it says <code>negative<\/code> for every number.<\/p>",
+    "hint": "Look at the first <code>if<\/code>. How many <code>=<\/code> signs does a comparison need?",
+    "explain": "<code>if (n = 0)<\/code> <b>assigns<\/b> 0 to <code>n<\/code>, and the value of that expression is 0, which is false. After that, <code>n<\/code> is 0, so <code>n &gt; 0<\/code> is false too and the <code>else<\/code> always runs. A comparison needs <code>==<\/code>.",
+    "tests": [
+      {
+        "stdin": "5\n",
+        "expected": "positive\n"
+      },
+      {
+        "stdin": "0\n",
+        "expected": "zero\n"
+      },
+      {
+        "stdin": "-2\n",
+        "expected": "negative\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    if (n = 0)\n        printf(\"zero\\n\");\n    else if (n > 0)\n        printf(\"positive\\n\");\n    else\n        printf(\"negative\\n\");\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    if (n == 0)\n        printf(\"zero\\n\");\n    else if (n > 0)\n        printf(\"positive\\n\");\n    else\n        printf(\"negative\\n\");\n    return 0;\n}\n"
+  },
+  {
+    "id": "missing-break",
+    "kind": "bug",
+    "title": "Too Many Medals",
+    "topic": "Conditionals",
+    "difficulty": "easy",
+    "description": "<p>🐞 <b>This program has a bug.<\/b> It compiles, but it doesn't do what it should. Find the mistake and fix it.<\/p><p>It should read a race position and print the medal: 1 → <code>gold<\/code>, 2 → <code>silver<\/code>, 3 → <code>bronze<\/code>, anything else → <code>no medal<\/code>.<\/p><p>But for <code>1<\/code> it prints four lines.<\/p>",
+    "hint": "What does a <code>case<\/code> do when it reaches the next <code>case<\/code> label?",
+    "explain": "Without <code>break<\/code>, execution <b>falls through<\/b> into the following cases: position 1 prints gold, silver, bronze and no medal. Every case needs a <code>break;<\/code> at the end.",
+    "tests": [
+      {
+        "stdin": "1\n",
+        "expected": "gold\n"
+      },
+      {
+        "stdin": "2\n",
+        "expected": "silver\n"
+      },
+      {
+        "stdin": "3\n",
+        "expected": "bronze\n"
+      },
+      {
+        "stdin": "7\n",
+        "expected": "no medal\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n\nint main(void) {\n    int place;\n    if (scanf(\"%d\", &place) != 1) return 1;\n    switch (place) {\n        case 1:\n            printf(\"gold\\n\");\n        case 2:\n            printf(\"silver\\n\");\n        case 3:\n            printf(\"bronze\\n\");\n        default:\n            printf(\"no medal\\n\");\n    }\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    int place;\n    if (scanf(\"%d\", &place) != 1) return 1;\n    switch (place) {\n        case 1:\n            printf(\"gold\\n\");\n            break;\n        case 2:\n            printf(\"silver\\n\");\n            break;\n        case 3:\n            printf(\"bronze\\n\");\n            break;\n        default:\n            printf(\"no medal\\n\");\n    }\n    return 0;\n}\n"
+  },
+  {
     "id": "fizzbuzz",
+    "kind": "code",
     "title": "FizzBuzz",
     "topic": "Loops",
     "difficulty": "easy",
     "description": "<p>Read an integer <code>n<\/code> and print the numbers from <code>1<\/code> to <code>n<\/code>, one per line, except:<\/p>\n<ul>\n<li>for multiples of 3 print <code>Fizz<\/code>,<\/li>\n<li>for multiples of 5 print <code>Buzz<\/code>,<\/li>\n<li>for multiples of both print <code>FizzBuzz<\/code>.<\/li>\n<\/ul>\n<h4>Example<\/h4>\n<pre>Input:  5\nOutput:\n1\n2\nFizz\n4\nBuzz<\/pre>",
     "hint": "Check the \"both\" case (<code>i % 15 == 0<\/code>) first, otherwise it will never be reached.",
+    "explain": "",
     "tests": [
       {
         "stdin": "15\n",
@@ -334,11 +594,13 @@ window.EXERCISES = [
   },
   {
     "id": "sum-to-n",
+    "kind": "code",
     "title": "Sum 1 to N",
     "topic": "Loops",
     "difficulty": "easy",
     "description": "<p>Read a positive integer <code>n<\/code> (up to 100&nbsp;000) and print the sum <code>1 + 2 + ... + n<\/code>.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  10\nOutput: 55<\/pre>\n<p>Careful: for large <code>n<\/code> the result does not fit in an <code>int<\/code>.<\/p>",
     "hint": "Use a <code>long long<\/code> accumulator and print it with <code>%lld<\/code>.",
+    "explain": "",
     "tests": [
       {
         "stdin": "1\n",
@@ -362,11 +624,13 @@ window.EXERCISES = [
   },
   {
     "id": "factorial",
+    "kind": "code",
     "title": "Factorial",
     "topic": "Loops",
     "difficulty": "easy",
     "description": "<p>Read an integer <code>n<\/code> (<code>0 &le; n &le; 20<\/code>) and print <code>n!<\/code>.<\/p>\n<p>Remember that <code>0! = 1<\/code>.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  5\nOutput: 120<\/pre>",
     "hint": "<code>20!<\/code> is about 2.4&times;10<sup>18<\/sup>. An <code>unsigned long long<\/code> (print with <code>%llu<\/code>) is big enough.",
+    "explain": "",
     "tests": [
       {
         "stdin": "0\n",
@@ -390,11 +654,13 @@ window.EXERCISES = [
   },
   {
     "id": "count-digits",
+    "kind": "code",
     "title": "Count Digits",
     "topic": "Loops",
     "difficulty": "easy",
     "description": "<p>Read an integer (it may be zero or negative) and print how many digits it has.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  -907\nOutput: 3<\/pre>",
     "hint": "Keep dividing by 10 until the number becomes 0, counting the steps. A <code>do ... while<\/code> loop handles <code>0<\/code> (one digit) automatically. Dividing a negative number by 10 also moves toward 0.",
+    "explain": "",
     "tests": [
       {
         "stdin": "12345\n",
@@ -422,11 +688,13 @@ window.EXERCISES = [
   },
   {
     "id": "fibonacci",
+    "kind": "code",
     "title": "Fibonacci Sequence",
     "topic": "Loops",
     "difficulty": "medium",
     "description": "<p>Read an integer <code>n<\/code> (<code>1 &le; n &le; 50<\/code>) and print the first <code>n<\/code> Fibonacci numbers on one line, separated by single spaces. The sequence starts <code>0 1 1 2 3 5 ...<\/code><\/p>\n<h4>Example<\/h4>\n<pre>Input:  7\nOutput: 0 1 1 2 3 5 8<\/pre>",
     "hint": "Keep two variables for the previous two numbers. Print a space <em>before<\/em> every number except the first, so there is no trailing space. Values exceed <code>int<\/code> near the end, so use <code>long long<\/code>.",
+    "explain": "",
     "tests": [
       {
         "stdin": "1\n",
@@ -450,11 +718,13 @@ window.EXERCISES = [
   },
   {
     "id": "reverse-number",
+    "kind": "code",
     "title": "Reverse a Number",
     "topic": "Loops",
     "difficulty": "medium",
     "description": "<p>Read a non-negative integer (up to 2&nbsp;000&nbsp;000&nbsp;000) and print the number formed by its digits in reverse order. Leading zeros of the result disappear: <code>1200<\/code> becomes <code>21<\/code>.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  1234\nOutput: 4321<\/pre>",
     "hint": "Build the result digit by digit: <code>rev = rev * 10 + n % 10; n /= 10;<\/code>. The reversed value can be larger than an <code>int<\/code> can hold, so make <code>rev<\/code> a <code>long long<\/code>.",
+    "explain": "",
     "tests": [
       {
         "stdin": "1234\n",
@@ -482,11 +752,13 @@ window.EXERCISES = [
   },
   {
     "id": "star-pyramid",
+    "kind": "code",
     "title": "Star Pyramid",
     "topic": "Loops",
     "difficulty": "medium",
     "description": "<p>Read <code>n<\/code> (<code>1 &le; n &le; 20<\/code>) and print a centred pyramid of stars with <code>n<\/code> rows. Row <code>i<\/code> (counting from 1) has <code>n - i<\/code> spaces followed by <code>2i - 1<\/code> stars.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  3\nOutput:\n  *\n ***\n*****<\/pre>",
     "hint": "Use an outer loop for the rows and two inner loops: one printing the spaces, one printing the stars. End each row with <code>\\n<\/code>.",
+    "explain": "",
     "tests": [
       {
         "stdin": "3\n",
@@ -505,12 +777,155 @@ window.EXERCISES = [
     "solution": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    for (int i = 1; i <= n; i++) {\n        for (int s = 0; s < n - i; s++) printf(\" \");\n        for (int k = 0; k < 2 * i - 1; k++) printf(\"*\");\n        printf(\"\\n\");\n    }\n    return 0;\n}\n"
   },
   {
+    "id": "predict-while-increment",
+    "kind": "predict",
+    "title": "Off by How Much?",
+    "topic": "Loops",
+    "difficulty": "medium",
+    "description": "<p>🔮 <b>Read the program and predict exactly what it prints.<\/b> Don't run it: work it out in your head (or on paper), then type the output below the code.<\/p>",
+    "hint": "<code>i++ &lt; 3<\/code> compares the <i>old<\/i> value of <code>i<\/code>, then increments it, even when the comparison fails.",
+    "explain": "<p>Each check compares the old value and then increments:<\/p><ul><li>0 &lt; 3 is true, <code>i<\/code> becomes 1, prints 1<\/li><li>1 &lt; 3 is true, <code>i<\/code> becomes 2, prints 2<\/li><li>2 &lt; 3 is true, <code>i<\/code> becomes 3, prints 3<\/li><li>3 &lt; 3 is false, but <code>i<\/code> is <b>still incremented<\/b> to 4<\/li><\/ul><p>So the first line is <code>1 2 3<\/code> and the last line is <code>4<\/code>.<\/p>",
+    "tests": [
+      {
+        "stdin": "",
+        "expected": "1 2 3\n4\n"
+      }
+    ],
+    "starter": "",
+    "solution": "",
+    "code": "#include <stdio.h>\n\nint main(void) {\n    int i = 0;\n    while (i++ < 3)\n        printf(\"%d \", i);\n    printf(\"\\n%d\\n\", i);\n    return 0;\n}\n",
+    "stdin": "",
+    "expected": "1 2 3\n4\n"
+  },
+  {
+    "id": "predict-break-continue",
+    "kind": "predict",
+    "title": "Skip and Stop",
+    "topic": "Loops",
+    "difficulty": "easy",
+    "description": "<p>🔮 <b>Read the program and predict exactly what it prints.<\/b> Don't run it: work it out in your head (or on paper), then type the output below the code.<\/p>",
+    "hint": "<code>continue<\/code> jumps to the next iteration; <code>break<\/code> leaves the loop entirely.",
+    "explain": "<p>Even numbers hit <code>continue<\/code> and are skipped. Odd numbers 1, 3, 5, 7 are printed. At <code>i = 9<\/code> the check <code>i &gt; 7<\/code> is true and <code>break<\/code> ends the loop (8 was already skipped by <code>continue<\/code>).<\/p>",
+    "tests": [
+      {
+        "stdin": "",
+        "expected": "1 3 5 7\n"
+      }
+    ],
+    "starter": "",
+    "solution": "",
+    "code": "#include <stdio.h>\n\nint main(void) {\n    for (int i = 0; i < 20; i++) {\n        if (i % 2 == 0)\n            continue;\n        if (i > 7)\n            break;\n        printf(\"%d \", i);\n    }\n    printf(\"\\n\");\n    return 0;\n}\n",
+    "stdin": "",
+    "expected": "1 3 5 7\n"
+  },
+  {
+    "id": "predict-nested-loops",
+    "kind": "predict",
+    "title": "Loop in a Loop",
+    "topic": "Loops",
+    "difficulty": "medium",
+    "description": "<p>🔮 <b>Read the program and predict exactly what it prints.<\/b> Don't run it: work it out in your head (or on paper), then type the output below the code.<\/p>",
+    "hint": "For each value of <code>i<\/code>, the inner loop runs from <code>j = i<\/code> up to 3.",
+    "explain": "<p>The inner loop starts at <code>i<\/code>, so each row is shorter than the last:<\/p><ul><li><code>i = 1<\/code>: j = 1, 2, 3 → <code>11 12 13<\/code><\/li><li><code>i = 2<\/code>: j = 2, 3 → <code>22 23<\/code><\/li><li><code>i = 3<\/code>: j = 3 → <code>33<\/code><\/li><\/ul><p><code>count<\/code> is 3 + 2 + 1 = <b>6<\/b>.<\/p>",
+    "tests": [
+      {
+        "stdin": "",
+        "expected": "11 12 13\n22 23\n33\n6\n"
+      }
+    ],
+    "starter": "",
+    "solution": "",
+    "code": "#include <stdio.h>\n\nint main(void) {\n    int count = 0;\n    for (int i = 1; i <= 3; i++) {\n        for (int j = i; j <= 3; j++) {\n            printf(\"%d%d \", i, j);\n            count++;\n        }\n        printf(\"\\n\");\n    }\n    printf(\"%d\\n\", count);\n    return 0;\n}\n",
+    "stdin": "",
+    "expected": "11 12 13\n22 23\n33\n6\n"
+  },
+  {
+    "id": "off-by-one-sum",
+    "kind": "bug",
+    "title": "One Short",
+    "topic": "Loops",
+    "difficulty": "easy",
+    "description": "<p>🐞 <b>This program has a bug.<\/b> It compiles, but it doesn't do what it should. Find the mistake and fix it.<\/p><p>It should read <code>n<\/code> and print the sum <code>1 + 2 + … + n<\/code>. For <code>5<\/code> it should print <code>15<\/code>, but it prints <code>10<\/code>.<\/p>",
+    "hint": "Which numbers does the loop actually visit? Try it by hand with <code>n = 3<\/code>.",
+    "explain": "The condition <code>i &lt; n<\/code> stops <b>before<\/b> <code>n<\/code>, so the last number is never added. This is the classic <i>off-by-one<\/i> error: the loop must run while <code>i &lt;= n<\/code>.",
+    "tests": [
+      {
+        "stdin": "5\n",
+        "expected": "15\n"
+      },
+      {
+        "stdin": "1\n",
+        "expected": "1\n"
+      },
+      {
+        "stdin": "10\n",
+        "expected": "55\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    int sum = 0;\n    for (int i = 1; i < n; i++)\n        sum += i;\n    printf(\"%d\\n\", sum);\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    int sum = 0;\n    for (int i = 1; i <= n; i++)\n        sum += i;\n    printf(\"%d\\n\", sum);\n    return 0;\n}\n"
+  },
+  {
+    "id": "stray-semicolon",
+    "kind": "bug",
+    "title": "Countdown Gone Wrong",
+    "topic": "Loops",
+    "difficulty": "medium",
+    "description": "<p>🐞 <b>This program has a bug.<\/b> It compiles, but it doesn't do what it should. Find the mistake and fix it.<\/p><p>It should read <code>n<\/code> and count down to 1, then print <code>Liftoff!<\/code>. For <code>3<\/code>:<\/p><pre>3\n2\n1\nLiftoff!<\/pre><p>Instead it prints <code>0<\/code> and <code>Liftoff!<\/code>.<\/p>",
+    "hint": "Look at the very end of the <code>for (...)<\/code> line.",
+    "explain": "The semicolon right after <code>for (...)<\/code> is an <b>empty loop body<\/b>. The loop counts <code>i<\/code> down to 0 doing nothing, and the block in braces runs only once afterwards. Remove the <code>;<\/code> so the braces become the loop body.",
+    "tests": [
+      {
+        "stdin": "3\n",
+        "expected": "3\n2\n1\nLiftoff!\n"
+      },
+      {
+        "stdin": "1\n",
+        "expected": "1\nLiftoff!\n"
+      },
+      {
+        "stdin": "5\n",
+        "expected": "5\n4\n3\n2\n1\nLiftoff!\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n\nint main(void) {\n    int n, i;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    for (i = n; i >= 1; i--);\n    {\n        printf(\"%d\\n\", i);\n    }\n    printf(\"Liftoff!\\n\");\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    int n, i;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    for (i = n; i >= 1; i--)\n    {\n        printf(\"%d\\n\", i);\n    }\n    printf(\"Liftoff!\\n\");\n    return 0;\n}\n"
+  },
+  {
+    "id": "counter-reset",
+    "kind": "bug",
+    "title": "Forgetful Counter",
+    "topic": "Loops",
+    "difficulty": "medium",
+    "description": "<p>🐞 <b>This program has a bug.<\/b> It compiles, but it doesn't do what it should. Find the mistake and fix it.<\/p><p>It reads <code>n<\/code> and then <code>n<\/code> integers, and should print how many of them are even.<\/p><p>For <code>5<\/code> / <code>1 2 3 4 6<\/code> it should print <code>3<\/code>, but it prints <code>1<\/code>.<\/p>",
+    "hint": "Where is <code>count<\/code> set to zero, and how often does that happen?",
+    "explain": "<code>count = 0;<\/code> is <b>inside<\/b> the loop, so the counter is wiped on every iteration and only the last number matters. Initialise an accumulator once, <i>before<\/i> the loop.",
+    "tests": [
+      {
+        "stdin": "5\n1 2 3 4 6\n",
+        "expected": "3\n"
+      },
+      {
+        "stdin": "3\n2 4 5\n",
+        "expected": "2\n"
+      },
+      {
+        "stdin": "4\n8 8 8 8\n",
+        "expected": "4\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n\nint main(void) {\n    int n, x, count;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    for (int i = 0; i < n; i++) {\n        count = 0;\n        if (scanf(\"%d\", &x) != 1) return 1;\n        if (x % 2 == 0)\n            count++;\n    }\n    printf(\"%d\\n\", count);\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    int n, x, count;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    count = 0;\n    for (int i = 0; i < n; i++) {\n        if (scanf(\"%d\", &x) != 1) return 1;\n        if (x % 2 == 0)\n            count++;\n    }\n    printf(\"%d\\n\", count);\n    return 0;\n}\n"
+  },
+  {
     "id": "power",
+    "kind": "code",
     "title": "Power Function",
     "topic": "Functions",
     "difficulty": "easy",
     "description": "<p>Implement<\/p>\n<pre>long long power(int base, int exp);<\/pre>\n<p>which returns <code>base<\/code> raised to the non-negative power <code>exp<\/code>, without using <code>pow()<\/code>. <code>main<\/code> reads the two numbers and prints the result. All results fit in a <code>long long<\/code>.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  2 10\nOutput: 1024<\/pre>",
     "hint": "Start with <code>result = 1<\/code> and multiply by <code>base<\/code> <code>exp<\/code> times. Or recursively: <code>power(b, 0) = 1<\/code> and <code>power(b, e) = b * power(b, e - 1)<\/code>.",
+    "explain": "",
     "tests": [
       {
         "stdin": "2 10\n",
@@ -538,11 +953,13 @@ window.EXERCISES = [
   },
   {
     "id": "is-prime",
+    "kind": "code",
     "title": "Prime Check",
     "topic": "Functions",
     "difficulty": "medium",
     "description": "<p>Implement the function<\/p>\n<pre>int is_prime(int n);<\/pre>\n<p>that returns <code>1<\/code> if <code>n<\/code> is a prime number and <code>0<\/code> otherwise. <code>main<\/code> is already written for you: it reads <code>n<\/code> and prints <code>prime<\/code> or <code>not prime<\/code>.<\/p>\n<p>Numbers smaller than 2 are not prime.<\/p>",
     "hint": "You only need to try divisors <code>d<\/code> while <code>d * d &lt;= n<\/code>.",
+    "explain": "",
     "tests": [
       {
         "stdin": "2\n",
@@ -578,11 +995,13 @@ window.EXERCISES = [
   },
   {
     "id": "gcd",
+    "kind": "code",
     "title": "Greatest Common Divisor",
     "topic": "Functions",
     "difficulty": "medium",
     "description": "<p>Implement a <strong>recursive<\/strong> function<\/p>\n<pre>int gcd(int a, int b);<\/pre>\n<p>that returns the greatest common divisor of two non-negative integers (not both zero), using Euclid's algorithm. <code>main<\/code> reads <code>a<\/code> and <code>b<\/code> and prints the result.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  12 18\nOutput: 6<\/pre>",
     "hint": "Euclid: <code>gcd(a, 0) = a<\/code>, and <code>gcd(a, b) = gcd(b, a % b)<\/code>.",
+    "explain": "",
     "tests": [
       {
         "stdin": "12 18\n",
@@ -610,11 +1029,13 @@ window.EXERCISES = [
   },
   {
     "id": "primes-in-range",
+    "kind": "code",
     "title": "Primes in a Range",
     "topic": "Functions",
     "difficulty": "medium",
     "description": "<p>Read two integers <code>a<\/code> and <code>b<\/code> (<code>1 &le; a &le; b &le; 10000<\/code>) and print every prime number between them (inclusive) on one line, separated by spaces. If there are none, print <code>none<\/code>.<\/p>\n<p>Write a helper function <code>int is_prime(int n)<\/code> and call it from a loop in <code>main<\/code>.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  1 20\nOutput: 2 3 5 7 11 13 17 19<\/pre>",
     "hint": "Reuse your solution to <em>Prime Check<\/em>. Keep a counter of how many primes you've printed: it tells you whether to print a space first, and whether to print <code>none<\/code> at the end.",
+    "explain": "",
     "tests": [
       {
         "stdin": "1 20\n",
@@ -642,11 +1063,13 @@ window.EXERCISES = [
   },
   {
     "id": "collatz",
+    "kind": "code",
     "title": "Collatz Steps",
     "topic": "Functions",
     "difficulty": "medium",
     "description": "<p>Start with a positive integer <code>n<\/code>. If it's even, halve it; if it's odd, replace it with <code>3n + 1<\/code>. Repeat until you reach <code>1<\/code>. (Nobody has ever proved this always ends, but it does for every number ever tried!)<\/p>\n<p>Implement <code>int collatz_steps(long long n)<\/code> that returns how many steps it takes to reach 1. <code>main<\/code> reads <code>n<\/code> and prints the result.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  6\nOutput: 8<\/pre>\n<p>(6 &rarr; 3 &rarr; 10 &rarr; 5 &rarr; 16 &rarr; 8 &rarr; 4 &rarr; 2 &rarr; 1)<\/p>",
     "hint": "Loop <code>while (n != 1)<\/code>, applying the rule and counting. The parameter is <code>long long<\/code> because intermediate values can grow much larger than the start.",
+    "explain": "",
     "tests": [
       {
         "stdin": "1\n",
@@ -673,12 +1096,129 @@ window.EXERCISES = [
     "solution": "#include <stdio.h>\n\nint collatz_steps(long long n) {\n    int steps = 0;\n    while (n != 1) {\n        if (n % 2 == 0) n /= 2;\n        else            n = 3 * n + 1;\n        steps++;\n    }\n    return steps;\n}\n\nint main(void) {\n    long long n;\n    if (scanf(\"%lld\", &n) != 1) return 1;\n    printf(\"%d\\n\", collatz_steps(n));\n    return 0;\n}\n"
   },
   {
+    "id": "predict-copies",
+    "kind": "predict",
+    "title": "Copies Everywhere",
+    "topic": "Functions",
+    "difficulty": "easy",
+    "description": "<p>🔮 <b>Read the program and predict exactly what it prints.<\/b> Don't run it: work it out in your head (or on paper), then type the output below the code.<\/p>",
+    "hint": "A function receives a <i>copy<\/i> of each argument.",
+    "explain": "<p><code>change<\/code> gets its own copy of <code>x<\/code>. Setting the copy to 100 doesn't touch <code>main<\/code>'s <code>x<\/code>, even though both are called <code>x<\/code>: they're different variables in different functions.<\/p>",
+    "tests": [
+      {
+        "stdin": "",
+        "expected": "inside: 100\noutside: 1\n"
+      }
+    ],
+    "starter": "",
+    "solution": "",
+    "code": "#include <stdio.h>\n\nvoid change(int x) {\n    x = 100;\n    printf(\"inside: %d\\n\", x);\n}\n\nint main(void) {\n    int x = 1;\n    change(x);\n    printf(\"outside: %d\\n\", x);\n    return 0;\n}\n",
+    "stdin": "",
+    "expected": "inside: 100\noutside: 1\n"
+  },
+  {
+    "id": "predict-static",
+    "kind": "predict",
+    "title": "A Variable That Remembers",
+    "topic": "Functions",
+    "difficulty": "medium",
+    "description": "<p>🔮 <b>Read the program and predict exactly what it prints.<\/b> Don't run it: work it out in your head (or on paper), then type the output below the code.<\/p>",
+    "hint": "A <code>static<\/code> local variable is initialised only once and keeps its value between calls.",
+    "explain": "<p><code>plain<\/code> creates a fresh <code>n = 0<\/code> on every call, so it always returns 1. <code>counter<\/code>'s <code>static int n<\/code> is set to 0 only once, before the program starts, and keeps its value between calls, so it returns 1, 2, 3.<\/p>",
+    "tests": [
+      {
+        "stdin": "",
+        "expected": "1 1 1\n1 2 3\n"
+      }
+    ],
+    "starter": "",
+    "solution": "",
+    "code": "#include <stdio.h>\n\nint plain(void) {\n    int n = 0;\n    n++;\n    return n;\n}\n\nint counter(void) {\n    static int n = 0;\n    n++;\n    return n;\n}\n\nint main(void) {\n    int a = plain();\n    int b = plain();\n    int c = plain();\n    printf(\"%d %d %d\\n\", a, b, c);\n    a = counter();\n    b = counter();\n    c = counter();\n    printf(\"%d %d %d\\n\", a, b, c);\n    return 0;\n}\n",
+    "stdin": "",
+    "expected": "1 1 1\n1 2 3\n"
+  },
+  {
+    "id": "predict-recursion",
+    "kind": "predict",
+    "title": "There and Back Again",
+    "topic": "Functions",
+    "difficulty": "hard",
+    "description": "<p>🔮 <b>Read the program and predict exactly what it prints.<\/b> Don't run it: work it out in your head (or on paper), then type the output below the code.<\/p>",
+    "hint": "Each call prints <code>n<\/code>, makes a recursive call, and then prints <code>n<\/code> again <i>after<\/i> that call returns.",
+    "explain": "<p>The first <code>printf<\/code> runs on the way <b>down<\/b>: 3, 2, 1. At <code>n = 0<\/code> the recursion stops. Then each call finishes in reverse order and runs its second <code>printf<\/code> on the way <b>back up<\/b>: 1, 2, 3.<\/p>",
+    "tests": [
+      {
+        "stdin": "",
+        "expected": "3 2 1 1 2 3\n"
+      }
+    ],
+    "starter": "",
+    "solution": "",
+    "code": "#include <stdio.h>\n\nvoid echo(int n) {\n    if (n == 0)\n        return;\n    printf(\"%d \", n);\n    echo(n - 1);\n    printf(\"%d \", n);\n}\n\nint main(void) {\n    echo(3);\n    printf(\"\\n\");\n    return 0;\n}\n",
+    "stdin": "",
+    "expected": "3 2 1 1 2 3\n"
+  },
+  {
+    "id": "nothing-is-prime",
+    "kind": "bug",
+    "title": "Nothing Is Prime",
+    "topic": "Functions",
+    "difficulty": "medium",
+    "description": "<p>🐞 <b>This program has a bug.<\/b> It compiles, but it doesn't do what it should. Find the mistake and fix it.<\/p><p>It should read <code>n<\/code> and print all primes up to <code>n<\/code> separated by spaces. For <code>10<\/code> it should print <code>2 3 5 7<\/code>, but it prints an empty line.<\/p>",
+    "hint": "Trace <code>is_prime(7)<\/code> by hand. What happens when <code>d<\/code> reaches 7?",
+    "explain": "The loop runs while <code>d &lt;= n<\/code>, so it always ends up testing <code>n % n<\/code>, which is 0. Every number looks divisible and <code>is_prime<\/code> returns 0. The divisor must stay <b>below<\/b> <code>n<\/code> (or, faster, go while <code>d * d &lt;= n<\/code>).",
+    "tests": [
+      {
+        "stdin": "10\n",
+        "expected": "2 3 5 7\n"
+      },
+      {
+        "stdin": "2\n",
+        "expected": "2\n"
+      },
+      {
+        "stdin": "30\n",
+        "expected": "2 3 5 7 11 13 17 19 23 29\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n\nint is_prime(int n) {\n    if (n < 2) return 0;\n    for (int d = 2; d <= n; d++)\n        if (n % d == 0)\n            return 0;\n    return 1;\n}\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    int first = 1;\n    for (int i = 2; i <= n; i++) {\n        if (is_prime(i)) {\n            printf(first ? \"%d\" : \" %d\", i);\n            first = 0;\n        }\n    }\n    printf(\"\\n\");\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nint is_prime(int n) {\n    if (n < 2) return 0;\n    for (int d = 2; d * d <= n; d++)\n        if (n % d == 0)\n            return 0;\n    return 1;\n}\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    int first = 1;\n    for (int i = 2; i <= n; i++) {\n        if (is_prime(i)) {\n            printf(first ? \"%d\" : \" %d\", i);\n            first = 0;\n        }\n    }\n    printf(\"\\n\");\n    return 0;\n}\n"
+  },
+  {
+    "id": "ignored-return",
+    "kind": "bug",
+    "title": "The Ignored Result",
+    "topic": "Functions",
+    "difficulty": "easy",
+    "description": "<p>🐞 <b>This program has a bug.<\/b> It compiles, but it doesn't do what it should. Find the mistake and fix it.<\/p><p>It reads a test score and should clamp it to the range 0 to 100 before printing it. <code>150<\/code> should print <code>100<\/code> and <code>-5<\/code> should print <code>0<\/code>. The <code>clamp<\/code> function itself is correct.<\/p>",
+    "hint": "<code>clamp<\/code> <i>returns<\/i> the new value. What does <code>main<\/code> do with it?",
+    "explain": "Calling <code>clamp(score, 0, 100);<\/code> computes the clamped value and then throws it away: arguments are copies, so <code>score<\/code> itself never changes. Store the result: <code>score = clamp(score, 0, 100);<\/code>.",
+    "tests": [
+      {
+        "stdin": "150\n",
+        "expected": "100\n"
+      },
+      {
+        "stdin": "-5\n",
+        "expected": "0\n"
+      },
+      {
+        "stdin": "42\n",
+        "expected": "42\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n\nint clamp(int value, int low, int high) {\n    if (value < low) return low;\n    if (value > high) return high;\n    return value;\n}\n\nint main(void) {\n    int score;\n    if (scanf(\"%d\", &score) != 1) return 1;\n    clamp(score, 0, 100);\n    printf(\"%d\\n\", score);\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nint clamp(int value, int low, int high) {\n    if (value < low) return low;\n    if (value > high) return high;\n    return value;\n}\n\nint main(void) {\n    int score;\n    if (scanf(\"%d\", &score) != 1) return 1;\n    score = clamp(score, 0, 100);\n    printf(\"%d\\n\", score);\n    return 0;\n}\n"
+  },
+  {
     "id": "reverse-array",
+    "kind": "code",
     "title": "Reverse an Array",
     "topic": "Arrays",
     "difficulty": "easy",
     "description": "<p>The first number of the input is <code>n<\/code> (<code>1 &le; n &le; 100<\/code>), followed by <code>n<\/code> integers. Print them in reverse order, separated by single spaces.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  5\n        1 2 3 4 5\nOutput: 5 4 3 2 1<\/pre>",
     "hint": "Store the numbers in <code>int arr[100];<\/code>, then loop from <code>n - 1<\/code> down to <code>0<\/code>.",
+    "explain": "",
     "tests": [
       {
         "stdin": "5\n1 2 3 4 5\n",
@@ -698,11 +1238,13 @@ window.EXERCISES = [
   },
   {
     "id": "average",
+    "kind": "code",
     "title": "Average",
     "topic": "Arrays",
     "difficulty": "easy",
     "description": "<p>Read <code>n<\/code> (<code>1 &le; n &le; 100<\/code>) followed by <code>n<\/code> integers. Print their average with exactly two decimal places.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  3\n        1 2 4\nOutput: 2.33<\/pre>",
     "hint": "Integer division truncates: <code>7 / 3<\/code> is <code>2<\/code>. Convert to <code>double<\/code> before dividing and print with <code>%.2f<\/code>.",
+    "explain": "",
     "tests": [
       {
         "stdin": "3\n1 2 4\n",
@@ -726,11 +1268,13 @@ window.EXERCISES = [
   },
   {
     "id": "second-largest",
+    "kind": "code",
     "title": "Second Largest",
     "topic": "Arrays",
     "difficulty": "medium",
     "description": "<p>Read <code>n<\/code> (<code>2 &le; n &le; 100<\/code>) followed by <code>n<\/code> integers. Print the second largest <em>distinct<\/em> value. If all values are equal, print <code>none<\/code>.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  5\n        3 9 4 9 7\nOutput: 7<\/pre>\n<p>(9 is the largest; the second largest distinct value is 7.)<\/p>",
     "hint": "Find the maximum first. Then find the largest value that is <em>strictly smaller<\/em> than the maximum, remembering whether you found one at all.",
+    "explain": "",
     "tests": [
       {
         "stdin": "5\n3 9 4 9 7\n",
@@ -758,11 +1302,13 @@ window.EXERCISES = [
   },
   {
     "id": "most-frequent",
+    "kind": "code",
     "title": "Most Frequent Value",
     "topic": "Arrays",
     "difficulty": "medium",
     "description": "<p>Read <code>n<\/code> (<code>1 &le; n &le; 1000<\/code>) followed by <code>n<\/code> integers, each between 0 and 100. Print the value that appears most often and how many times, separated by a space. If several values are tied, print the smallest one.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  7\n        1 3 3 2 1 3 5\nOutput: 3 3<\/pre>",
     "hint": "Because the values are small, use a counting array <code>int count[101] = {0};<\/code> and do <code>count[x]++<\/code> for each number. Then scan <code>count<\/code> from 0 to 100 for the biggest entry; using <code>&gt;<\/code> (not <code>&gt;=<\/code>) keeps the smallest value on ties.",
+    "explain": "",
     "tests": [
       {
         "stdin": "7\n1 3 3 2 1 3 5\n",
@@ -786,11 +1332,13 @@ window.EXERCISES = [
   },
   {
     "id": "bubble-sort",
+    "kind": "code",
     "title": "Bubble Sort",
     "topic": "Arrays",
     "difficulty": "medium",
     "description": "<p>Implement<\/p>\n<pre>void sort(int arr[], int n);<\/pre>\n<p>which sorts the array in ascending order <em>in place<\/em> (don't use <code>qsort<\/code>!). <code>main<\/code> reads <code>n<\/code> and the numbers, calls your function and prints the result.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  5\n        5 1 4 2 8\nOutput: 1 2 4 5 8<\/pre>",
     "hint": "Bubble sort: repeatedly walk the array and swap neighbours that are out of order. After pass <code>i<\/code>, the last <code>i<\/code> elements are already in place.",
+    "explain": "",
     "tests": [
       {
         "stdin": "5\n5 1 4 2 8\n",
@@ -814,11 +1362,13 @@ window.EXERCISES = [
   },
   {
     "id": "rotate-array",
+    "kind": "code",
     "title": "Rotate an Array",
     "topic": "Arrays",
     "difficulty": "hard",
     "description": "<p>Read <code>n<\/code> (<code>1 &le; n &le; 100<\/code>), then <code>n<\/code> integers, then a number <code>k<\/code> (<code>k &ge; 0<\/code>, possibly larger than <code>n<\/code>). Rotate the array <strong>left<\/strong> by <code>k<\/code> positions and print it.<\/p>\n<p>Rotating left by one moves every element one place to the left, and the first element goes to the end.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  5\n        1 2 3 4 5\n        2\nOutput: 3 4 5 1 2<\/pre>",
     "hint": "Rotating by <code>n<\/code> changes nothing, so use <code>k % n<\/code>. The element that ends up at position <code>i<\/code> comes from position <code>(i + k) % n<\/code>, so you can fill a second array, or just print in that order.",
+    "explain": "",
     "tests": [
       {
         "stdin": "5\n1 2 3 4 5\n2\n",
@@ -846,11 +1396,13 @@ window.EXERCISES = [
   },
   {
     "id": "matrix-transpose",
+    "kind": "code",
     "title": "Matrix Transpose",
     "topic": "Arrays",
     "difficulty": "hard",
     "description": "<p>Read two integers <code>r<\/code> and <code>c<\/code> (<code>1 &le; r, c &le; 10<\/code>), then an <code>r &times; c<\/code> matrix row by row. Print its transpose (a <code>c &times; r<\/code> matrix): one row per line, numbers separated by single spaces.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  2 3\n        1 2 3\n        4 5 6\nOutput:\n1 4\n2 5\n3 6<\/pre>",
     "hint": "Use a 2D array <code>int m[10][10];<\/code>. The transpose's element at row <code>i<\/code>, column <code>j<\/code> is <code>m[j][i]<\/code>.",
+    "explain": "",
     "tests": [
       {
         "stdin": "2 3\n1 2 3\n4 5 6\n",
@@ -873,12 +1425,108 @@ window.EXERCISES = [
     "solution": "#include <stdio.h>\n\nint main(void) {\n    int r, c;\n    int m[10][10];\n    if (scanf(\"%d %d\", &r, &c) != 2) return 1;\n    for (int i = 0; i < r; i++)\n        for (int j = 0; j < c; j++)\n            if (scanf(\"%d\", &m[i][j]) != 1) return 1;\n\n    for (int i = 0; i < c; i++) {\n        for (int j = 0; j < r; j++)\n            printf(j ? \" %d\" : \"%d\", m[j][i]);\n        printf(\"\\n\");\n    }\n    return 0;\n}\n"
   },
   {
+    "id": "predict-partial-init",
+    "kind": "predict",
+    "title": "Half-Filled Array",
+    "topic": "Arrays",
+    "difficulty": "easy",
+    "description": "<p>🔮 <b>Read the program and predict exactly what it prints.<\/b> Don't run it: work it out in your head (or on paper), then type the output below the code.<\/p>",
+    "hint": "If an array initialiser has fewer values than the array has elements, what happens to the rest?",
+    "explain": "<p>When an initialiser lists fewer values than the array holds, the remaining elements are set to <b>0<\/b>. <code>sizeof a / sizeof a[0]<\/code> is the number of elements: <b>5<\/b>.<\/p>",
+    "tests": [
+      {
+        "stdin": "",
+        "expected": "1 2 0 0 0\n5\n"
+      }
+    ],
+    "starter": "",
+    "solution": "",
+    "code": "#include <stdio.h>\n\nint main(void) {\n    int a[5] = {1, 2};\n    for (int i = 0; i < 5; i++)\n        printf(\"%d \", a[i]);\n    printf(\"\\n%d\\n\", (int)(sizeof a / sizeof a[0]));\n    return 0;\n}\n",
+    "stdin": "",
+    "expected": "1 2 0 0 0\n5\n"
+  },
+  {
+    "id": "predict-running-sum",
+    "kind": "predict",
+    "title": "Running Total",
+    "topic": "Arrays",
+    "difficulty": "medium",
+    "description": "<p>🔮 <b>Read the program and predict exactly what it prints.<\/b> Don't run it: work it out in your head (or on paper), then type the output below the code.<\/p>",
+    "hint": "The loop changes the array as it goes, and each step uses the value just updated.",
+    "explain": "<p>Each element becomes itself plus the (already updated) previous one:<\/p><ul><li><code>a[1]<\/code> = 2 + 1 = 3<\/li><li><code>a[2]<\/code> = 3 + 3 = 6<\/li><li><code>a[3]<\/code> = 4 + 6 = 10<\/li><\/ul><p>This is a <i>prefix sum<\/i>.<\/p>",
+    "tests": [
+      {
+        "stdin": "",
+        "expected": "1 3 6 10\n"
+      }
+    ],
+    "starter": "",
+    "solution": "",
+    "code": "#include <stdio.h>\n\nint main(void) {\n    int a[] = {1, 2, 3, 4};\n    for (int i = 1; i < 4; i++)\n        a[i] += a[i - 1];\n    for (int i = 0; i < 4; i++)\n        printf(\"%d \", a[i]);\n    printf(\"\\n\");\n    return 0;\n}\n",
+    "stdin": "",
+    "expected": "1 3 6 10\n"
+  },
+  {
+    "id": "max-of-negatives",
+    "kind": "bug",
+    "title": "The Biggest Zero",
+    "topic": "Arrays",
+    "difficulty": "easy",
+    "description": "<p>🐞 <b>This program has a bug.<\/b> It compiles, but it doesn't do what it should. Find the mistake and fix it.<\/p><p>It reads <code>n<\/code> integers into an array and prints the largest. It works for <code>4 9 2<\/code>, but for <code>-4 -9 -2<\/code> it prints <code>0<\/code>, which isn't even in the list.<\/p>",
+    "hint": "What is <code>max<\/code> before the loop looks at any element?",
+    "explain": "Starting with <code>max = 0<\/code> assumes some element is at least 0. If every number is negative, none of them beats 0. Start with the <b>first element<\/b> instead: <code>int max = a[0];<\/code>.",
+    "tests": [
+      {
+        "stdin": "3\n4 9 2\n",
+        "expected": "9\n"
+      },
+      {
+        "stdin": "3\n-4 -9 -2\n",
+        "expected": "-2\n"
+      },
+      {
+        "stdin": "1\n-7\n",
+        "expected": "-7\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n\nint main(void) {\n    int n, a[100];\n    if (scanf(\"%d\", &n) != 1 || n < 1 || n > 100) return 1;\n    for (int i = 0; i < n; i++)\n        if (scanf(\"%d\", &a[i]) != 1) return 1;\n    int max = 0;\n    for (int i = 0; i < n; i++)\n        if (a[i] > max)\n            max = a[i];\n    printf(\"%d\\n\", max);\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    int n, a[100];\n    if (scanf(\"%d\", &n) != 1 || n < 1 || n > 100) return 1;\n    for (int i = 0; i < n; i++)\n        if (scanf(\"%d\", &a[i]) != 1) return 1;\n    int max = a[0];\n    for (int i = 1; i < n; i++)\n        if (a[i] > max)\n            max = a[i];\n    printf(\"%d\\n\", max);\n    return 0;\n}\n"
+  },
+  {
+    "id": "sizeof-parameter",
+    "kind": "bug",
+    "title": "The Shrinking Array",
+    "topic": "Arrays",
+    "difficulty": "medium",
+    "description": "<p>🐞 <b>This program has a bug.<\/b> It compiles, but it doesn't do what it should. Find the mistake and fix it.<\/p><p>It reads <code>n<\/code> numbers and should print their sum. For <code>4<\/code> / <code>1 2 3 4<\/code> it should print <code>10<\/code>, but it prints <code>3<\/code>. Read the compiler warning.<\/p>",
+    "hint": "Inside a function, an array parameter is really a pointer. What is <code>sizeof<\/code> of a pointer?",
+    "explain": "An array passed to a function <b>decays to a pointer<\/b>, so inside <code>sum<\/code>, <code>sizeof(arr)<\/code> is the size of a pointer (8 bytes), not the array. 8 / 4 = 2, so only two elements are added. A function can't find out an array's length: pass it as an extra parameter.",
+    "tests": [
+      {
+        "stdin": "4\n1 2 3 4\n",
+        "expected": "10\n"
+      },
+      {
+        "stdin": "5\n10 20 30 40 50\n",
+        "expected": "150\n"
+      },
+      {
+        "stdin": "1\n7\n",
+        "expected": "7\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n\nint sum(int arr[]) {\n    int n = sizeof(arr) / sizeof(arr[0]);\n    int total = 0;\n    for (int i = 0; i < n; i++)\n        total += arr[i];\n    return total;\n}\n\nint main(void) {\n    int n, a[100];\n    if (scanf(\"%d\", &n) != 1 || n < 1 || n > 100) return 1;\n    for (int i = 0; i < n; i++)\n        if (scanf(\"%d\", &a[i]) != 1) return 1;\n    printf(\"%d\\n\", sum(a));\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nint sum(const int arr[], int n) {\n    int total = 0;\n    for (int i = 0; i < n; i++)\n        total += arr[i];\n    return total;\n}\n\nint main(void) {\n    int n, a[100];\n    if (scanf(\"%d\", &n) != 1 || n < 1 || n > 100) return 1;\n    for (int i = 0; i < n; i++)\n        if (scanf(\"%d\", &a[i]) != 1) return 1;\n    printf(\"%d\\n\", sum(a, n));\n    return 0;\n}\n"
+  },
+  {
     "id": "string-length",
+    "kind": "code",
     "title": "String Length",
     "topic": "Strings",
     "difficulty": "easy",
     "description": "<p>Implement your own version of <code>strlen<\/code>:<\/p>\n<pre>int my_strlen(const char *s);<\/pre>\n<p>It must count characters up to (not including) the terminating <code>'\\0'<\/code>. Don't include <code>&lt;string.h&gt;<\/code>! <code>main<\/code> reads one line and prints its length.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  C is fun\nOutput: 8<\/pre>",
     "hint": "Every C string ends with the null character <code>'\\0'<\/code>. Walk the string with an index until you hit it.",
+    "explain": "",
     "tests": [
       {
         "stdin": "hello\n",
@@ -902,11 +1550,13 @@ window.EXERCISES = [
   },
   {
     "id": "count-vowels",
+    "kind": "code",
     "title": "Count Vowels",
     "topic": "Strings",
     "difficulty": "easy",
     "description": "<p>Read one line of text and print how many vowels (<code>a e i o u<\/code>, upper or lower case) it contains.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  Hello World\nOutput: 3<\/pre>",
     "hint": "<code>tolower()<\/code> from <code>&lt;ctype.h&gt;<\/code> lets you check only the lowercase vowels. <code>strchr(\"aeiou\", c)<\/code> is a neat trick too.",
+    "explain": "",
     "tests": [
       {
         "stdin": "Hello World\n",
@@ -930,11 +1580,13 @@ window.EXERCISES = [
   },
   {
     "id": "reverse-string",
+    "kind": "code",
     "title": "Reverse a String",
     "topic": "Strings",
     "difficulty": "medium",
     "description": "<p>Read one line of text (at most 255 characters) and print it reversed.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  hello world\nOutput: dlrow olleh<\/pre>",
     "hint": "Read with <code>fgets<\/code>, strip the trailing <code>'\\n'<\/code>, then swap characters from both ends moving toward the middle (or just print from the back).",
+    "explain": "",
     "tests": [
       {
         "stdin": "hello\n",
@@ -958,11 +1610,13 @@ window.EXERCISES = [
   },
   {
     "id": "palindrome",
+    "kind": "code",
     "title": "Palindrome",
     "topic": "Strings",
     "difficulty": "medium",
     "description": "<p>Read a single word (no spaces, at most 100 characters). Print <code>yes<\/code> if it reads the same forwards and backwards, otherwise <code>no<\/code>. The comparison is case-sensitive.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  racecar\nOutput: yes<\/pre>",
     "hint": "Compare <code>s[i]<\/code> with <code>s[len - 1 - i]<\/code> for every <code>i<\/code> in the first half.",
+    "explain": "",
     "tests": [
       {
         "stdin": "racecar\n",
@@ -990,11 +1644,13 @@ window.EXERCISES = [
   },
   {
     "id": "word-count",
+    "kind": "code",
     "title": "Word Count",
     "topic": "Strings",
     "difficulty": "medium",
     "description": "<p>Read one line of text and print the number of words in it. A word is a maximal run of non-whitespace characters, so extra spaces (also at the start or end) must not create extra words.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  \"   the quick   brown fox  \"\nOutput: 4<\/pre>\n<p>(The quotes are only there to show the spaces.)<\/p>",
     "hint": "Track whether you are currently <em>inside<\/em> a word. Count a new word each time you go from whitespace to a non-whitespace character. <code>isspace()<\/code> is in <code>&lt;ctype.h&gt;<\/code>.",
+    "explain": "",
     "tests": [
       {
         "stdin": "the quick brown fox\n",
@@ -1022,11 +1678,13 @@ window.EXERCISES = [
   },
   {
     "id": "caesar-cipher",
+    "kind": "code",
     "title": "Caesar Cipher",
     "topic": "Strings",
     "difficulty": "medium",
     "description": "<p>The first line of input is a shift <code>k<\/code> (<code>0 &le; k &le; 25<\/code>); the second line is a message. Encrypt the message by shifting every letter <code>k<\/code> places forward in the alphabet, wrapping around from <code>z<\/code> to <code>a<\/code>. Keep upper and lower case; leave all other characters unchanged.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  3\n        Hello, World!\nOutput: Khoor, Zruog!<\/pre>",
     "hint": "For a lowercase letter: <code>'a' + (c - 'a' + k) % 26<\/code>. Do the same with <code>'A'<\/code> for uppercase. <code>islower<\/code> and <code>isupper<\/code> from <code>&lt;ctype.h&gt;<\/code> tell you which case you have.",
+    "explain": "",
     "tests": [
       {
         "stdin": "3\nHello, World!\n",
@@ -1050,11 +1708,13 @@ window.EXERCISES = [
   },
   {
     "id": "capitalize-words",
+    "kind": "code",
     "title": "Capitalize Words",
     "topic": "Strings",
     "difficulty": "medium",
     "description": "<p>Read a line of text. Make the first character of every word uppercase and all other letters lowercase, then print the line. Words are separated by spaces; keep the spacing exactly as it was.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  hello wORLD from c\nOutput: Hello World From C<\/pre>",
     "hint": "A character starts a word if it is not a space and it is either the first character or the character before it is a space. Use <code>toupper<\/code> for word starts and <code>tolower<\/code> for everything else.",
+    "explain": "",
     "tests": [
       {
         "stdin": "hello wORLD from c\n",
@@ -1078,11 +1738,13 @@ window.EXERCISES = [
   },
   {
     "id": "anagram",
+    "kind": "code",
     "title": "Anagrams",
     "topic": "Strings",
     "difficulty": "hard",
     "description": "<p>Read two words made of lowercase letters (at most 100 characters each). Print <code>yes<\/code> if they are anagrams of each other (they use exactly the same letters the same number of times) and <code>no<\/code> otherwise.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  listen silent\nOutput: yes<\/pre>",
     "hint": "Count letters with <code>int count[26] = {0};<\/code>: add 1 for each letter of the first word (<code>count[c - 'a']++<\/code>) and subtract 1 for each letter of the second. They're anagrams exactly when every count ends at zero.",
+    "explain": "",
     "tests": [
       {
         "stdin": "listen silent\n",
@@ -1113,12 +1775,108 @@ window.EXERCISES = [
     "solution": "#include <stdio.h>\n\nint main(void) {\n    char a[101], b[101];\n    if (scanf(\"%100s %100s\", a, b) != 2) return 1;\n\n    int count[26] = {0};\n    for (int i = 0; a[i]; i++) count[a[i] - 'a']++;\n    for (int i = 0; b[i]; i++) count[b[i] - 'a']--;\n\n    int same = 1;\n    for (int i = 0; i < 26; i++)\n        if (count[i] != 0) same = 0;\n    printf(\"%s\\n\", same ? \"yes\" : \"no\");\n    return 0;\n}\n"
   },
   {
+    "id": "predict-strlen-sizeof",
+    "kind": "predict",
+    "title": "Length vs Size",
+    "topic": "Strings",
+    "difficulty": "medium",
+    "description": "<p>🔮 <b>Read the program and predict exactly what it prints.<\/b> Don't run it: work it out in your head (or on paper), then type the output below the code.<\/p>",
+    "hint": "<code>strlen<\/code> counts characters before the <code>'\\0'<\/code>. <code>sizeof<\/code> counts the bytes of the whole array.",
+    "explain": "<ul><li><code>\"hello\"<\/code> has 5 characters, so <code>strlen<\/code> is <b>5<\/b>, but the array also stores the terminating <code>'\\0'<\/code>, so <code>sizeof<\/code> is <b>6<\/b>.<\/li><li>After <code>s[2] = '\\0'<\/code>, the string <i>ends<\/i> at index 2: it prints as <b>he<\/b> with length <b>2<\/b>. The array is still 6 bytes; the rest is just ignored.<\/li><\/ul>",
+    "tests": [
+      {
+        "stdin": "",
+        "expected": "5 6\nhe 2\n"
+      }
+    ],
+    "starter": "",
+    "solution": "",
+    "code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char s[] = \"hello\";\n    printf(\"%d %d\\n\", (int)strlen(s), (int)sizeof s);\n    s[2] = '\\0';\n    printf(\"%s %d\\n\", s, (int)strlen(s));\n    return 0;\n}\n",
+    "stdin": "",
+    "expected": "5 6\nhe 2\n"
+  },
+  {
+    "id": "predict-shout",
+    "kind": "predict",
+    "title": "Shouting",
+    "topic": "Strings",
+    "difficulty": "medium",
+    "description": "<p>🔮 <b>Read the program and predict exactly what it prints.<\/b> Don't run it: work it out in your head (or on paper), then type the output below the code.<\/p>",
+    "hint": "<code>c - 'a' + 'A'<\/code> turns a lowercase letter into uppercase. And <code>%d<\/code> prints a <code>char<\/code> as a number.",
+    "explain": "<p>The loop runs until <code>w[i]<\/code> is <code>'\\0'<\/code> (which is false) and converts each letter to uppercase, so the string becomes <b>ABC<\/b>. <code>w[1]<\/code> is now <code>'B'<\/code>, whose ASCII code is <b>66<\/b>.<\/p>",
+    "tests": [
+      {
+        "stdin": "",
+        "expected": "ABC\n66\n"
+      }
+    ],
+    "starter": "",
+    "solution": "",
+    "code": "#include <stdio.h>\n\nint main(void) {\n    char w[] = \"abc\";\n    for (int i = 0; w[i]; i++)\n        w[i] = w[i] - 'a' + 'A';\n    printf(\"%s\\n\", w);\n    printf(\"%d\\n\", w[1]);\n    return 0;\n}\n",
+    "stdin": "",
+    "expected": "ABC\n66\n"
+  },
+  {
+    "id": "uppercase-count",
+    "kind": "bug",
+    "title": "Everything Is Uppercase",
+    "topic": "Strings",
+    "difficulty": "easy",
+    "description": "<p>🐞 <b>This program has a bug.<\/b> It compiles, but it doesn't do what it should. Find the mistake and fix it.<\/p><p>It reads a line of text and should print how many uppercase letters it contains. <code>Hello World<\/code> should give <code>2<\/code>, but it gives <code>11<\/code>.<\/p>",
+    "hint": "Is there any character that is <i>not<\/i> <code>&gt;= 'A'<\/code> or <code>&lt;= 'Z'<\/code>?",
+    "explain": "<code>c &gt;= 'A' || c &lt;= 'Z'<\/code> is true for <b>every<\/b> character: anything below 'A' is <code>&lt;= 'Z'<\/code>, and anything above 'Z' is <code>&gt;= 'A'<\/code>. To test a range both conditions must hold, so use <code>&amp;&amp;<\/code>.",
+    "tests": [
+      {
+        "stdin": "Hello World\n",
+        "expected": "2\n"
+      },
+      {
+        "stdin": "abc\n",
+        "expected": "0\n"
+      },
+      {
+        "stdin": "C IS FUN!\n",
+        "expected": "6\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n\nint main(void) {\n    char line[256];\n    if (!fgets(line, sizeof line, stdin)) return 1;\n    int count = 0;\n    for (int i = 0; line[i] != '\\0' && line[i] != '\\n'; i++) {\n        char c = line[i];\n        if (c >= 'A' || c <= 'Z')\n            count++;\n    }\n    printf(\"%d\\n\", count);\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    char line[256];\n    if (!fgets(line, sizeof line, stdin)) return 1;\n    int count = 0;\n    for (int i = 0; line[i] != '\\0' && line[i] != '\\n'; i++) {\n        char c = line[i];\n        if (c >= 'A' && c <= 'Z')\n            count++;\n    }\n    printf(\"%d\\n\", count);\n    return 0;\n}\n"
+  },
+  {
+    "id": "password-check",
+    "kind": "bug",
+    "title": "Access Denied",
+    "topic": "Strings",
+    "difficulty": "medium",
+    "description": "<p>🐞 <b>This program has a bug.<\/b> It compiles, but it doesn't do what it should. Find the mistake and fix it.<\/p><p>It reads a word and should print <code>Access granted<\/code> if it is <code>secret<\/code>, otherwise <code>Access denied<\/code>. Even the right password is denied.<\/p>",
+    "hint": "What does <code>==<\/code> compare when both sides are strings (arrays of characters)?",
+    "explain": "<code>input == \"secret\"<\/code> compares two <b>addresses<\/b>: where the array <code>input<\/code> lives and where the string literal lives. They're never the same place, so it's always false. Compare the <i>contents<\/i> with <code>strcmp(input, \"secret\") == 0<\/code> from <code>&lt;string.h&gt;<\/code>.",
+    "tests": [
+      {
+        "stdin": "secret\n",
+        "expected": "Access granted\n"
+      },
+      {
+        "stdin": "guess\n",
+        "expected": "Access denied\n"
+      },
+      {
+        "stdin": "secrets\n",
+        "expected": "Access denied\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n\nint main(void) {\n    char input[64];\n    if (scanf(\"%63s\", input) != 1) return 1;\n    if (input == \"secret\")\n        printf(\"Access granted\\n\");\n    else\n        printf(\"Access denied\\n\");\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char input[64];\n    if (scanf(\"%63s\", input) != 1) return 1;\n    if (strcmp(input, \"secret\") == 0)\n        printf(\"Access granted\\n\");\n    else\n        printf(\"Access denied\\n\");\n    return 0;\n}\n"
+  },
+  {
     "id": "swap",
+    "kind": "code",
     "title": "Swap with Pointers",
     "topic": "Pointers",
     "difficulty": "easy",
     "description": "<p>Implement<\/p>\n<pre>void swap(int *a, int *b);<\/pre>\n<p>which exchanges the values of the two integers that <code>a<\/code> and <code>b<\/code> point to. <code>main<\/code> reads two numbers, calls <code>swap<\/code>, and prints them.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  3 8\nOutput: 8 3<\/pre>",
     "hint": "<code>*a<\/code> is the integer that <code>a<\/code> points to. Save <code>*a<\/code> in a temporary variable before overwriting it.",
+    "explain": "",
     "tests": [
       {
         "stdin": "3 8\n",
@@ -1138,11 +1896,13 @@ window.EXERCISES = [
   },
   {
     "id": "pointer-sum",
+    "kind": "code",
     "title": "Sum with Pointers",
     "topic": "Pointers",
     "difficulty": "easy",
     "description": "<p>Implement<\/p>\n<pre>int sum(const int *begin, const int *end);<\/pre>\n<p>which adds up the elements from <code>begin<\/code> up to, but <em>not including<\/em>, <code>end<\/code>. Don't use array indexing: move a pointer from <code>begin<\/code> to <code>end<\/code> instead. <code>main<\/code> reads the numbers and calls <code>sum(arr, arr + n)<\/code>.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  4\n        1 2 3 4\nOutput: 10<\/pre>",
     "hint": "<code>for (const int *p = begin; p != end; p++) total += *p;<\/code>. <code>p++<\/code> moves to the next element and <code>*p<\/code> reads it.",
+    "explain": "",
     "tests": [
       {
         "stdin": "4\n1 2 3 4\n",
@@ -1166,11 +1926,13 @@ window.EXERCISES = [
   },
   {
     "id": "min-max-pointers",
+    "kind": "code",
     "title": "Min and Max via Pointers",
     "topic": "Pointers",
     "difficulty": "medium",
     "description": "<p>A function can only <code>return<\/code> one value, but it can \"return\" more through pointer parameters. Implement<\/p>\n<pre>void min_max(const int *arr, int n, int *min, int *max);<\/pre>\n<p>which stores the smallest element of <code>arr<\/code> into <code>*min<\/code> and the largest into <code>*max<\/code>. <code>main<\/code> reads <code>n<\/code> numbers and prints <code>min max<\/code>.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  5\n        3 9 -2 7 4\nOutput: -2 9<\/pre>",
     "hint": "Initialise both <code>*min<\/code> and <code>*max<\/code> to <code>arr[0]<\/code>, then walk the rest of the array.",
+    "explain": "",
     "tests": [
       {
         "stdin": "5\n3 9 -2 7 4\n",
@@ -1190,11 +1952,13 @@ window.EXERCISES = [
   },
   {
     "id": "reverse-with-pointers",
+    "kind": "code",
     "title": "Reverse with Two Pointers",
     "topic": "Pointers",
     "difficulty": "medium",
     "description": "<p>Implement<\/p>\n<pre>void reverse(int *left, int *right);<\/pre>\n<p>which reverses the elements from <code>left<\/code> to <code>right<\/code> (both inclusive) <em>in place<\/em>, using two pointers that move toward each other. <code>main<\/code> reads the array, calls <code>reverse(arr, arr + n - 1)<\/code> and prints it.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  5\n        1 2 3 4 5\nOutput: 5 4 3 2 1<\/pre>",
     "hint": "While <code>left &lt; right<\/code>: swap <code>*left<\/code> and <code>*right<\/code>, then <code>left++<\/code> and <code>right--<\/code>. Comparing pointers into the same array with <code>&lt;<\/code> is allowed.",
+    "explain": "",
     "tests": [
       {
         "stdin": "5\n1 2 3 4 5\n",
@@ -1218,11 +1982,13 @@ window.EXERCISES = [
   },
   {
     "id": "find-char",
+    "kind": "code",
     "title": "Find a Character",
     "topic": "Pointers",
     "difficulty": "medium",
     "description": "<p>Implement your own version of <code>strchr<\/code>:<\/p>\n<pre>const char *find_char(const char *s, char c);<\/pre>\n<p>It returns a pointer to the first occurrence of <code>c<\/code> in <code>s<\/code>, or <code>NULL<\/code> if there is none. Don't include <code>&lt;string.h&gt;<\/code>. <code>main<\/code> reads a word and a character, and uses your pointer to print the index (by pointer subtraction) and the rest of the word.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  hello l\nOutput: found at index 2: llo<\/pre>",
     "hint": "Loop while <code>*s != '\\0'<\/code>: if <code>*s == c<\/code> return <code>s<\/code>, otherwise <code>s++<\/code>. After the loop, return <code>NULL<\/code>.",
+    "explain": "",
     "tests": [
       {
         "stdin": "hello l\n",
@@ -1245,12 +2011,108 @@ window.EXERCISES = [
     "solution": "#include <stdio.h>\n\nconst char *find_char(const char *s, char c) {\n    while (*s != '\\0') {\n        if (*s == c) return s;\n        s++;\n    }\n    return NULL;\n}\n\nint main(void) {\n    char word[100], c;\n    if (scanf(\"%99s %c\", word, &c) != 2) return 1;\n\n    const char *p = find_char(word, c);\n    if (p == NULL)\n        printf(\"not found\\n\");\n    else\n        printf(\"found at index %d: %s\\n\", (int)(p - word), p);\n    return 0;\n}\n"
   },
   {
+    "id": "predict-aliasing",
+    "kind": "predict",
+    "title": "Two Names, One Box",
+    "topic": "Pointers",
+    "difficulty": "easy",
+    "description": "<p>🔮 <b>Read the program and predict exactly what it prints.<\/b> Don't run it: work it out in your head (or on paper), then type the output below the code.<\/p>",
+    "hint": "<code>q = p<\/code> copies the <i>address<\/i>. Now both pointers lead to the same variable.",
+    "explain": "<p><code>p<\/code> and <code>q<\/code> both hold the address of <code>x<\/code>, so <code>*q = 5<\/code> changes <code>x<\/code>, and all three expressions read the same box: <b>5 5 5<\/b>. Then <code>p<\/code> is pointed at <code>y<\/code>, so <code>*p = 9<\/code> changes <code>y<\/code> and <code>x<\/code> stays 5.<\/p>",
+    "tests": [
+      {
+        "stdin": "",
+        "expected": "5 5 5\n5 9\n"
+      }
+    ],
+    "starter": "",
+    "solution": "",
+    "code": "#include <stdio.h>\n\nint main(void) {\n    int x = 1, y = 2;\n    int *p = &x;\n    int *q = p;\n    *q = 5;\n    printf(\"%d %d %d\\n\", x, *p, *q);\n    p = &y;\n    *p = 9;\n    printf(\"%d %d\\n\", x, y);\n    return 0;\n}\n",
+    "stdin": "",
+    "expected": "5 5 5\n5 9\n"
+  },
+  {
+    "id": "predict-pointer-arithmetic",
+    "kind": "predict",
+    "title": "Pointer Hopping",
+    "topic": "Pointers",
+    "difficulty": "hard",
+    "description": "<p>🔮 <b>Read the program and predict exactly what it prints.<\/b> Don't run it: work it out in your head (or on paper), then type the output below the code.<\/p>",
+    "hint": "<code>*p + 1<\/code> and <code>*(p + 1)<\/code> are very different. <code>p[1]<\/code> means <code>*(p + 1)<\/code>.",
+    "explain": "<ul><li><code>*p + 1<\/code>: read <code>a[0]<\/code> (10) and add 1: <b>11<\/b>.<\/li><li><code>*(p + 1)<\/code>: move one element forward and read it: <b>20<\/b>.<\/li><li><code>p += 2<\/code> makes <code>p<\/code> point at <code>a[2]<\/code>, so <code>*p<\/code> is <b>30<\/b>.<\/li><li><code>p[1]<\/code> is the element after that: <b>40<\/b>.<\/li><li><code>p - a<\/code> is the distance in <i>elements<\/i>, not bytes: <b>2<\/b>.<\/li><\/ul>",
+    "tests": [
+      {
+        "stdin": "",
+        "expected": "11\n20\n30\n40\n2\n"
+      }
+    ],
+    "starter": "",
+    "solution": "",
+    "code": "#include <stdio.h>\n\nint main(void) {\n    int a[] = {10, 20, 30, 40};\n    int *p = a;\n    printf(\"%d\\n\", *p + 1);\n    printf(\"%d\\n\", *(p + 1));\n    p += 2;\n    printf(\"%d\\n\", *p);\n    printf(\"%d\\n\", p[1]);\n    printf(\"%d\\n\", (int)(p - a));\n    return 0;\n}\n",
+    "stdin": "",
+    "expected": "11\n20\n30\n40\n2\n"
+  },
+  {
+    "id": "broken-swap",
+    "kind": "bug",
+    "title": "The Swap That Wasn't",
+    "topic": "Pointers",
+    "difficulty": "medium",
+    "description": "<p>🐞 <b>This program has a bug.<\/b> It compiles, but it doesn't do what it should. Find the mistake and fix it.<\/p><p>It reads two integers and should print them swapped. For <code>1 2<\/code> it should print <code>2 1<\/code>, but the numbers come out unchanged.<\/p>",
+    "hint": "When you call <code>swap(x, y)<\/code>, what does the function actually receive?",
+    "explain": "<code>swap<\/code> receives <b>copies<\/b> of <code>x<\/code> and <code>y<\/code> and swaps the copies, which disappear when it returns. To change the caller's variables, pass their addresses (<code>swap(&amp;x, &amp;y)<\/code>) and swap through pointers (<code>int *a, int *b<\/code>).",
+    "tests": [
+      {
+        "stdin": "1 2\n",
+        "expected": "2 1\n"
+      },
+      {
+        "stdin": "-5 9\n",
+        "expected": "9 -5\n"
+      },
+      {
+        "stdin": "3 3\n",
+        "expected": "3 3\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n\nvoid swap(int a, int b) {\n    int tmp = a;\n    a = b;\n    b = tmp;\n}\n\nint main(void) {\n    int x, y;\n    if (scanf(\"%d %d\", &x, &y) != 2) return 1;\n    swap(x, y);\n    printf(\"%d %d\\n\", x, y);\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nvoid swap(int *a, int *b) {\n    int tmp = *a;\n    *a = *b;\n    *b = tmp;\n}\n\nint main(void) {\n    int x, y;\n    if (scanf(\"%d %d\", &x, &y) != 2) return 1;\n    swap(&x, &y);\n    printf(\"%d %d\\n\", x, y);\n    return 0;\n}\n"
+  },
+  {
+    "id": "pointer-increment",
+    "kind": "bug",
+    "title": "Counting Nothing",
+    "topic": "Pointers",
+    "difficulty": "hard",
+    "description": "<p>🐞 <b>This program has a bug.<\/b> It compiles, but it doesn't do what it should. Find the mistake and fix it.<\/p><p>It reads <code>n<\/code> integers and should print how many are positive. <code>count_positive<\/code> reports the count through a pointer. For <code>1 -2 3 4 -5<\/code> it should print <code>3<\/code>, but it prints <code>0<\/code>.<\/p>",
+    "hint": "Operator precedence: does <code>*count++<\/code> increment the <i>number<\/i> or the <i>pointer<\/i>?",
+    "explain": "Postfix <code>++<\/code> binds tighter than <code>*<\/code>, so <code>*count++<\/code> means <code>*(count++)<\/code>: it reads the value and moves the <b>pointer<\/b> to the next address. The counter itself never changes. Write <code>(*count)++<\/code> (or <code>*count += 1<\/code>).",
+    "tests": [
+      {
+        "stdin": "5\n1 -2 3 4 -5\n",
+        "expected": "3\n"
+      },
+      {
+        "stdin": "3\n7 8 9\n",
+        "expected": "3\n"
+      },
+      {
+        "stdin": "2\n-1 -1\n",
+        "expected": "0\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n\nvoid count_positive(const int *arr, int n, int *count) {\n    *count = 0;\n    for (int i = 0; i < n; i++)\n        if (arr[i] > 0)\n            *count++;\n}\n\nint main(void) {\n    int n, a[100], result;\n    if (scanf(\"%d\", &n) != 1 || n < 1 || n > 100) return 1;\n    for (int i = 0; i < n; i++)\n        if (scanf(\"%d\", &a[i]) != 1) return 1;\n    count_positive(a, n, &result);\n    printf(\"%d\\n\", result);\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nvoid count_positive(const int *arr, int n, int *count) {\n    *count = 0;\n    for (int i = 0; i < n; i++)\n        if (arr[i] > 0)\n            (*count)++;\n}\n\nint main(void) {\n    int n, a[100], result;\n    if (scanf(\"%d\", &n) != 1 || n < 1 || n > 100) return 1;\n    for (int i = 0; i < n; i++)\n        if (scanf(\"%d\", &a[i]) != 1) return 1;\n    count_positive(a, n, &result);\n    printf(\"%d\\n\", result);\n    return 0;\n}\n"
+  },
+  {
     "id": "rectangle-struct",
+    "kind": "code",
     "title": "Rectangle Struct",
     "topic": "Structs",
     "difficulty": "easy",
     "description": "<p>Given the struct<\/p>\n<pre>struct Rect {\n    int width;\n    int height;\n};<\/pre>\n<p>implement <code>int area(struct Rect r)<\/code> and <code>int perimeter(struct Rect r)<\/code>. <code>main<\/code> reads the width and height and prints both values.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  3 4\nOutput:\nArea: 12\nPerimeter: 14<\/pre>",
     "hint": "Access struct members with the dot operator: <code>r.width<\/code>.",
+    "explain": "",
     "tests": [
       {
         "stdin": "3 4\n",
@@ -1270,11 +2132,13 @@ window.EXERCISES = [
   },
   {
     "id": "top-student",
+    "kind": "code",
     "title": "Top Student",
     "topic": "Structs",
     "difficulty": "medium",
     "description": "<p>The input starts with <code>n<\/code> (<code>1 &le; n &le; 50<\/code>). Each of the next <code>n<\/code> lines contains a student's name (one word, at most 31 characters) and an integer score.<\/p>\n<p>Store them in an array of structs and print the name and score of the student with the highest score. If several students share the top score, print the one that appears first.<\/p>\n<h4>Example<\/h4>\n<pre>Input:\n3\nAlice 82\nBob 95\nCarol 90\nOutput: Bob 95<\/pre>",
     "hint": "Define <code>struct Student { char name[32]; int score; };<\/code>. Read with <code>scanf(\"%31s %d\", s[i].name, &amp;s[i].score)<\/code>. Note that <code>name<\/code> needs no <code>&amp;<\/code>: an array already decays to a pointer.",
+    "explain": "",
     "tests": [
       {
         "stdin": "3\nAlice 82\nBob 95\nCarol 90\n",
@@ -1294,11 +2158,13 @@ window.EXERCISES = [
   },
   {
     "id": "fraction-add",
+    "kind": "code",
     "title": "Adding Fractions",
     "topic": "Structs",
     "difficulty": "medium",
     "description": "<p>Given<\/p>\n<pre>struct Fraction {\n    int num;   // numerator\n    int den;   // denominator, always positive\n};<\/pre>\n<p>implement <code>struct Fraction add(struct Fraction a, struct Fraction b)<\/code>, which returns the sum <strong>reduced to lowest terms<\/strong>. A zero result is written <code>0/1<\/code>. <code>main<\/code> reads two fractions like <code>1/2 1/3<\/code> and prints the result.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  1/2 1/3\nOutput: 5/6<\/pre>",
     "hint": "<code>a/b + c/d = (a&middot;d + c&middot;b) / (b&middot;d)<\/code>. Then divide the numerator and denominator by their greatest common divisor. Use the absolute value of the numerator when computing the gcd, since it can be negative.",
+    "explain": "",
     "tests": [
       {
         "stdin": "1/2 1/3\n",
@@ -1326,11 +2192,13 @@ window.EXERCISES = [
   },
   {
     "id": "sort-students",
+    "kind": "code",
     "title": "Sorting Students",
     "topic": "Structs",
     "difficulty": "hard",
     "description": "<p>The input starts with <code>n<\/code> (<code>1 &le; n &le; 50<\/code>), followed by <code>n<\/code> lines, each with a name (one word, at most 31 characters, starting with a capital letter) and a score.<\/p>\n<p>Print the students sorted by score from highest to lowest, one per line as <code>name score<\/code>. Students with the same score are ordered alphabetically by name.<\/p>\n<h4>Example<\/h4>\n<pre>Input:\n4\nCarl 90\nAlice 95\nBob 90\nDana 70\nOutput:\nAlice 95\nBob 90\nCarl 90\nDana 70<\/pre>",
     "hint": "Store the students in an array of structs and sort it with any simple sort (e.g. bubble sort), swapping whole structs. Write a function <code>int comes_before(struct Student a, struct Student b)<\/code>: higher score first, and if the scores are equal, <code>strcmp(a.name, b.name) &lt; 0<\/code>.",
+    "explain": "",
     "tests": [
       {
         "stdin": "4\nCarl 90\nAlice 95\nBob 90\nDana 70\n",
@@ -1353,12 +2221,57 @@ window.EXERCISES = [
     "solution": "#include <stdio.h>\n#include <string.h>\n\nstruct Student {\n    char name[32];\n    int score;\n};\n\nint comes_before(struct Student a, struct Student b) {\n    if (a.score != b.score) return a.score > b.score;\n    return strcmp(a.name, b.name) < 0;\n}\n\nint main(void) {\n    int n;\n    struct Student s[50];\n    if (scanf(\"%d\", &n) != 1) return 1;\n    for (int i = 0; i < n; i++)\n        if (scanf(\"%31s %d\", s[i].name, &s[i].score) != 2) return 1;\n\n    for (int i = 0; i < n - 1; i++) {\n        for (int j = 0; j < n - 1 - i; j++) {\n            if (comes_before(s[j + 1], s[j])) {\n                struct Student tmp = s[j];\n                s[j] = s[j + 1];\n                s[j + 1] = tmp;\n            }\n        }\n    }\n\n    for (int i = 0; i < n; i++)\n        printf(\"%s %d\\n\", s[i].name, s[i].score);\n    return 0;\n}\n"
   },
   {
+    "id": "predict-struct-copy",
+    "kind": "predict",
+    "title": "Copy or Pointer?",
+    "topic": "Structs",
+    "difficulty": "medium",
+    "description": "<p>🔮 <b>Read the program and predict exactly what it prints.<\/b> Don't run it: work it out in your head (or on paper), then type the output below the code.<\/p>",
+    "hint": "Assigning one struct to another copies every field. A pointer doesn't copy anything.",
+    "explain": "<p><code>b = a<\/code> makes an independent <b>copy<\/b>, so <code>b.x = 9<\/code> doesn't affect <code>a<\/code>. But <code>p<\/code> points <i>at<\/i> <code>a<\/code>, so <code>p-&gt;y = 7<\/code> changes <code>a.y<\/code>. <code>a<\/code> ends as <code>1 7<\/code>, <code>b<\/code> as <code>9 2<\/code>.<\/p>",
+    "tests": [
+      {
+        "stdin": "",
+        "expected": "1 7\n9 2\n"
+      }
+    ],
+    "starter": "",
+    "solution": "",
+    "code": "#include <stdio.h>\n\nstruct point {\n    int x;\n    int y;\n};\n\nint main(void) {\n    struct point a = {1, 2};\n    struct point b = a;\n    struct point *p = &a;\n    b.x = 9;\n    p->y = 7;\n    printf(\"%d %d\\n\", a.x, a.y);\n    printf(\"%d %d\\n\", b.x, b.y);\n    return 0;\n}\n",
+    "stdin": "",
+    "expected": "1 7\n9 2\n"
+  },
+  {
+    "id": "birthday-struct",
+    "kind": "bug",
+    "title": "The Ageless Birthday",
+    "topic": "Structs",
+    "difficulty": "medium",
+    "description": "<p>🐞 <b>This program has a bug.<\/b> It compiles, but it doesn't do what it should. Find the mistake and fix it.<\/p><p>It reads a name and an age, celebrates a birthday, and should print the new age:<\/p><pre>Ada is now 37<\/pre><p>for input <code>Ada 36<\/code>. But the age never changes.<\/p>",
+    "hint": "Structs are passed to functions the same way as <code>int<\/code>s.",
+    "explain": "C passes structs <b>by value<\/b>: <code>birthday<\/code> gets its own copy of the whole struct and increments the copy's age. Pass a pointer (<code>struct person *p<\/code>, call with <code>&amp;ada<\/code>) and use <code>p-&gt;age++<\/code>.",
+    "tests": [
+      {
+        "stdin": "Ada 36\n",
+        "expected": "Ada is now 37\n"
+      },
+      {
+        "stdin": "Linus 0\n",
+        "expected": "Linus is now 1\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n\nstruct person {\n    char name[32];\n    int age;\n};\n\nvoid birthday(struct person p) {\n    p.age++;\n}\n\nint main(void) {\n    struct person someone;\n    if (scanf(\"%31s %d\", someone.name, &someone.age) != 2) return 1;\n    birthday(someone);\n    printf(\"%s is now %d\\n\", someone.name, someone.age);\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nstruct person {\n    char name[32];\n    int age;\n};\n\nvoid birthday(struct person *p) {\n    p->age++;\n}\n\nint main(void) {\n    struct person someone;\n    if (scanf(\"%31s %d\", someone.name, &someone.age) != 2) return 1;\n    birthday(&someone);\n    printf(\"%s is now %d\\n\", someone.name, someone.age);\n    return 0;\n}\n"
+  },
+  {
     "id": "join-words",
+    "kind": "code",
     "title": "Join Two Words",
     "topic": "Memory",
     "difficulty": "medium",
     "description": "<p>Implement<\/p>\n<pre>char *join(const char *a, const char *b);<\/pre>\n<p>which returns a <strong>newly allocated<\/strong> string containing <code>a<\/code>, a single space, and <code>b<\/code>. Allocate exactly as many bytes as needed (don't forget the <code>'\\0'<\/code>). <code>main<\/code> reads two words, prints the joined string and frees it.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  hello world\nOutput: hello world<\/pre>",
     "hint": "You need <code>strlen(a) + 1 + strlen(b) + 1<\/code> bytes. After <code>malloc<\/code>, build the result with <code>strcpy(r, a); strcat(r, \" \"); strcat(r, b);<\/code>, or copy the characters in a loop.",
+    "explain": "",
     "tests": [
       {
         "stdin": "hello world\n",
@@ -1378,11 +2291,13 @@ window.EXERCISES = [
   },
   {
     "id": "dynamic-array",
+    "kind": "code",
     "title": "Dynamic Array",
     "topic": "Memory",
     "difficulty": "hard",
     "description": "<p>This time the size of the input is not limited, so a fixed-size array won't do. Read <code>n<\/code>, then allocate memory for exactly <code>n<\/code> integers with <code>malloc<\/code>, read the numbers into it, and print only those greater than the average of all numbers (in their original order, separated by spaces). If none are, print an empty line. Don't forget to <code>free<\/code> the memory.<\/p>\n<h4>Example<\/h4>\n<pre>Input:  5\n        1 2 3 4 10\nOutput: 10<\/pre>\n<p>(The average is 4, and only 10 is greater.)<\/p>",
     "hint": "<code>int *arr = malloc(n * sizeof *arr);<\/code> and check it isn't <code>NULL<\/code>. To avoid floating point, <code>x &gt; sum / n<\/code> is equivalent to <code>x * n &gt; sum<\/code> (use <code>long long<\/code>).",
+    "explain": "",
     "tests": [
       {
         "stdin": "5\n1 2 3 4 10\n",
@@ -1406,11 +2321,13 @@ window.EXERCISES = [
   },
   {
     "id": "read-until-eof",
+    "kind": "code",
     "title": "Read Until End of Input",
     "topic": "Memory",
     "difficulty": "hard",
     "description": "<p>This time you're not told how many numbers there are: read integers until the input runs out. Store them in an array that <strong>grows as needed<\/strong> with <code>realloc<\/code>, then print how many numbers you read on the first line, and the numbers in reverse order on the second line (an empty line if there were none).<\/p>\n<h4>Example<\/h4>\n<pre>Input:  1 2 3\nOutput:\n3\n3 2 1<\/pre>",
     "hint": "<code>while (scanf(\"%d\", &amp;x) == 1)<\/code> stops at the end of the input. Start with a small capacity and double it whenever the array is full. Assign <code>realloc<\/code>'s result to a temporary pointer and check it for <code>NULL<\/code>. The Memory lesson has a worked example.",
+    "explain": "",
     "tests": [
       {
         "stdin": "1 2 3\n",
@@ -1431,5 +2348,52 @@ window.EXERCISES = [
     ],
     "starter": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int capacity = 4, count = 0;\n    int *a = malloc(capacity * sizeof *a);\n    if (a == NULL) return 1;\n\n    // Read numbers until scanf fails, growing a with realloc when full\n\n    // Print count, then the numbers in reverse order\n\n    free(a);\n    return 0;\n}\n",
     "solution": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int capacity = 4, count = 0;\n    int *a = malloc(capacity * sizeof *a);\n    if (a == NULL) return 1;\n\n    int x;\n    while (scanf(\"%d\", &x) == 1) {\n        if (count == capacity) {\n            capacity *= 2;\n            int *bigger = realloc(a, capacity * sizeof *a);\n            if (bigger == NULL) {\n                free(a);\n                return 1;\n            }\n            a = bigger;\n        }\n        a[count++] = x;\n    }\n\n    printf(\"%d\\n\", count);\n    for (int i = count - 1; i >= 0; i--)\n        printf(i < count - 1 ? \" %d\" : \"%d\", a[i]);\n    printf(\"\\n\");\n\n    free(a);\n    return 0;\n}\n"
+  },
+  {
+    "id": "predict-heap-alias",
+    "kind": "predict",
+    "title": "Shared Heap Memory",
+    "topic": "Memory",
+    "difficulty": "medium",
+    "description": "<p>🔮 <b>Read the program and predict exactly what it prints.<\/b> Don't run it: work it out in your head (or on paper), then type the output below the code.<\/p>",
+    "hint": "<code>int *b = a;<\/code> doesn't allocate anything new.",
+    "explain": "<p>The loop fills the block with 0, 10, 20. <code>b = a<\/code> copies only the <b>address<\/b>, so <code>a<\/code> and <code>b<\/code> are two names for the same heap block, and <code>b[1] = 99<\/code> is visible through <code>a<\/code>. To get an independent copy you would need another <code>malloc<\/code> and copy the elements. Note there's exactly one <code>free<\/code>: freeing both would free the same block twice.<\/p>",
+    "tests": [
+      {
+        "stdin": "",
+        "expected": "0 99 20\n"
+      }
+    ],
+    "starter": "",
+    "solution": "",
+    "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int *a = malloc(3 * sizeof *a);\n    if (!a) return 1;\n    for (int i = 0; i < 3; i++)\n        a[i] = i * 10;\n    int *b = a;\n    b[1] = 99;\n    printf(\"%d %d %d\\n\", a[0], a[1], a[2]);\n    free(a);\n    return 0;\n}\n",
+    "stdin": "",
+    "expected": "0 99 20\n"
+  },
+  {
+    "id": "malloc-sizeof",
+    "kind": "bug",
+    "title": "Lost Elements",
+    "topic": "Memory",
+    "difficulty": "medium",
+    "description": "<p>🐞 <b>This program has a bug.<\/b> It compiles, but it doesn't do what it should. Find the mistake and fix it.<\/p><p>It reads <code>n<\/code> and then <code>n<\/code> integers into a <code>malloc<\/code>'d array, and should print their average with two decimals. For <code>4<\/code> / <code>2 4 6 8<\/code> it should print <code>5.00<\/code>, but it prints <code>3.00<\/code>.<\/p>",
+    "hint": "<code>arr<\/code> is a pointer. How many bytes is <code>sizeof(arr)<\/code>?",
+    "explain": "<code>sizeof(arr) / sizeof(arr[0])<\/code> only works for real arrays. <code>arr<\/code> is a <b>pointer<\/b> to heap memory, so <code>sizeof(arr)<\/code> is 8 and the program thinks there are 2 elements. With <code>malloc<\/code> you must remember the length yourself: just use <code>n<\/code>.",
+    "tests": [
+      {
+        "stdin": "4\n2 4 6 8\n",
+        "expected": "5.00\n"
+      },
+      {
+        "stdin": "3\n1 2 3\n",
+        "expected": "2.00\n"
+      },
+      {
+        "stdin": "5\n10 10 10 10 15\n",
+        "expected": "11.00\n"
+      }
+    ],
+    "starter": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1 || n < 1) return 1;\n    int *arr = malloc(n * sizeof *arr);\n    if (!arr) return 1;\n    for (int i = 0; i < n; i++)\n        if (scanf(\"%d\", &arr[i]) != 1) return 1;\n\n    int count = sizeof(arr) / sizeof(arr[0]);\n    double total = 0;\n    for (int i = 0; i < count; i++)\n        total += arr[i];\n    printf(\"%.2f\\n\", total / count);\n    free(arr);\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1 || n < 1) return 1;\n    int *arr = malloc(n * sizeof *arr);\n    if (!arr) return 1;\n    for (int i = 0; i < n; i++)\n        if (scanf(\"%d\", &arr[i]) != 1) return 1;\n\n    int count = n;\n    double total = 0;\n    for (int i = 0; i < count; i++)\n        total += arr[i];\n    printf(\"%.2f\\n\", total / count);\n    free(arr);\n    return 0;\n}\n"
   }
 ];

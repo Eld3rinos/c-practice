@@ -46,6 +46,11 @@ int main(void) {
 
 > **Tip:** the `*` means two different things. In a *declaration* (`int *p`) it says "p is a pointer". In an *expression* (`*p = 7`) it means "go to the address in p".
 
+Step through a pointer's life and watch the arrow. Press **Step ▶** (or use the arrow keys):
+
+```viz pointer-basics
+```
+
 # Why pointers? Letting functions change things
 
 In the Functions lesson you saw that arguments are copies. If you pass an *address* instead, the function can reach back and modify the original. This is the classic swap:
@@ -68,6 +73,11 @@ int main(void) {
 ```
 
 Now `scanf("%d", &n)` makes sense: you hand `scanf` the address of `n` so it can store the number there.
+
+Here is the swap, step by step. Notice that `a` and `b` live in swap's frame but point into main's:
+
+```viz swap
+```
 
 # Returning several values
 
@@ -111,6 +121,16 @@ int main(void) {
 ```
 
 In fact `a[i]` is defined as `*(a + i)`. That's why functions that take `int arr[]` are really receiving an `int *`.
+
+Pointer arithmetic is easiest to understand by watching the addresses change:
+
+```viz array-walk
+```
+
+The same idea with a string: walk to the `'\0'` and subtract.
+
+```viz string-walk
+```
 
 # const and NULL
 

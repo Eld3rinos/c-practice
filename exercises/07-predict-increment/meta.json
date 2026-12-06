@@ -1,0 +1,11 @@
+{
+  "title": "Before or After?",
+  "topic": "Basics",
+  "difficulty": "easy",
+  "kind": "predict",
+  "description": "<p>🔮 <b>Read the program and predict exactly what it prints.</b> Don't run it: work it out in your head (or on paper), then type the output below the code.</p>",
+  "hint": "<code>a++</code> gives the <i>old</i> value and then increments. <code>++a</code> increments first and gives the <i>new</i> value.",
+  "explain": "<ul><li><code>int b = a++;</code> stores the old value 5 in <code>b</code>, then <code>a</code> becomes 6.</li><li><code>int c = ++a;</code> makes <code>a</code> 7 first, then stores 7 in <code>c</code>.</li></ul><p>So <code>a</code> = 7, <code>b</code> = 5, <code>c</code> = 7.</p>",
+  "stdin": "",
+  "expected": "7 5 7\n"
+}

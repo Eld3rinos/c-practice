@@ -1,0 +1,27 @@
+{
+  "title": "Too Many Medals",
+  "topic": "Conditionals",
+  "difficulty": "easy",
+  "kind": "bug",
+  "description": "<p>🐞 <b>This program has a bug.</b> It compiles, but it doesn't do what it should. Find the mistake and fix it.</p><p>It should read a race position and print the medal: 1 → <code>gold</code>, 2 → <code>silver</code>, 3 → <code>bronze</code>, anything else → <code>no medal</code>.</p><p>But for <code>1</code> it prints four lines.</p>",
+  "hint": "What does a <code>case</code> do when it reaches the next <code>case</code> label?",
+  "explain": "Without <code>break</code>, execution <b>falls through</b> into the following cases: position 1 prints gold, silver, bronze and no medal. Every case needs a <code>break;</code> at the end.",
+  "tests": [
+    {
+      "stdin": "1\n",
+      "expected": "gold\n"
+    },
+    {
+      "stdin": "2\n",
+      "expected": "silver\n"
+    },
+    {
+      "stdin": "3\n",
+      "expected": "bronze\n"
+    },
+    {
+      "stdin": "7\n",
+      "expected": "no medal\n"
+    }
+  ]
+}

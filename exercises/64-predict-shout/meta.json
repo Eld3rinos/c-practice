@@ -1,0 +1,11 @@
+{
+  "title": "Shouting",
+  "topic": "Strings",
+  "difficulty": "medium",
+  "kind": "predict",
+  "description": "<p>🔮 <b>Read the program and predict exactly what it prints.</b> Don't run it: work it out in your head (or on paper), then type the output below the code.</p>",
+  "hint": "<code>c - 'a' + 'A'</code> turns a lowercase letter into uppercase. And <code>%d</code> prints a <code>char</code> as a number.",
+  "explain": "<p>The loop runs until <code>w[i]</code> is <code>'\\0'</code> (which is false) and converts each letter to uppercase, so the string becomes <b>ABC</b>. <code>w[1]</code> is now <code>'B'</code>, whose ASCII code is <b>66</b>.</p>",
+  "stdin": "",
+  "expected": "ABC\n66\n"
+}

@@ -1,0 +1,23 @@
+{
+  "title": "The Missing Symbol",
+  "topic": "Basics",
+  "difficulty": "easy",
+  "kind": "bug",
+  "description": "<p>🐞 <b>This program has a bug.</b> It compiles, but it doesn't do what it should. Find the mistake and fix it.</p><p>It should read your age and print how old you will be in 10 years:</p><pre>In 10 years you will be 30.</pre><p>for input <code>20</code>. Instead it crashes. Look closely at the warnings the compiler prints!</p>",
+  "hint": "<code>scanf</code> needs to know <i>where</i> to store the number.",
+  "explain": "<code>scanf</code> must be given the <b>address</b> of the variable (<code>&amp;age</code>). Passing <code>age</code> itself hands it a garbage number, which <code>scanf</code> then treats as an address and writes to, so the program crashes. The compiler even warns: <i>format '%d' expects argument of type 'int *'</i>.",
+  "tests": [
+    {
+      "stdin": "20\n",
+      "expected": "In 10 years you will be 30.\n"
+    },
+    {
+      "stdin": "0\n",
+      "expected": "In 10 years you will be 10.\n"
+    },
+    {
+      "stdin": "85\n",
+      "expected": "In 10 years you will be 95.\n"
+    }
+  ]
+}

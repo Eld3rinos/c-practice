@@ -1,0 +1,23 @@
+{
+  "title": "Forgetful Counter",
+  "topic": "Loops",
+  "difficulty": "medium",
+  "kind": "bug",
+  "description": "<p>🐞 <b>This program has a bug.</b> It compiles, but it doesn't do what it should. Find the mistake and fix it.</p><p>It reads <code>n</code> and then <code>n</code> integers, and should print how many of them are even.</p><p>For <code>5</code> / <code>1 2 3 4 6</code> it should print <code>3</code>, but it prints <code>1</code>.</p>",
+  "hint": "Where is <code>count</code> set to zero, and how often does that happen?",
+  "explain": "<code>count = 0;</code> is <b>inside</b> the loop, so the counter is wiped on every iteration and only the last number matters. Initialise an accumulator once, <i>before</i> the loop.",
+  "tests": [
+    {
+      "stdin": "5\n1 2 3 4 6\n",
+      "expected": "3\n"
+    },
+    {
+      "stdin": "3\n2 4 5\n",
+      "expected": "2\n"
+    },
+    {
+      "stdin": "4\n8 8 8 8\n",
+      "expected": "4\n"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "title": "malloc, free and dangling pointers",
+  "topic": "Memory",
+  "summary": "Allocate an array on the heap, use it, free it, and see why setting the pointer to NULL helps.",
+  "steps": [
+    {
+      "line": 4,
+      "call": "main",
+      "note": "`main` starts."
+    },
+    {
+      "line": 5,
+      "decl": {
+        "main.n": {
+          "type": "int",
+          "value": "3"
+        }
+      },
+      "note": "How many elements we want."
+    },
+    {
+      "line": 6,
+      "malloc": {
+        "h1": {
+          "type": "int[3]"
+        }
+      },
+      "decl": {
+        "main.a": {
+          "type": "int *",
+          "to": "h1"
+        }
+      },
+      "note": "`malloc` reserves 12 bytes on the **heap** (a separate area: notice the very different addresses) and returns the address. The memory is **not initialized**: it holds garbage, shown as `?`."
+    },
+    {
+      "line": 7,
+      "note": "Always check: `malloc` returns `NULL` if there isn't enough memory."
+    },
+    {
+      "line": 10,
+      "set": {
+        "h1[0]": "0"
+      },
+      "note": "`i = 0`: `a[0] = 0`. Indexing a pointer works just like indexing an array."
+    },
+    {
+      "line": 10,
+      "set": {
+        "h1[1]": "1"
+      },
+      "note": "`i = 1`: `a[1] = 1`."
+    },
+    {
+      "line": 10,
+      "set": {
+        "h1[2]": "4"
+      },
+      "note": "`i = 2`: `a[2] = 4`."
+    },
+    {
+      "line": 11,
+      "out": "0 1 4\n",
+      "note": "Print the three values."
+    },
+    {
+      "line": 12,
+      "free": "h1",
+      "note": "`free(a)` gives the block back. But `a` **still holds the old address**: it's now a *dangling pointer* (red). Reading or writing through it would be a serious bug."
+    },
+    {
+      "line": 13,
+      "set": {
+        "main.a": {
+          "to": null
+        }
+      },
+      "note": "`a = NULL;` makes the pointer clearly point at nothing. Using it now crashes immediately instead of silently corrupting memory, and `free(NULL)` is harmless."
+    }
+  ]
+}

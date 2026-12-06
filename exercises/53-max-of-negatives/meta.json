@@ -1,0 +1,23 @@
+{
+  "title": "The Biggest Zero",
+  "topic": "Arrays",
+  "difficulty": "easy",
+  "kind": "bug",
+  "description": "<p>🐞 <b>This program has a bug.</b> It compiles, but it doesn't do what it should. Find the mistake and fix it.</p><p>It reads <code>n</code> integers into an array and prints the largest. It works for <code>4 9 2</code>, but for <code>-4 -9 -2</code> it prints <code>0</code>, which isn't even in the list.</p>",
+  "hint": "What is <code>max</code> before the loop looks at any element?",
+  "explain": "Starting with <code>max = 0</code> assumes some element is at least 0. If every number is negative, none of them beats 0. Start with the <b>first element</b> instead: <code>int max = a[0];</code>.",
+  "tests": [
+    {
+      "stdin": "3\n4 9 2\n",
+      "expected": "9\n"
+    },
+    {
+      "stdin": "3\n-4 -9 -2\n",
+      "expected": "-2\n"
+    },
+    {
+      "stdin": "1\n-7\n",
+      "expected": "-7\n"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "title": "A pointer to a struct",
+  "topic": "Structs",
+  "summary": "Passing &pt lets a function change a struct's fields with ->.",
+  "steps": [
+    {
+      "line": 13,
+      "call": "main",
+      "note": "`main` starts."
+    },
+    {
+      "line": 14,
+      "decl": {
+        "main.pt": {
+          "type": "struct point",
+          "fields": {
+            "x": "1",
+            "y": "2"
+          }
+        }
+      },
+      "note": "A struct's fields are stored together, one after another."
+    },
+    {
+      "line": 8,
+      "call": "move",
+      "decl": {
+        "move.p": {
+          "type": "struct point *",
+          "to": "main.pt"
+        },
+        "move.dx": {
+          "type": "int",
+          "value": "3"
+        },
+        "move.dy": {
+          "type": "int",
+          "value": "4"
+        }
+      },
+      "note": "`move(&pt, 3, 4)`: only the **address** of `pt` is passed (8 bytes), not a copy of the whole struct. `dx` and `dy` are ordinary copies."
+    },
+    {
+      "line": 9,
+      "set": {
+        "main.pt.x": "4"
+      },
+      "note": "`p->x += dx;` `p->x` is shorthand for `(*p).x`: the `x` field of the struct `p` points at."
+    },
+    {
+      "line": 10,
+      "set": {
+        "main.pt.y": "6"
+      },
+      "note": "Same for `y`."
+    },
+    {
+      "line": 11,
+      "ret": "move",
+      "note": "`move` returns; main's `pt` keeps the changes."
+    },
+    {
+      "line": 16,
+      "out": "(4, 6)\n",
+      "note": "The point moved by (3, 4)."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Lost Elements",
+  "topic": "Memory",
+  "difficulty": "medium",
+  "kind": "bug",
+  "description": "<p>🐞 <b>This program has a bug.</b> It compiles, but it doesn't do what it should. Find the mistake and fix it.</p><p>It reads <code>n</code> and then <code>n</code> integers into a <code>malloc</code>'d array, and should print their average with two decimals. For <code>4</code> / <code>2 4 6 8</code> it should print <code>5.00</code>, but it prints <code>3.00</code>.</p>",
+  "hint": "<code>arr</code> is a pointer. How many bytes is <code>sizeof(arr)</code>?",
+  "explain": "<code>sizeof(arr) / sizeof(arr[0])</code> only works for real arrays. <code>arr</code> is a <b>pointer</b> to heap memory, so <code>sizeof(arr)</code> is 8 and the program thinks there are 2 elements. With <code>malloc</code> you must remember the length yourself: just use <code>n</code>.",
+  "tests": [
+    {
+      "stdin": "4\n2 4 6 8\n",
+      "expected": "5.00\n"
+    },
+    {
+      "stdin": "3\n1 2 3\n",
+      "expected": "2.00\n"
+    },
+    {
+      "stdin": "5\n10 10 10 10 15\n",
+      "expected": "11.00\n"
+    }
+  ]
+}

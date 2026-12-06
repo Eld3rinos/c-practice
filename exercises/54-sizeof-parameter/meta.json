@@ -1,0 +1,23 @@
+{
+  "title": "The Shrinking Array",
+  "topic": "Arrays",
+  "difficulty": "medium",
+  "kind": "bug",
+  "description": "<p>🐞 <b>This program has a bug.</b> It compiles, but it doesn't do what it should. Find the mistake and fix it.</p><p>It reads <code>n</code> numbers and should print their sum. For <code>4</code> / <code>1 2 3 4</code> it should print <code>10</code>, but it prints <code>3</code>. Read the compiler warning.</p>",
+  "hint": "Inside a function, an array parameter is really a pointer. What is <code>sizeof</code> of a pointer?",
+  "explain": "An array passed to a function <b>decays to a pointer</b>, so inside <code>sum</code>, <code>sizeof(arr)</code> is the size of a pointer (8 bytes), not the array. 8 / 4 = 2, so only two elements are added. A function can't find out an array's length: pass it as an extra parameter.",
+  "tests": [
+    {
+      "stdin": "4\n1 2 3 4\n",
+      "expected": "10\n"
+    },
+    {
+      "stdin": "5\n10 20 30 40 50\n",
+      "expected": "150\n"
+    },
+    {
+      "stdin": "1\n7\n",
+      "expected": "7\n"
+    }
+  ]
+}

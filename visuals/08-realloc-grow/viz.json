@@ -1,0 +1,100 @@
+{
+  "title": "Growing an array with realloc",
+  "topic": "Memory",
+  "summary": "realloc may move your data to a new, bigger block. That's why you store its result.",
+  "steps": [
+    {
+      "line": 4,
+      "call": "main",
+      "note": "`main` starts."
+    },
+    {
+      "line": 5,
+      "malloc": {
+        "h1": {
+          "type": "int[2]"
+        }
+      },
+      "decl": {
+        "main.a": {
+          "type": "int *",
+          "to": "h1"
+        }
+      },
+      "note": "A heap block with room for 2 ints."
+    },
+    {
+      "line": 8,
+      "set": {
+        "h1[0]": "10"
+      },
+      "note": "`a[0] = 10;`"
+    },
+    {
+      "line": 9,
+      "set": {
+        "h1[1]": "20"
+      },
+      "note": "`a[1] = 20;`. The block is full."
+    },
+    {
+      "line": 10,
+      "malloc": {
+        "h2": {
+          "type": "int[4]",
+          "values": [
+            "10",
+            "20",
+            "?",
+            "?"
+          ]
+        }
+      },
+      "free": "h1",
+      "decl": {
+        "main.bigger": {
+          "type": "int *",
+          "to": "h2"
+        }
+      },
+      "note": "`realloc` asks for room for 4 ints. Here it couldn't grow the block in place, so it allocated a **new** block, **copied** the old contents, and **freed** the old block. `a` now dangles (red)!"
+    },
+    {
+      "line": 11,
+      "note": "If `realloc` fails it returns `NULL` and leaves the old block alone. That's why the result goes into a separate variable first."
+    },
+    {
+      "line": 15,
+      "set": {
+        "main.a": {
+          "to": "h2"
+        }
+      },
+      "note": "`a = bigger;` Now `a` points at the new block too."
+    },
+    {
+      "line": 16,
+      "set": {
+        "h2[2]": "30"
+      },
+      "note": "The new space can be used."
+    },
+    {
+      "line": 17,
+      "set": {
+        "h2[3]": "40"
+      },
+      "note": "`a[3] = 40;`"
+    },
+    {
+      "line": 18,
+      "out": "10 20 30 40\n",
+      "note": "All four values, including the two that were copied."
+    },
+    {
+      "line": 19,
+      "free": "h2",
+      "note": "Free the block when done. Every `malloc`/`realloc` needs exactly one `free`."
+    }
+  ]
+}

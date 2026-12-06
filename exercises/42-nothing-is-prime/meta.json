@@ -1,0 +1,23 @@
+{
+  "title": "Nothing Is Prime",
+  "topic": "Functions",
+  "difficulty": "medium",
+  "kind": "bug",
+  "description": "<p>🐞 <b>This program has a bug.</b> It compiles, but it doesn't do what it should. Find the mistake and fix it.</p><p>It should read <code>n</code> and print all primes up to <code>n</code> separated by spaces. For <code>10</code> it should print <code>2 3 5 7</code>, but it prints an empty line.</p>",
+  "hint": "Trace <code>is_prime(7)</code> by hand. What happens when <code>d</code> reaches 7?",
+  "explain": "The loop runs while <code>d &lt;= n</code>, so it always ends up testing <code>n % n</code>, which is 0. Every number looks divisible and <code>is_prime</code> returns 0. The divisor must stay <b>below</b> <code>n</code> (or, faster, go while <code>d * d &lt;= n</code>).",
+  "tests": [
+    {
+      "stdin": "10\n",
+      "expected": "2 3 5 7\n"
+    },
+    {
+      "stdin": "2\n",
+      "expected": "2\n"
+    },
+    {
+      "stdin": "30\n",
+      "expected": "2 3 5 7 11 13 17 19 23 29\n"
+    }
+  ]
+}

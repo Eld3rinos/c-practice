@@ -1,0 +1,23 @@
+{
+  "title": "Always Negative",
+  "topic": "Conditionals",
+  "difficulty": "easy",
+  "kind": "bug",
+  "description": "<p>🐞 <b>This program has a bug.</b> It compiles, but it doesn't do what it should. Find the mistake and fix it.</p><p>It should read an integer and print <code>positive</code>, <code>negative</code> or <code>zero</code>. But it says <code>negative</code> for every number.</p>",
+  "hint": "Look at the first <code>if</code>. How many <code>=</code> signs does a comparison need?",
+  "explain": "<code>if (n = 0)</code> <b>assigns</b> 0 to <code>n</code>, and the value of that expression is 0, which is false. After that, <code>n</code> is 0, so <code>n &gt; 0</code> is false too and the <code>else</code> always runs. A comparison needs <code>==</code>.",
+  "tests": [
+    {
+      "stdin": "5\n",
+      "expected": "positive\n"
+    },
+    {
+      "stdin": "0\n",
+      "expected": "zero\n"
+    },
+    {
+      "stdin": "-2\n",
+      "expected": "negative\n"
+    }
+  ]
+}

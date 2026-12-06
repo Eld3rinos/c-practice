@@ -1,0 +1,75 @@
+{
+  "title": "Swapping through pointers",
+  "topic": "Pointers",
+  "summary": "How swap(&x, &y) reaches back into main's variables through their addresses.",
+  "steps": [
+    {
+      "line": 9,
+      "call": "main",
+      "note": "`main` starts."
+    },
+    {
+      "line": 10,
+      "decl": {
+        "main.x": {
+          "type": "int",
+          "value": "1"
+        },
+        "main.y": {
+          "type": "int",
+          "value": "2"
+        }
+      },
+      "note": "Two ints in main's frame."
+    },
+    {
+      "line": 3,
+      "call": "swap",
+      "decl": {
+        "swap.a": {
+          "type": "int *",
+          "to": "main.x"
+        },
+        "swap.b": {
+          "type": "int *",
+          "to": "main.y"
+        }
+      },
+      "note": "`swap(&x, &y)` pushes a new frame. The parameters receive the **addresses** of `x` and `y`, so `a` and `b` point back into main's frame."
+    },
+    {
+      "line": 4,
+      "decl": {
+        "swap.tmp": {
+          "type": "int",
+          "value": "1"
+        }
+      },
+      "note": "`int tmp = *a;` reads the value `a` points at (main's `x`, which is 1)."
+    },
+    {
+      "line": 5,
+      "set": {
+        "main.x": "2"
+      },
+      "note": "`*a = *b;` reads through `b` (2) and writes through `a`. This changes **main's** `x`."
+    },
+    {
+      "line": 6,
+      "set": {
+        "main.y": "1"
+      },
+      "note": "`*b = tmp;` writes the saved 1 into main's `y`."
+    },
+    {
+      "line": 7,
+      "ret": "swap",
+      "note": "`swap` returns. Its frame (`a`, `b`, `tmp`) disappears, but the changes it made *through* the pointers stay."
+    },
+    {
+      "line": 12,
+      "out": "x = 2, y = 1\n",
+      "note": "The values really are swapped. Without pointers, `swap` would only have swapped its own copies."
+    }
+  ]
+}

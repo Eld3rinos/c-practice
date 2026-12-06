@@ -1,0 +1,23 @@
+{
+  "title": "Access Denied",
+  "topic": "Strings",
+  "difficulty": "medium",
+  "kind": "bug",
+  "description": "<p>🐞 <b>This program has a bug.</b> It compiles, but it doesn't do what it should. Find the mistake and fix it.</p><p>It reads a word and should print <code>Access granted</code> if it is <code>secret</code>, otherwise <code>Access denied</code>. Even the right password is denied.</p>",
+  "hint": "What does <code>==</code> compare when both sides are strings (arrays of characters)?",
+  "explain": "<code>input == \"secret\"</code> compares two <b>addresses</b>: where the array <code>input</code> lives and where the string literal lives. They're never the same place, so it's always false. Compare the <i>contents</i> with <code>strcmp(input, \"secret\") == 0</code> from <code>&lt;string.h&gt;</code>.",
+  "tests": [
+    {
+      "stdin": "secret\n",
+      "expected": "Access granted\n"
+    },
+    {
+      "stdin": "guess\n",
+      "expected": "Access denied\n"
+    },
+    {
+      "stdin": "secrets\n",
+      "expected": "Access denied\n"
+    }
+  ]
+}

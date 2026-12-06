@@ -1,0 +1,11 @@
+{
+  "title": "Copy or Pointer?",
+  "topic": "Structs",
+  "difficulty": "medium",
+  "kind": "predict",
+  "description": "<p>🔮 <b>Read the program and predict exactly what it prints.</b> Don't run it: work it out in your head (or on paper), then type the output below the code.</p>",
+  "hint": "Assigning one struct to another copies every field. A pointer doesn't copy anything.",
+  "explain": "<p><code>b = a</code> makes an independent <b>copy</b>, so <code>b.x = 9</code> doesn't affect <code>a</code>. But <code>p</code> points <i>at</i> <code>a</code>, so <code>p-&gt;y = 7</code> changes <code>a.y</code>. <code>a</code> ends as <code>1 7</code>, <code>b</code> as <code>9 2</code>.</p>",
+  "stdin": "",
+  "expected": "1 7\n9 2\n"
+}

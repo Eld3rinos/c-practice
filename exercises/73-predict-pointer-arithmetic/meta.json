@@ -1,0 +1,11 @@
+{
+  "title": "Pointer Hopping",
+  "topic": "Pointers",
+  "difficulty": "hard",
+  "kind": "predict",
+  "description": "<p>🔮 <b>Read the program and predict exactly what it prints.</b> Don't run it: work it out in your head (or on paper), then type the output below the code.</p>",
+  "hint": "<code>*p + 1</code> and <code>*(p + 1)</code> are very different. <code>p[1]</code> means <code>*(p + 1)</code>.",
+  "explain": "<ul><li><code>*p + 1</code>: read <code>a[0]</code> (10) and add 1: <b>11</b>.</li><li><code>*(p + 1)</code>: move one element forward and read it: <b>20</b>.</li><li><code>p += 2</code> makes <code>p</code> point at <code>a[2]</code>, so <code>*p</code> is <b>30</b>.</li><li><code>p[1]</code> is the element after that: <b>40</b>.</li><li><code>p - a</code> is the distance in <i>elements</i>, not bytes: <b>2</b>.</li></ul>",
+  "stdin": "",
+  "expected": "11\n20\n30\n40\n2\n"
+}

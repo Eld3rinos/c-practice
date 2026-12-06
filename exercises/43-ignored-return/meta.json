@@ -1,0 +1,23 @@
+{
+  "title": "The Ignored Result",
+  "topic": "Functions",
+  "difficulty": "easy",
+  "kind": "bug",
+  "description": "<p>🐞 <b>This program has a bug.</b> It compiles, but it doesn't do what it should. Find the mistake and fix it.</p><p>It reads a test score and should clamp it to the range 0 to 100 before printing it. <code>150</code> should print <code>100</code> and <code>-5</code> should print <code>0</code>. The <code>clamp</code> function itself is correct.</p>",
+  "hint": "<code>clamp</code> <i>returns</i> the new value. What does <code>main</code> do with it?",
+  "explain": "Calling <code>clamp(score, 0, 100);</code> computes the clamped value and then throws it away: arguments are copies, so <code>score</code> itself never changes. Store the result: <code>score = clamp(score, 0, 100);</code>.",
+  "tests": [
+    {
+      "stdin": "150\n",
+      "expected": "100\n"
+    },
+    {
+      "stdin": "-5\n",
+      "expected": "0\n"
+    },
+    {
+      "stdin": "42\n",
+      "expected": "42\n"
+    }
+  ]
+}

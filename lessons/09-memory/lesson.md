@@ -42,6 +42,11 @@ Things to notice:
 - **Always check for `NULL`.**
 - **Every `malloc` needs exactly one `free`.**
 
+Watch the heap: allocate, use, free, and what a dangling pointer looks like:
+
+```viz malloc-free
+```
+
 # calloc and realloc
 
 - `calloc(n, size)` allocates like malloc but also **sets every byte to zero**.
@@ -76,6 +81,11 @@ int main(void) {
 ```
 
 Assign `realloc`'s result to a *temporary* first: if it fails it returns `NULL` but the old block is still allocated, and writing `a = realloc(a, ...)` would lose your only pointer to it.
+
+Why `realloc`'s result must be stored, step by step:
+
+```viz realloc-grow
+```
 
 # Returning memory from a function
 

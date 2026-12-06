@@ -1,0 +1,11 @@
+{
+  "title": "Loop in a Loop",
+  "topic": "Loops",
+  "difficulty": "medium",
+  "kind": "predict",
+  "description": "<p>🔮 <b>Read the program and predict exactly what it prints.</b> Don't run it: work it out in your head (or on paper), then type the output below the code.</p>",
+  "hint": "For each value of <code>i</code>, the inner loop runs from <code>j = i</code> up to 3.",
+  "explain": "<p>The inner loop starts at <code>i</code>, so each row is shorter than the last:</p><ul><li><code>i = 1</code>: j = 1, 2, 3 → <code>11 12 13</code></li><li><code>i = 2</code>: j = 2, 3 → <code>22 23</code></li><li><code>i = 3</code>: j = 3 → <code>33</code></li></ul><p><code>count</code> is 3 + 2 + 1 = <b>6</b>.</p>",
+  "stdin": "",
+  "expected": "11 12 13\n22 23\n33\n6\n"
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Everything Is Uppercase",
+  "topic": "Strings",
+  "difficulty": "easy",
+  "kind": "bug",
+  "description": "<p>🐞 <b>This program has a bug.</b> It compiles, but it doesn't do what it should. Find the mistake and fix it.</p><p>It reads a line of text and should print how many uppercase letters it contains. <code>Hello World</code> should give <code>2</code>, but it gives <code>11</code>.</p>",
+  "hint": "Is there any character that is <i>not</i> <code>&gt;= 'A'</code> or <code>&lt;= 'Z'</code>?",
+  "explain": "<code>c &gt;= 'A' || c &lt;= 'Z'</code> is true for <b>every</b> character: anything below 'A' is <code>&lt;= 'Z'</code>, and anything above 'Z' is <code>&gt;= 'A'</code>. To test a range both conditions must hold, so use <code>&amp;&amp;</code>.",
+  "tests": [
+    {
+      "stdin": "Hello World\n",
+      "expected": "2\n"
+    },
+    {
+      "stdin": "abc\n",
+      "expected": "0\n"
+    },
+    {
+      "stdin": "C IS FUN!\n",
+      "expected": "6\n"
+    }
+  ]
+}

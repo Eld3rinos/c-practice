@@ -80,6 +80,11 @@ int main(void) {
 
 To let a function modify the caller's variable you pass its *address*. That's what pointers are for, and why `scanf` needs `&`.
 
+Step through it and watch the two separate `n` variables in memory:
+
+```viz pass-by-value
+```
+
 # Scope: where variables live
 
 Variables declared inside a function (or inside any `{ }` block) are **local**: they exist only while that block runs, and other functions can't see them. Two functions can each have their own `i` without interfering. That isolation is a feature: you can understand a function by reading just that function.

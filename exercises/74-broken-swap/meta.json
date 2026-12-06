@@ -1,0 +1,23 @@
+{
+  "title": "The Swap That Wasn't",
+  "topic": "Pointers",
+  "difficulty": "medium",
+  "kind": "bug",
+  "description": "<p>🐞 <b>This program has a bug.</b> It compiles, but it doesn't do what it should. Find the mistake and fix it.</p><p>It reads two integers and should print them swapped. For <code>1 2</code> it should print <code>2 1</code>, but the numbers come out unchanged.</p>",
+  "hint": "When you call <code>swap(x, y)</code>, what does the function actually receive?",
+  "explain": "<code>swap</code> receives <b>copies</b> of <code>x</code> and <code>y</code> and swaps the copies, which disappear when it returns. To change the caller's variables, pass their addresses (<code>swap(&amp;x, &amp;y)</code>) and swap through pointers (<code>int *a, int *b</code>).",
+  "tests": [
+    {
+      "stdin": "1 2\n",
+      "expected": "2 1\n"
+    },
+    {
+      "stdin": "-5 9\n",
+      "expected": "9 -5\n"
+    },
+    {
+      "stdin": "3 3\n",
+      "expected": "3 3\n"
+    }
+  ]
+}

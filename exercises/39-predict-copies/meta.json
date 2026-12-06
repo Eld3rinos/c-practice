@@ -1,0 +1,11 @@
+{
+  "title": "Copies Everywhere",
+  "topic": "Functions",
+  "difficulty": "easy",
+  "kind": "predict",
+  "description": "<p>🔮 <b>Read the program and predict exactly what it prints.</b> Don't run it: work it out in your head (or on paper), then type the output below the code.</p>",
+  "hint": "A function receives a <i>copy</i> of each argument.",
+  "explain": "<p><code>change</code> gets its own copy of <code>x</code>. Setting the copy to 100 doesn't touch <code>main</code>'s <code>x</code>, even though both are called <code>x</code>: they're different variables in different functions.</p>",
+  "stdin": "",
+  "expected": "inside: 100\noutside: 1\n"
+}

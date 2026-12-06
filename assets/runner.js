@@ -46,6 +46,11 @@
             "compiler-option-raw": "-std=c17\n-lm",
           }, signal);
         }).then(function (d) {
+          // Wandbox's own sandbox sometimes fails to start the program under load: that's a
+          // server problem, not the user's, so throw and let run() try the next backend.
+          if (!d.program_output && /OCI runtime error|crun:|Resource temporarily unavailable/.test(d.program_error || "")) {
+            throw new Error("sandbox failed to start (" + (d.program_error || "").trim().slice(0, 80) + ")");
+          }
           var compErr = d.compiler_error || "";
           var failed = /(^|\n)[^\n]*(\berror\b|ld returned)/.test(compErr) && !d.program_output;
           var status = d.status === undefined || d.status === "" ? null : Number(d.status);

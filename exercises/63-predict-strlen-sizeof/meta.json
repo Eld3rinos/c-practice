@@ -1,0 +1,11 @@
+{
+  "title": "Length vs Size",
+  "topic": "Strings",
+  "difficulty": "medium",
+  "kind": "predict",
+  "description": "<p>🔮 <b>Read the program and predict exactly what it prints.</b> Don't run it: work it out in your head (or on paper), then type the output below the code.</p>",
+  "hint": "<code>strlen</code> counts characters before the <code>'\\0'</code>. <code>sizeof</code> counts the bytes of the whole array.",
+  "explain": "<ul><li><code>\"hello\"</code> has 5 characters, so <code>strlen</code> is <b>5</b>, but the array also stores the terminating <code>'\\0'</code>, so <code>sizeof</code> is <b>6</b>.</li><li>After <code>s[2] = '\\0'</code>, the string <i>ends</i> at index 2: it prints as <b>he</b> with length <b>2</b>. The array is still 6 bytes; the rest is just ignored.</li></ul>",
+  "stdin": "",
+  "expected": "5 6\nhe 2\n"
+}

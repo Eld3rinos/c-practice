@@ -1,0 +1,19 @@
+{
+  "title": "The Ageless Birthday",
+  "topic": "Structs",
+  "difficulty": "medium",
+  "kind": "bug",
+  "description": "<p>🐞 <b>This program has a bug.</b> It compiles, but it doesn't do what it should. Find the mistake and fix it.</p><p>It reads a name and an age, celebrates a birthday, and should print the new age:</p><pre>Ada is now 37</pre><p>for input <code>Ada 36</code>. But the age never changes.</p>",
+  "hint": "Structs are passed to functions the same way as <code>int</code>s.",
+  "explain": "C passes structs <b>by value</b>: <code>birthday</code> gets its own copy of the whole struct and increments the copy's age. Pass a pointer (<code>struct person *p</code>, call with <code>&amp;ada</code>) and use <code>p-&gt;age++</code>.",
+  "tests": [
+    {
+      "stdin": "Ada 36\n",
+      "expected": "Ada is now 37\n"
+    },
+    {
+      "stdin": "Linus 0\n",
+      "expected": "Linus is now 1\n"
+    }
+  ]
+}

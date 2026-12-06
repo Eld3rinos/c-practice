@@ -1,0 +1,11 @@
+{
+  "title": "Letters Are Numbers",
+  "topic": "Basics",
+  "difficulty": "easy",
+  "kind": "predict",
+  "description": "<p>🔮 <b>Read the program and predict exactly what it prints.</b> Don't run it: work it out in your head (or on paper), then type the output below the code.</p>",
+  "hint": "A <code>char</code> is a small integer (its ASCII code). <code>'A'</code> is 65 and <code>'a'</code> is 97.",
+  "explain": "<ul><li><code>'A' + 2</code> is the code two places after 'A', printed with <code>%c</code>: <b>C</b>.</li><li><code>'a' - 'A'</code> is 97 − 65 = <b>32</b>, the distance between lowercase and uppercase.</li><li><code>'0' + 7</code> is the character <b>7</b>: digits are consecutive in ASCII too.</li></ul>",
+  "stdin": "",
+  "expected": "C 32\n7\n"
+}

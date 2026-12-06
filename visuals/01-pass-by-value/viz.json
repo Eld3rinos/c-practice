@@ -1,0 +1,55 @@
+{
+  "title": "Arguments are copies",
+  "topic": "Functions",
+  "summary": "Watch a function get its own copy of a variable, and why changing it doesn't affect the caller.",
+  "steps": [
+    {
+      "line": 8,
+      "call": "main",
+      "note": "The program starts in `main`. Each function call gets a **stack frame**: a box of memory for its local variables."
+    },
+    {
+      "line": 9,
+      "decl": {
+        "main.n": {
+          "type": "int",
+          "value": "5"
+        }
+      },
+      "note": "`int n = 5;` reserves 4 bytes in main's frame and stores 5. The small number under the box is its **address** (made up and shortened here)."
+    },
+    {
+      "line": 3,
+      "call": "double_it",
+      "decl": {
+        "double_it.n": {
+          "type": "int",
+          "value": "5"
+        }
+      },
+      "note": "Calling `double_it(n)` creates a new frame. The *value* 5 is **copied** into the parameter `n`: a different variable at a different address, which just happens to have the same name."
+    },
+    {
+      "line": 4,
+      "set": {
+        "double_it.n": "10"
+      },
+      "note": "`n = n * 2` changes the copy only. main's `n` is still 5."
+    },
+    {
+      "line": 5,
+      "out": "inside: 10\n",
+      "note": "Inside the function, `n` is 10."
+    },
+    {
+      "line": 6,
+      "ret": "double_it",
+      "note": "The function returns and its frame is thrown away, together with the copy."
+    },
+    {
+      "line": 11,
+      "out": "outside: 5\n",
+      "note": "Back in `main`, `n` was never touched: it's still 5. To let a function change a caller's variable, you pass its *address* (see the Pointers lesson)."
+    }
+  ]
+}

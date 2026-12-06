@@ -1,0 +1,11 @@
+{
+  "title": "Skip and Stop",
+  "topic": "Loops",
+  "difficulty": "easy",
+  "kind": "predict",
+  "description": "<p>🔮 <b>Read the program and predict exactly what it prints.</b> Don't run it: work it out in your head (or on paper), then type the output below the code.</p>",
+  "hint": "<code>continue</code> jumps to the next iteration; <code>break</code> leaves the loop entirely.",
+  "explain": "<p>Even numbers hit <code>continue</code> and are skipped. Odd numbers 1, 3, 5, 7 are printed. At <code>i = 9</code> the check <code>i &gt; 7</code> is true and <code>break</code> ends the loop (8 was already skipped by <code>continue</code>).</p>",
+  "stdin": "",
+  "expected": "1 3 5 7\n"
+}

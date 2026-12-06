@@ -1,0 +1,72 @@
+{
+  "title": "Finding a string's length",
+  "topic": "Pointers",
+  "summary": "A string is a char array ending in '\\0'. Walk a pointer to the end and subtract.",
+  "steps": [
+    {
+      "line": 3,
+      "call": "main",
+      "note": "`main` starts."
+    },
+    {
+      "line": 4,
+      "decl": {
+        "main.word": {
+          "type": "char[4]",
+          "string": "cat"
+        }
+      },
+      "note": "`\"cat\"` needs **4** bytes: three letters plus the terminating `'\\0'`. A `char` is 1 byte, so these addresses go up by 1."
+    },
+    {
+      "line": 5,
+      "decl": {
+        "main.p": {
+          "type": "char *",
+          "to": "main.word"
+        }
+      },
+      "note": "`p` points at the first character."
+    },
+    {
+      "line": 6,
+      "note": "`*p` is `'c'`, not `'\\0'`, so the loop body runs."
+    },
+    {
+      "line": 7,
+      "set": {
+        "main.p": {
+          "to": "main.word[1]"
+        }
+      },
+      "note": "`p++` on a `char *` moves 1 byte."
+    },
+    {
+      "line": 7,
+      "set": {
+        "main.p": {
+          "to": "main.word[2]"
+        }
+      },
+      "note": "`'a'` isn't the end either: move on."
+    },
+    {
+      "line": 7,
+      "set": {
+        "main.p": {
+          "to": "main.word[3]"
+        }
+      },
+      "note": "`'t'` isn't the end: move on."
+    },
+    {
+      "line": 6,
+      "note": "Now `*p` is `'\\0'`: the loop stops with `p` on the terminator."
+    },
+    {
+      "line": 8,
+      "out": "length: 3\n",
+      "note": "`p - word` is the distance in elements: 3. That's essentially how `strlen` works."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Two Names, One Box",
+  "topic": "Pointers",
+  "difficulty": "easy",
+  "kind": "predict",
+  "description": "<p>🔮 <b>Read the program and predict exactly what it prints.</b> Don't run it: work it out in your head (or on paper), then type the output below the code.</p>",
+  "hint": "<code>q = p</code> copies the <i>address</i>. Now both pointers lead to the same variable.",
+  "explain": "<p><code>p</code> and <code>q</code> both hold the address of <code>x</code>, so <code>*q = 5</code> changes <code>x</code>, and all three expressions read the same box: <b>5 5 5</b>. Then <code>p</code> is pointed at <code>y</code>, so <code>*p = 9</code> changes <code>y</code> and <code>x</code> stays 5.</p>",
+  "stdin": "",
+  "expected": "5 5 5\n5 9\n"
+}

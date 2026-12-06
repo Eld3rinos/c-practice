@@ -1,0 +1,23 @@
+{
+  "title": "Countdown Gone Wrong",
+  "topic": "Loops",
+  "difficulty": "medium",
+  "kind": "bug",
+  "description": "<p>🐞 <b>This program has a bug.</b> It compiles, but it doesn't do what it should. Find the mistake and fix it.</p><p>It should read <code>n</code> and count down to 1, then print <code>Liftoff!</code>. For <code>3</code>:</p><pre>3\n2\n1\nLiftoff!</pre><p>Instead it prints <code>0</code> and <code>Liftoff!</code>.</p>",
+  "hint": "Look at the very end of the <code>for (...)</code> line.",
+  "explain": "The semicolon right after <code>for (...)</code> is an <b>empty loop body</b>. The loop counts <code>i</code> down to 0 doing nothing, and the block in braces runs only once afterwards. Remove the <code>;</code> so the braces become the loop body.",
+  "tests": [
+    {
+      "stdin": "3\n",
+      "expected": "3\n2\n1\nLiftoff!\n"
+    },
+    {
+      "stdin": "1\n",
+      "expected": "1\nLiftoff!\n"
+    },
+    {
+      "stdin": "5\n",
+      "expected": "5\n4\n3\n2\n1\nLiftoff!\n"
+    }
+  ]
+}

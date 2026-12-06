@@ -1,0 +1,75 @@
+{
+  "title": "What a pointer is",
+  "topic": "Pointers",
+  "summary": "A pointer is a variable that stores an address. Follow p as it points at x, then at y.",
+  "steps": [
+    {
+      "line": 3,
+      "call": "main",
+      "note": "`main` starts with an empty stack frame."
+    },
+    {
+      "line": 4,
+      "decl": {
+        "main.x": {
+          "type": "int",
+          "value": "5"
+        }
+      },
+      "note": "`int x = 5;` stores 5 in 4 bytes of memory. The number under the box is the **address** of `x`."
+    },
+    {
+      "line": 5,
+      "decl": {
+        "main.p": {
+          "type": "int *",
+          "to": "main.x"
+        }
+      },
+      "note": "`int *p = &x;` creates a pointer. Its value is the address of `x` (look: it's the same number as under `x`). The arrow shows where it points."
+    },
+    {
+      "line": 6,
+      "set": {
+        "main.x": "10"
+      },
+      "note": "`*p = 10` means: *go to the address stored in `p`* and write 10 there. That changes `x`, even though `x` isn't mentioned!"
+    },
+    {
+      "line": 7,
+      "out": "x = 10\n",
+      "note": "Printing `x` shows the new value."
+    },
+    {
+      "line": 8,
+      "decl": {
+        "main.y": {
+          "type": "int",
+          "value": "3"
+        }
+      },
+      "note": "A second variable, `y`, at its own address."
+    },
+    {
+      "line": 9,
+      "set": {
+        "main.p": {
+          "to": "main.y"
+        }
+      },
+      "note": "`p = &y;` stores a *different* address in `p`. The pointer now points at `y`; `x` is unchanged."
+    },
+    {
+      "line": 10,
+      "set": {
+        "main.y": "4"
+      },
+      "note": "`*p += 1` adds 1 to whatever `p` points at, which is now `y`."
+    },
+    {
+      "line": 11,
+      "out": "x = 10, y = 4\n",
+      "note": "`x` kept the 10 written through `p` earlier, and `y` is 4."
+    }
+  ]
+}

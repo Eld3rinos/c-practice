@@ -1,0 +1,11 @@
+{
+  "title": "Shared Heap Memory",
+  "topic": "Memory",
+  "difficulty": "medium",
+  "kind": "predict",
+  "description": "<p>🔮 <b>Read the program and predict exactly what it prints.</b> Don't run it: work it out in your head (or on paper), then type the output below the code.</p>",
+  "hint": "<code>int *b = a;</code> doesn't allocate anything new.",
+  "explain": "<p>The loop fills the block with 0, 10, 20. <code>b = a</code> copies only the <b>address</b>, so <code>a</code> and <code>b</code> are two names for the same heap block, and <code>b[1] = 99</code> is visible through <code>a</code>. To get an independent copy you would need another <code>malloc</code> and copy the elements. Note there's exactly one <code>free</code>: freeing both would free the same block twice.</p>",
+  "stdin": "",
+  "expected": "0 99 20\n"
+}

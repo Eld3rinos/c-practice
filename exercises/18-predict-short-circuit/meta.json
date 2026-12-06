@@ -1,0 +1,11 @@
+{
+  "title": "Short-Circuit",
+  "topic": "Conditionals",
+  "difficulty": "hard",
+  "kind": "predict",
+  "description": "<p>🔮 <b>Read the program and predict exactly what it prints.</b> Don't run it: work it out in your head (or on paper), then type the output below the code.</p>",
+  "hint": "<code>&amp;&amp;</code> stops as soon as the left side is false; <code>||</code> stops as soon as the left side is true.",
+  "explain": "<ul><li><code>5 &gt; 3</code> is <b>1</b> and <code>2 == 3</code> is <b>0</b>: comparisons produce 1 or 0.</li><li><code>0 &amp;&amp; check()</code>: the left side is false, so <code>check</code> is <b>never called</b>.</li><li><code>1 || check()</code>: the left side is true, so again <code>check</code> is skipped.</li><li><code>1 &amp;&amp; check()</code>: the result depends on the right side, so <code>check</code> runs once.</li></ul><p>So <code>calls</code> is <b>1</b>.</p>",
+  "stdin": "",
+  "expected": "1 0\nB\nC\n1\n"
+}

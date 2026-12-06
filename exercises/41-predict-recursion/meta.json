@@ -1,0 +1,11 @@
+{
+  "title": "There and Back Again",
+  "topic": "Functions",
+  "difficulty": "hard",
+  "kind": "predict",
+  "description": "<p>🔮 <b>Read the program and predict exactly what it prints.</b> Don't run it: work it out in your head (or on paper), then type the output below the code.</p>",
+  "hint": "Each call prints <code>n</code>, makes a recursive call, and then prints <code>n</code> again <i>after</i> that call returns.",
+  "explain": "<p>The first <code>printf</code> runs on the way <b>down</b>: 3, 2, 1. At <code>n = 0</code> the recursion stops. Then each call finishes in reverse order and runs its second <code>printf</code> on the way <b>back up</b>: 1, 2, 3.</p>",
+  "stdin": "",
+  "expected": "3 2 1 1 2 3\n"
+}

@@ -1,0 +1,116 @@
+{
+  "title": "Walking an array with a pointer",
+  "topic": "Pointers",
+  "summary": "Pointer arithmetic: p++ moves to the next element, which is 4 bytes further for an int.",
+  "steps": [
+    {
+      "line": 3,
+      "call": "main",
+      "note": "`main` starts."
+    },
+    {
+      "line": 4,
+      "decl": {
+        "main.a": {
+          "type": "int[4]",
+          "values": [
+            "3",
+            "1",
+            "4",
+            "1"
+          ]
+        }
+      },
+      "note": "An array's elements sit **next to each other** in memory. Each `int` takes 4 bytes, so the addresses go up by 4."
+    },
+    {
+      "line": 5,
+      "decl": {
+        "main.sum": {
+          "type": "int",
+          "value": "0"
+        }
+      },
+      "note": "The accumulator starts at 0."
+    },
+    {
+      "line": 6,
+      "decl": {
+        "main.p": {
+          "type": "int *",
+          "to": "main.a"
+        }
+      },
+      "note": "`int *p = a;` An array's name turns into the address of its first element, so `p` points at `a[0]`."
+    },
+    {
+      "line": 7,
+      "set": {
+        "main.sum": "3"
+      },
+      "note": "`*p` is `a[0]` = 3, so `sum` becomes 3."
+    },
+    {
+      "line": 6,
+      "set": {
+        "main.p": {
+          "to": "main.a[1]"
+        }
+      },
+      "note": "`p++` moves the pointer by one **element**. Look at its value: the address grew by 4 (`sizeof(int)`), not by 1."
+    },
+    {
+      "line": 7,
+      "set": {
+        "main.sum": "4"
+      },
+      "note": "`*p` is now `a[1]` = 1."
+    },
+    {
+      "line": 6,
+      "set": {
+        "main.p": {
+          "to": "main.a[2]"
+        }
+      },
+      "note": "Another 4 bytes forward: `a[2]`."
+    },
+    {
+      "line": 7,
+      "set": {
+        "main.sum": "8"
+      },
+      "note": "`sum` += 4."
+    },
+    {
+      "line": 6,
+      "set": {
+        "main.p": {
+          "to": "main.a[3]"
+        }
+      },
+      "note": "The last element."
+    },
+    {
+      "line": 7,
+      "set": {
+        "main.sum": "9"
+      },
+      "note": "`sum` += 1."
+    },
+    {
+      "line": 6,
+      "set": {
+        "main.p": {
+          "to": "main.a[4]"
+        }
+      },
+      "note": "Now `p` points **one past the end** of the array, so `p < a + 4` is false and the loop stops. Pointing there is allowed; reading `*p` there would be a bug."
+    },
+    {
+      "line": 8,
+      "out": "sum = 9\n",
+      "note": "3 + 1 + 4 + 1 = 9."
+    }
+  ]
+}

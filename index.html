@@ -27,6 +27,7 @@
     </a>
     <nav class="topnav">
       <a href="#/" data-nav="exercises">Course</a>
+      <a href="#/visualize" data-nav="visualize">Visualizer</a>
       <a href="#/playground" data-nav="playground">Playground</a>
       <a href="#/profile" data-nav="profile">Profile</a>
     </nav>
@@ -56,6 +57,12 @@
         <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
       </div>
       <input id="search" class="search" type="search" placeholder="Filter exercises…" aria-label="Filter exercises">
+      <div class="kind-filter" id="kind-filter" role="group" aria-label="Exercise type">
+        <button class="active" data-kind="all">All</button>
+        <button data-kind="code" title="Write a program">✍️ Write</button>
+        <button data-kind="bug" title="Fix a buggy program">🐞 Fix</button>
+        <button data-kind="predict" title="Predict the output">🔮 Predict</button>
+      </div>
       <nav id="exercise-list" class="exercise-list"></nav>
       <div class="sidebar-footer">
         <button id="reset-progress" class="link-btn">Reset all progress</button>
@@ -69,6 +76,7 @@
           <div class="problem-head">
             <a class="badge topic-link" id="ex-topic" title="Read the lesson for this topic"></a>
             <span class="badge diff" id="ex-diff"></span>
+            <span class="badge kind" id="ex-kind" hidden></span>
             <span class="solved-mark" id="ex-solved" hidden>✓ Solved</span>
           </div>
           <div class="reward" id="ex-reward"></div>
@@ -80,10 +88,11 @@
             <div id="ex-hint"></div>
           </details>
           <details class="reveal" id="solution-box">
-            <summary>🔑 Show solution <span class="cost" id="solution-cost"></span></summary>
+            <summary><span id="solution-label">🔑 Show solution</span> <span class="cost" id="solution-cost"></span></summary>
             <div class="solution-wrap">
               <pre class="code cm-s-default" id="ex-solution"></pre>
               <button class="btn small" id="load-solution">Load into editor</button>
+              <div class="explain" id="ex-explain" hidden></div>
             </div>
           </details>
 
@@ -95,7 +104,7 @@
 
         <div class="coder">
           <div class="editor-bar">
-            <span class="file-name">main.c</span>
+            <span class="file-name" id="ex-file">main.c</span>
             <div class="editor-actions">
               <button class="btn ghost small" id="reset-code" title="Restore the starter code">Reset</button>
               <button class="btn small" id="run-btn" title="Run with custom input (Ctrl+Enter)">▶ Run</button>
@@ -119,6 +128,18 @@
             <div class="tab-panel" data-panel="input" hidden>
               <label class="muted" for="custom-stdin">Standard input for <kbd>Run</kbd>:</label>
               <textarea id="custom-stdin" class="stdin" spellcheck="false"></textarea>
+            </div>
+            <div class="predict-panel" id="predict-panel">
+              <div class="predict-head">
+                <label class="console-label" for="predict-input">Your prediction: exactly what does it print?</label>
+                <span class="muted" id="predict-stdin"></span>
+              </div>
+              <textarea id="predict-input" class="stdin predict-input" spellcheck="false" placeholder="Type the output here, line by line…"></textarea>
+              <div class="predict-actions">
+                <button class="btn primary small" id="predict-check" title="Check your prediction (Ctrl+Enter)">✔ Check</button>
+                <span class="muted">Spaces at the end of a line don't matter.</span>
+              </div>
+              <div id="predict-feedback"></div>
             </div>
           </div>
         </div>
@@ -196,6 +217,18 @@
         </article>
       </section>
 
+      <!-- Visualizer view -->
+      <section id="view-visualize" class="view visualize" hidden>
+        <div class="vz-intro">
+          <h1>🔬 Memory visualizer</h1>
+          <p class="muted">Step through small programs and watch what happens in memory: stack frames appear and disappear, pointers are drawn as arrows, and heap blocks are allocated and freed. Use <kbd>Step ▶</kbd>, the slider, or the <kbd>←</kbd> <kbd>→</kbd> keys.</p>
+        </div>
+        <div class="vz-picker" id="vz-picker"></div>
+        <p class="vz-summary" id="vz-summary"></p>
+        <div id="vz-host"></div>
+        <p class="muted vz-lesson" id="vz-lesson"></p>
+      </section>
+
       <!-- Profile view -->
       <section id="view-profile" class="view profile" hidden>
         <div class="level-card">
@@ -228,6 +261,12 @@
         <div class="hero">
           <h1>Practice C, one small program at a time.</h1>
           <p>Learn C step by step: read a short lesson with examples you can run, check yourself with a quiz, then write real programs that are tested automatically. Everything runs in your browser, and your code and progress stay on this device.</p>
+          <div class="modes">
+            <div class="mode"><span>✍️</span><b>Write</b> programs that are tested automatically</div>
+            <div class="mode"><span>🐞</span><b>Fix</b> buggy programs that compile but misbehave</div>
+            <div class="mode"><span>🔮</span><b>Predict</b> what a program prints before running it</div>
+            <div class="mode"><span>🔬</span><b>See</b> pointers and memory step by step</div>
+          </div>
           <div class="hero-actions">
             <a class="btn primary" id="start-btn" href="#/">Start practicing</a>
             <a class="btn ghost" href="#/playground">Open the playground</a>
@@ -249,6 +288,8 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/runmode/runmode.min.js"></script>
   <script src="assets/exercises.js"></script>
   <script src="assets/lessons.js"></script>
+  <script src="assets/visuals.js"></script>
+  <script src="assets/memviz.js"></script>
   <script src="assets/runner.js"></script>
   <script src="assets/game.js"></script>
   <script src="assets/app.js"></script>
