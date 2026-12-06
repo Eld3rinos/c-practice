@@ -4,6 +4,7 @@
 
   var EXERCISES = window.EXERCISES || [];
   var Runner = window.Runner;
+  var Game = window.Game;
   var KEY = "cpractice.";
   var PLAYGROUND_STARTER =
     '#include <stdio.h>\n\nint main(void) {\n    char name[64];\n    if (scanf("%63s", name) == 1)\n' +
@@ -39,13 +40,86 @@
   function showWhitespace(s) {
     return s === "" ? '<span class="muted">(empty)</span>' : esc(s);
   }
-  var toastTimer;
-  function toast(msg) {
-    var t = $("toast");
-    t.textContent = msg;
-    t.hidden = false;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { t.hidden = true; }, 2600);
+  /* toast(msg) or toast({ icon, title, text, kind, duration }) */
+  function toast(opts) {
+    if (typeof opts === "string") opts = { title: opts };
+    var el = document.createElement("div");
+    el.className = "toast " + (opts.kind || "");
+    el.innerHTML = (opts.icon ? '<span class="toast-icon">' + esc(opts.icon) + "</span>" : "") +
+      '<div><div class="toast-title">' + esc(opts.title) + "</div>" +
+      (opts.text ? '<div class="toast-text">' + esc(opts.text) + "</div>" : "") + "</div>";
+    $("toasts").appendChild(el);
+    setTimeout(function () {
+      el.classList.add("leaving");
+      setTimeout(function () { el.remove(); }, 300);
+    }, opts.duration || 3200);
+  }
+
+  /* A short burst of confetti (skipped if the user prefers reduced motion). */
+  function confetti() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var canvas = $("confetti");
+    var ctx = canvas.getContext("2d");
+    var dpr = window.devicePixelRatio || 1;
+    canvas.width = innerWidth * dpr;
+    canvas.height = innerHeight * dpr;
+    ctx.scale(dpr, dpr);
+    var colors = ["#3949ab", "#43a047", "#f9a825", "#e53935", "#8e24aa", "#00acc1"];
+    var parts = [];
+    for (var i = 0; i < 140; i++) {
+      parts.push({
+        x: innerWidth / 2 + (Math.random() - .5) * 200, y: innerHeight / 3,
+        vx: (Math.random() - .5) * 14, vy: Math.random() * -12 - 4,
+        r: Math.random() * Math.PI, vr: (Math.random() - .5) * .3,
+        w: 6 + Math.random() * 6, h: 4 + Math.random() * 4,
+        c: colors[i % colors.length],
+      });
+    }
+    var start = performance.now();
+    canvas.style.display = "block";
+    (function frame(now) {
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      parts.forEach(function (p) {
+        p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.r);
+        ctx.fillStyle = p.c;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      if (now - start < 2600) requestAnimationFrame(frame);
+      else { ctx.clearRect(0, 0, innerWidth, innerHeight); canvas.style.display = "none"; }
+    })(start);
+  }
+
+  /* ---------- game UI ---------- */
+  function renderChip() {
+    var L = Game.level(), st = Game.streak();
+    $("chip-level").textContent = "Lv " + L.level;
+    $("chip-fill").style.width = (100 * L.progress) + "%";
+    $("chip-xp").textContent = L.xp + " XP";
+    $("chip-streak").textContent = "🔥 " + st.current;
+    $("chip-streak").classList.toggle("cold", !st.activeToday);
+    $("player-chip").title = "Level " + L.level + " · " + L.title + " · " + L.current + " / " + L.needed + " XP to next level";
+  }
+
+  /* Show toasts / confetti for whatever a Game call reported. */
+  function celebrate(events) {
+    if (!events) return;
+    events.achievements.forEach(function (a, i) {
+      setTimeout(function () {
+        toast({ icon: a.icon, title: "Achievement unlocked: " + a.name, text: a.desc + " (+" + a.xp + " XP)", kind: "gold", duration: 4500 });
+      }, 400 + i * 700);
+    });
+    if (events.levelUp) {
+      confetti();
+      toast({ icon: "⬆️", title: "Level up! You're level " + events.levelUp.to, text: events.levelUp.title, kind: "level", duration: 5000 });
+    }
+    if (events.streakBumped && Game.streak().current > 1) {
+      toast({ icon: "🔥", title: Game.streak().current + "-day streak!", text: "Come back tomorrow to keep it going." });
+    }
+    renderChip();
   }
 
   /* ---------- editor (CodeMirror, with a plain textarea fallback) ---------- */
@@ -132,11 +206,13 @@
       html += '<div class="topic-group"><div class="topic-name">' + esc(topic) + "</div>";
       items.forEach(function (e) {
         var n = EXERCISES.indexOf(e) + 1;
+        var gs = Game.exerciseState(e.id);
+        var xpTag = solved[e.id] && gs ? gs.xp + " XP" : "+" + Game.BASE_XP[e.difficulty];
         html += '<a class="ex-link' + (e.id === activeId ? " active" : "") + (solved[e.id] ? " done" : "") +
           '" href="#/ex/' + e.id + '">' +
           '<span class="check">' + (solved[e.id] ? "✓" : n) + "</span>" +
           '<span class="ex-title">' + esc(e.title) + "</span>" +
-          '<span class="dot ' + e.difficulty + '" title="' + e.difficulty + '"></span></a>';
+          '<span class="xp-tag ' + e.difficulty + '" title="' + e.difficulty + (solved[e.id] ? ", XP earned" : ", base XP") + '">' + xpTag + "</span></a>";
       });
       html += "</div>";
     });
@@ -154,13 +230,12 @@
   var busy = false;
 
   function showView(name) {
-    ["home", "exercise", "playground"].forEach(function (v) {
+    ["home", "exercise", "playground", "profile"].forEach(function (v) {
       $("view-" + v).hidden = v !== name;
     });
+    var navName = name === "playground" || name === "profile" ? name : "exercises";
     document.querySelectorAll("[data-nav]").forEach(function (a) {
-      a.classList.toggle("active",
-        (name === "playground" && a.dataset.nav === "playground") ||
-        (name !== "playground" && a.dataset.nav === "exercises"));
+      a.classList.toggle("active", a.dataset.nav === navName);
     });
     document.body.classList.remove("sidebar-open");
     $("main").scrollTop = 0;
@@ -211,6 +286,8 @@
     $("hint-box").open = false;
     $("solution-box").open = false;
     $("ex-solution").textContent = ex.solution;
+    Game.openExercise(ex.id);
+    renderReward(ex);
     $("prev-ex").disabled = idx === 0;
     $("next-ex").disabled = idx === EXERCISES.length - 1;
     document.title = ex.title + " · C Practice";
@@ -231,6 +308,68 @@
       ex.tests.length + " test" + (ex.tests.length === 1 ? "" : "s") + ".</p>";
     $("output-panel").innerHTML = '<p class="muted">Press <kbd>Run</kbd> to compile and run your program with the custom input.</p>';
     selectTab("tests");
+  }
+
+  /* The "Reward" line under the exercise title, plus what hint/solution cost. */
+  function renderReward(ex) {
+    var r = Game.reward(ex);
+    var parts;
+    if (r.solved) {
+      parts = '<span class="reward-earned">✓ Earned ' + r.earned + " XP</span>";
+    } else if (r.solutionSeen) {
+      parts = '<span class="reward-xp">' + r.reduced + ' XP</span> <span class="muted">(solution revealed)</span>';
+    } else {
+      parts = '<span class="reward-xp">' + r.base + " XP</span>" +
+        '<span class="bonus' + (r.attempted ? " lost" : "") + '" title="Pass every test on your first submit">⚡ +' + r.firstTry + " first try</span>" +
+        '<span class="bonus' + (r.hintUsed ? " lost" : "") + '" title="Solve without opening the hint">🦾 +' + r.noHint + " no hint</span>";
+    }
+    $("ex-reward").innerHTML = '<span class="muted">Reward</span> ' + parts;
+    $("hint-cost").textContent = !r.solved && !r.solutionSeen && !r.hintUsed ? "(costs the no-hint bonus)" : "";
+    $("solution-cost").textContent = !r.solved && !r.solutionSeen ? "(keeps only " + r.reduced + " XP)" : "";
+  }
+
+  function renderProfile() {
+    showView("profile");
+    renderSidebar(null);
+    document.title = "Profile · C Practice";
+    var L = Game.level(), st = Game.stats(), streak = Game.streak();
+    $("pf-level").textContent = L.level;
+    $("pf-ring").style.setProperty("--p", (L.progress * 360) + "deg");
+    $("pf-title").textContent = L.title;
+    $("pf-bar").style.width = (100 * L.progress) + "%";
+    $("pf-next").textContent = L.xp + " XP total · " + (L.needed - L.current) + " XP to level " + (L.level + 1);
+
+    var stats = [
+      ["✅", st.solved + " / " + st.total, "Exercises solved"],
+      ["⭐", L.xp, "Total XP"],
+      ["🔥", streak.current, "Current streak (days)"],
+      ["🏆", streak.best, "Best streak (days)"],
+      ["⚡", st.firstTry, "Solved on first try"],
+      ["🦾", st.noHelp, "Solved without help"],
+      ["📨", st.submits, "Submits"],
+      ["🧪", st.playgroundRuns, "Playground runs"],
+    ];
+    $("pf-stats").innerHTML = stats.map(function (s) {
+      return '<div class="stat"><div class="stat-icon">' + s[0] + '</div><div class="stat-value">' + esc(s[1]) +
+        '</div><div class="stat-label">' + esc(s[2]) + "</div></div>";
+    }).join("");
+
+    var list = Game.achievements();
+    $("pf-ach-count").textContent = st.achievements + " / " + st.achievementsTotal;
+    list.sort(function (a, b) { return (b.unlocked - a.unlocked) || ((a.at || 0) - (b.at || 0)); });
+    $("pf-achievements").innerHTML = list.map(function (a) {
+      var prog = "";
+      if (!a.unlocked && a.progress) {
+        var done = Math.min(a.progress[0], a.progress[1]);
+        prog = '<div class="ach-progress"><div style="width:' + (100 * done / a.progress[1]) + '%"></div></div>' +
+          '<div class="ach-count">' + done + " / " + a.progress[1] + "</div>";
+      }
+      return '<div class="ach' + (a.unlocked ? " unlocked" : "") + '" title="' +
+        (a.unlocked ? "Unlocked " + new Date(a.at).toLocaleDateString() : "Locked") + '">' +
+        '<div class="ach-icon">' + a.icon + "</div>" +
+        '<div class="ach-body"><div class="ach-name">' + esc(a.name) + '<span class="ach-xp">+' + a.xp + " XP</span></div>" +
+        '<div class="ach-desc">' + esc(a.desc) + "</div>" + prog + "</div></div>";
+    }).join("");
   }
 
   function renderPlayground() {
@@ -317,18 +456,19 @@
 
     // Run the first test alone: if the code doesn't compile there's no point running the rest.
     Runner.run(code, ex.tests[0].stdin).then(function (first) {
-      exEditor.mark(Runner.diagnostics(first.compilerOutput));
+      if (current === ex) exEditor.mark(Runner.diagnostics(first.compilerOutput));
       if (!first.compiled) {
-        panel.innerHTML = compilerBlock(first);
+        celebrate(Game.recordSubmit(ex, { compiled: false, passed: false }));
+        if (current === ex) { panel.innerHTML = compilerBlock(first); renderReward(ex); }
+        renderSidebar(current && current.id);
         return;
       }
       return Promise.all(ex.tests.slice(1).map(function (t) { return Runner.run(code, t.stdin); }))
         .then(function (rest) {
-          if (current !== ex) return;   // user navigated away meanwhile
           showTestResults(ex, [first].concat(rest));
         });
     }).catch(function (err) {
-      panel.innerHTML = errorHTML(err);
+      if (current === ex) panel.innerHTML = errorHTML(err);
     }).finally(function () { setBusy(false, "test-btn"); });
   }
 
@@ -351,20 +491,42 @@
     }).join("");
 
     var all = passedCount === results.length;
+    var events = Game.recordSubmit(ex, { compiled: true, passed: all });
+
     var summary = '<div class="summary ' + (all ? "pass" : "fail") + '">' +
       (all ? "🎉 All " + results.length + " tests passed!" : passedCount + " / " + results.length + " tests passed") +
       (all && byId(ex.id) < EXERCISES.length - 1 ? ' <a class="btn small primary" href="#/ex/' + EXERCISES[byId(ex.id) + 1].id + '">Next exercise →</a>' : "") +
       "</div>";
-
-    $("tests-panel").innerHTML = summary + compilerBlock(results[0]) + rows;
+    summary += xpCard(events);
 
     if (all && !solved[ex.id]) {
       solved[ex.id] = true;
       store.set("solved", solved);
-      $("ex-solved").hidden = false;
-      renderSidebar(ex.id);
-      toast("Solved: " + ex.title);
     }
+    // The user may have switched exercise while the tests ran: the result
+    // still counts, but only redraw the exercise view if it's still open.
+    if (current === ex) {
+      $("tests-panel").innerHTML = summary + compilerBlock(results[0]) + rows;
+      $("ex-solved").hidden = !solved[ex.id];
+      renderReward(ex);
+    }
+    renderSidebar(current && current.id);
+    celebrate(events);
+  }
+
+  /* XP breakdown shown after a successful first solve. */
+  function xpCard(events) {
+    if (!events.breakdown.length && !events.achievements.length) return "";
+    var L = Game.level();
+    var rows = events.breakdown.map(function (b) {
+      return '<div class="xp-row"><span>' + esc(b.label) + "</span><b>+" + b.xp + "</b></div>";
+    }).concat(events.achievements.map(function (a) {
+      return '<div class="xp-row"><span>' + a.icon + " " + esc(a.name) + "</span><b>+" + a.xp + "</b></div>";
+    })).join("");
+    return '<div class="xp-card">' +
+      '<div class="xp-total">+' + events.xpGained + " XP</div>" + rows +
+      '<div class="xp-level"><span>Level ' + L.level + " · " + esc(L.title) + "</span><span>" + L.current + " / " + L.needed + "</span></div>" +
+      '<div class="level-bar"><div style="width:' + (100 * L.progress) + '%"></div></div></div>';
   }
 
   function runPlayground() {
@@ -374,6 +536,7 @@
     Runner.run(pgEditor.get(), $("pg-stdin").value).then(function (r) {
       pgEditor.mark(Runner.diagnostics(r.compilerOutput));
       $("pg-output").innerHTML = runOutputHTML(r);
+      celebrate(Game.recordPlaygroundRun());
     }, function (err) {
       $("pg-output").innerHTML = errorHTML(err);
     }).finally(function () { setBusy(false, "pg-run"); });
@@ -384,11 +547,35 @@
     var h = location.hash.replace(/^#\/?/, "");
     if (h.indexOf("ex/") === 0) renderExercise(decodeURIComponent(h.slice(3)));
     else if (h === "playground") renderPlayground();
+    else if (h === "profile") { current = null; renderProfile(); }
     else { current = null; document.title = "C Practice: small exercises for learning C"; renderHome(); }
   }
 
   /* ---------- wiring ---------- */
   function init() {
+    Game.migrate(solved);
+    renderChip();
+
+    $("hint-box").addEventListener("toggle", function () {
+      if ($("hint-box").open && current) {
+        Game.useHint(current.id);
+        renderReward(current);
+      }
+    });
+    $("solution-box").addEventListener("toggle", function () {
+      var box = $("solution-box");
+      if (!box.open || !current) return;
+      var r = Game.reward(current);
+      if (!r.solved && !r.solutionSeen &&
+          !confirm("Revealing the solution before solving keeps only " + r.reduced +
+                   " XP for this exercise (instead of up to " + (r.base + r.firstTry + r.noHint) + "). Show it anyway?")) {
+        box.open = false;
+        return;
+      }
+      Game.revealSolution(current.id);
+      renderReward(current);
+    });
+
     $("run-btn").addEventListener("click", runCustom);
     $("test-btn").addEventListener("click", runTests);
     $("pg-run").addEventListener("click", runPlayground);
@@ -430,6 +617,8 @@
         if (k.indexOf(KEY) === 0 && k !== KEY + "theme" && k !== KEY + "backend") localStorage.removeItem(k);
       });
       solved = {};
+      Game.reset();
+      renderChip();
       if (pgEditor) pgEditor.set(PLAYGROUND_STARTER);
       route();
       toast("Progress reset");

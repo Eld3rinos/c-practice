@@ -28,7 +28,14 @@
     <nav class="topnav">
       <a href="#/" data-nav="exercises">Exercises</a>
       <a href="#/playground" data-nav="playground">Playground</a>
+      <a href="#/profile" data-nav="profile">Profile</a>
     </nav>
+    <a class="player-chip" href="#/profile" id="player-chip" title="Your level and XP">
+      <span class="chip-level" id="chip-level">Lv 1</span>
+      <span class="chip-bar"><span class="chip-fill" id="chip-fill"></span></span>
+      <span class="chip-xp" id="chip-xp">0 XP</span>
+      <span class="chip-streak" id="chip-streak" title="Daily streak">🔥 0</span>
+    </a>
     <div class="topbar-right">
       <label class="backend-select" title="Online compiler used to run your code">
         <span>Compiler</span>
@@ -64,15 +71,16 @@
             <span class="badge diff" id="ex-diff"></span>
             <span class="solved-mark" id="ex-solved" hidden>✓ Solved</span>
           </div>
+          <div class="reward" id="ex-reward"></div>
           <h1 id="ex-title"></h1>
           <div class="problem-body" id="ex-description"></div>
 
           <details class="reveal" id="hint-box">
-            <summary>💡 Hint</summary>
+            <summary>💡 Hint <span class="cost" id="hint-cost"></span></summary>
             <div id="ex-hint"></div>
           </details>
           <details class="reveal" id="solution-box">
-            <summary>🔑 Show solution</summary>
+            <summary>🔑 Show solution <span class="cost" id="solution-cost"></span></summary>
             <div class="solution-wrap">
               <pre class="code" id="ex-solution"></pre>
               <button class="btn small" id="load-solution">Load into editor</button>
@@ -151,6 +159,32 @@
         </div>
       </section>
 
+      <!-- Profile view -->
+      <section id="view-profile" class="view profile" hidden>
+        <div class="level-card">
+          <div class="level-ring" id="pf-ring"><span id="pf-level">1</span></div>
+          <div class="level-info">
+            <div class="muted small-caps">Level</div>
+            <h1 id="pf-title">Hello Worlder</h1>
+            <div class="level-bar"><div id="pf-bar"></div></div>
+            <div class="muted" id="pf-next"></div>
+          </div>
+        </div>
+        <div class="stat-grid" id="pf-stats"></div>
+        <h2 class="section-title">Achievements <span class="muted" id="pf-ach-count"></span></h2>
+        <div class="ach-grid" id="pf-achievements"></div>
+        <h2 class="section-title">How XP works</h2>
+        <div class="xp-rules">
+          <p>Each exercise gives XP the first time you solve it: <b>easy 10</b>, <b>medium 25</b>, <b>hard 50</b>.</p>
+          <ul>
+            <li><b>First try bonus</b> (+50%): pass every test on your first submit.</li>
+            <li><b>No hint bonus</b> (+25%): solve it without opening the hint.</li>
+            <li><b>Revealing the solution</b> before solving keeps only 25% of the base XP and no bonuses.</li>
+            <li><b>Achievements</b> give extra XP. Pass at least one submit every day to grow your 🔥 streak.</li>
+          </ul>
+        </div>
+      </section>
+
       <!-- Home view -->
       <section id="view-home" class="view home" hidden>
         <div class="hero">
@@ -166,7 +200,8 @@
     </main>
   </div>
 
-  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/clike/clike.min.js"></script>
@@ -174,6 +209,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
   <script src="assets/exercises.js"></script>
   <script src="assets/runner.js"></script>
+  <script src="assets/game.js"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>

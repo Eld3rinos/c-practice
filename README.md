@@ -8,6 +8,7 @@ A small static website for practicing C by writing short programs in the browser
 - A code editor with C syntax highlighting; lines with errors and warnings are highlighted after you compile
 - **Run** with your own input, or **Submit** to check your code against every test
 - A free-form **Playground** for anything else
+- **Game system**: earn XP (more for hard exercises, with bonuses for first-try and hint-free solves), level up from *Hello Worlder* to *C Legend*, keep a daily 🔥 streak, and unlock 23 achievements. See your stats on the **Profile** page
 - Your progress and code are saved in your browser's `localStorage` (no account, no backend)
 - Dark and light themes, and a layout that works on phones
 - Keyboard shortcuts: <kbd>Ctrl</kbd>+<kbd>Enter</kbd> runs, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd> submits
@@ -44,6 +45,7 @@ assets/
   style.css             styles (light + dark theme)
   app.js                UI, routing, tests, progress
   runner.js             talks to the online compilers
+  game.js               XP, levels, streaks and achievements
   exercises.js          GENERATED from exercises/ by scripts/build.py
 exercises/
   01-hello-world/
