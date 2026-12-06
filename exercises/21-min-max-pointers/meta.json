@@ -1,0 +1,21 @@
+{
+  "title": "Min and Max via Pointers",
+  "topic": "Pointers",
+  "difficulty": "medium",
+  "description": "<p>A function can only <code>return</code> one value, but it can \"return\" more through pointer parameters. Implement</p>\n<pre>void min_max(const int *arr, int n, int *min, int *max);</pre>\n<p>which stores the smallest element of <code>arr</code> into <code>*min</code> and the largest into <code>*max</code>. <code>main</code> reads <code>n</code> numbers and prints <code>min max</code>.</p>\n<h4>Example</h4>\n<pre>Input:  5\n        3 9 -2 7 4\nOutput: -2 9</pre>",
+  "hint": "Initialise both <code>*min</code> and <code>*max</code> to <code>arr[0]</code>, then walk the rest of the array.",
+  "tests": [
+    {
+      "stdin": "5\n3 9 -2 7 4\n",
+      "expected": "-2 9\n"
+    },
+    {
+      "stdin": "1\n42\n",
+      "expected": "42 42\n"
+    },
+    {
+      "stdin": "4\n-5 -9 -1 -7\n",
+      "expected": "-9 -1\n"
+    }
+  ]
+}

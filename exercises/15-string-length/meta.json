@@ -1,0 +1,25 @@
+{
+  "title": "String Length",
+  "topic": "Strings",
+  "difficulty": "easy",
+  "description": "<p>Implement your own version of <code>strlen</code>:</p>\n<pre>int my_strlen(const char *s);</pre>\n<p>It must count characters up to (not including) the terminating <code>'\\0'</code>. Don't include <code>&lt;string.h&gt;</code>! <code>main</code> reads one line and prints its length.</p>\n<h4>Example</h4>\n<pre>Input:  C is fun\nOutput: 8</pre>",
+  "hint": "Every C string ends with the null character <code>'\\0'</code>. Walk the string with an index until you hit it.",
+  "tests": [
+    {
+      "stdin": "hello\n",
+      "expected": "5\n"
+    },
+    {
+      "stdin": "C is fun\n",
+      "expected": "8\n"
+    },
+    {
+      "stdin": "\n",
+      "expected": "0\n"
+    },
+    {
+      "stdin": "a\n",
+      "expected": "1\n"
+    }
+  ]
+}

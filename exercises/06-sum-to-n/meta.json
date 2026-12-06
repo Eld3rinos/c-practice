@@ -1,0 +1,25 @@
+{
+  "title": "Sum 1 to N",
+  "topic": "Loops",
+  "difficulty": "easy",
+  "description": "<p>Read a positive integer <code>n</code> (up to 100&nbsp;000) and print the sum <code>1 + 2 + ... + n</code>.</p>\n<h4>Example</h4>\n<pre>Input:  10\nOutput: 55</pre>\n<p>Careful: for large <code>n</code> the result does not fit in an <code>int</code>.</p>",
+  "hint": "Use a <code>long long</code> accumulator and print it with <code>%lld</code>.",
+  "tests": [
+    {
+      "stdin": "1\n",
+      "expected": "1\n"
+    },
+    {
+      "stdin": "10\n",
+      "expected": "55\n"
+    },
+    {
+      "stdin": "100\n",
+      "expected": "5050\n"
+    },
+    {
+      "stdin": "100000\n",
+      "expected": "5000050000\n"
+    }
+  ]
+}

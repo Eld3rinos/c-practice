@@ -1,0 +1,21 @@
+{
+  "title": "FizzBuzz",
+  "topic": "Loops",
+  "difficulty": "easy",
+  "description": "<p>Read an integer <code>n</code> and print the numbers from <code>1</code> to <code>n</code>, one per line, except:</p>\n<ul>\n<li>for multiples of 3 print <code>Fizz</code>,</li>\n<li>for multiples of 5 print <code>Buzz</code>,</li>\n<li>for multiples of both print <code>FizzBuzz</code>.</li>\n</ul>\n<h4>Example</h4>\n<pre>Input:  5\nOutput:\n1\n2\nFizz\n4\nBuzz</pre>",
+  "hint": "Check the \"both\" case (<code>i % 15 == 0</code>) first, otherwise it will never be reached.",
+  "tests": [
+    {
+      "stdin": "15\n",
+      "expected": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz\n"
+    },
+    {
+      "stdin": "5\n",
+      "expected": "1\n2\nFizz\n4\nBuzz\n"
+    },
+    {
+      "stdin": "1\n",
+      "expected": "1\n"
+    }
+  ]
+}

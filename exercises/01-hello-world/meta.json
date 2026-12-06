@@ -1,0 +1,13 @@
+{
+  "title": "Hello, World!",
+  "topic": "Basics",
+  "difficulty": "easy",
+  "description": "<p>Every C journey starts here. Write a program that prints exactly:</p>\n<pre>Hello, World!</pre>\n<p>followed by a newline.</p>",
+  "hint": "Use <code>printf</code> from <code>&lt;stdio.h&gt;</code>. Don't forget the <code>\\n</code> at the end.",
+  "tests": [
+    {
+      "stdin": "",
+      "expected": "Hello, World!\n"
+    }
+  ]
+}

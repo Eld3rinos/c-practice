@@ -1,0 +1,29 @@
+{
+  "title": "Word Count",
+  "topic": "Strings",
+  "difficulty": "medium",
+  "description": "<p>Read one line of text and print the number of words in it. A word is a maximal run of non-whitespace characters, so extra spaces (also at the start or end) must not create extra words.</p>\n<h4>Example</h4>\n<pre>Input:  \"   the quick   brown fox  \"\nOutput: 4</pre>\n<p>(The quotes are only there to show the spaces.)</p>",
+  "hint": "Track whether you are currently <em>inside</em> a word. Count a new word each time you go from whitespace to a non-whitespace character. <code>isspace()</code> is in <code>&lt;ctype.h&gt;</code>.",
+  "tests": [
+    {
+      "stdin": "the quick brown fox\n",
+      "expected": "4\n"
+    },
+    {
+      "stdin": "   the quick   brown fox  \n",
+      "expected": "4\n"
+    },
+    {
+      "stdin": "one\n",
+      "expected": "1\n"
+    },
+    {
+      "stdin": "\n",
+      "expected": "0\n"
+    },
+    {
+      "stdin": "     \n",
+      "expected": "0\n"
+    }
+  ]
+}

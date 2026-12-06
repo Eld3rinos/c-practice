@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C Practice: small exercises for learning C</title>
+  <meta name="description" content="Practice writing small C programs in your browser. Write code, run it, and check it against tests.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23283593'/><text x='16' y='23' font-family='monospace' font-size='20' font-weight='bold' fill='white' text-anchor='middle'>C</text></svg>">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+  <link rel="stylesheet" href="assets/style.css">
+
+  <script>
+    // Apply the saved theme before first paint to avoid a flash.
+    (function () {
+      var t = localStorage.getItem("cpractice.theme");
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/">
+      <span class="brand-logo">C</span>
+      <span class="brand-name">C Practice</span>
+    </a>
+    <nav class="topnav">
+      <a href="#/" data-nav="exercises">Exercises</a>
+      <a href="#/playground" data-nav="playground">Playground</a>
+    </nav>
+    <div class="topbar-right">
+      <label class="backend-select" title="Online compiler used to run your code">
+        <span>Compiler</span>
+        <select id="backend">
+          <option value="wandbox">Wandbox (GCC)</option>
+          <option value="godbolt">Compiler Explorer (GCC)</option>
+        </select>
+      </label>
+      <button id="theme-toggle" class="icon-btn" title="Toggle dark mode" aria-label="Toggle dark mode">◐</button>
+      <button id="sidebar-toggle" class="icon-btn sidebar-toggle" aria-label="Show exercise list">☰</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="progress">
+        <div class="progress-label"><span id="progress-text">0 / 0 solved</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+      <input id="search" class="search" type="search" placeholder="Filter exercises…" aria-label="Filter exercises">
+      <nav id="exercise-list" class="exercise-list"></nav>
+      <div class="sidebar-footer">
+        <button id="reset-progress" class="link-btn">Reset all progress</button>
+      </div>
+    </aside>
+
+    <main class="main" id="main">
+      <!-- Exercise view -->
+      <section id="view-exercise" class="view workspace" hidden>
+        <article class="problem">
+          <div class="problem-head">
+            <span class="badge" id="ex-topic"></span>
+            <span class="badge diff" id="ex-diff"></span>
+            <span class="solved-mark" id="ex-solved" hidden>✓ Solved</span>
+          </div>
+          <h1 id="ex-title"></h1>
+          <div class="problem-body" id="ex-description"></div>
+
+          <details class="reveal" id="hint-box">
+            <summary>💡 Hint</summary>
+            <div id="ex-hint"></div>
+          </details>
+          <details class="reveal" id="solution-box">
+            <summary>🔑 Show solution</summary>
+            <div class="solution-wrap">
+              <pre class="code" id="ex-solution"></pre>
+              <button class="btn small" id="load-solution">Load into editor</button>
+            </div>
+          </details>
+
+          <div class="problem-nav">
+            <button class="btn ghost" id="prev-ex">← Previous</button>
+            <button class="btn ghost" id="next-ex">Next →</button>
+          </div>
+        </article>
+
+        <div class="coder">
+          <div class="editor-bar">
+            <span class="file-name">main.c</span>
+            <div class="editor-actions">
+              <button class="btn ghost small" id="reset-code" title="Restore the starter code">Reset</button>
+              <button class="btn small" id="run-btn" title="Run with custom input (Ctrl+Enter)">▶ Run</button>
+              <button class="btn primary small" id="test-btn" title="Run all tests (Ctrl+Shift+Enter)">✔ Submit</button>
+            </div>
+          </div>
+          <div class="editor" id="editor-host"></div>
+
+          <div class="console">
+            <div class="tabs" role="tablist">
+              <button class="tab active" data-tab="tests" role="tab">Tests</button>
+              <button class="tab" data-tab="output" role="tab">Output</button>
+              <button class="tab" data-tab="input" role="tab">Custom input</button>
+            </div>
+            <div class="tab-panel" data-panel="tests" id="tests-panel">
+              <p class="muted">Press <kbd>Submit</kbd> to check your code against the tests.</p>
+            </div>
+            <div class="tab-panel" data-panel="output" id="output-panel" hidden>
+              <p class="muted">Press <kbd>Run</kbd> to compile and run your program.</p>
+            </div>
+            <div class="tab-panel" data-panel="input" hidden>
+              <label class="muted" for="custom-stdin">Standard input for <kbd>Run</kbd>:</label>
+              <textarea id="custom-stdin" class="stdin" spellcheck="false"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Playground view -->
+      <section id="view-playground" class="view workspace" hidden>
+        <article class="problem">
+          <h1>Playground</h1>
+          <div class="problem-body">
+            <p>A scratchpad for trying anything in C. Your code is saved in this browser automatically.</p>
+            <p>Type standard input in the box below the editor, then press <kbd>Run</kbd> (or <kbd>Ctrl</kbd>+<kbd>Enter</kbd>).</p>
+            <h4>Compiler settings</h4>
+            <p>GCC, <code>-std=c17 -Wall -Wextra</code>, linked with <code>-lm</code>. Programs run on a remote server with a time limit, so there is no interactive input: all of stdin is provided up front.</p>
+          </div>
+        </article>
+        <div class="coder">
+          <div class="editor-bar">
+            <span class="file-name">playground.c</span>
+            <div class="editor-actions">
+              <button class="btn ghost small" id="pg-reset">Reset</button>
+              <button class="btn primary small" id="pg-run">▶ Run</button>
+            </div>
+          </div>
+          <div class="editor" id="pg-editor-host"></div>
+          <div class="console">
+            <div class="split-console">
+              <div>
+                <div class="console-label">stdin</div>
+                <textarea id="pg-stdin" class="stdin" spellcheck="false" placeholder="Input for your program…"></textarea>
+              </div>
+              <div>
+                <div class="console-label">output</div>
+                <div id="pg-output" class="pg-output"><p class="muted">Nothing run yet.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Home view -->
+      <section id="view-home" class="view home" hidden>
+        <div class="hero">
+          <h1>Practice C, one small program at a time.</h1>
+          <p>Short exercises on the basics of C: loops, arrays, strings, pointers, structs and memory. Write your solution in the browser, run it, and check it against tests. Your code and progress stay in this browser.</p>
+          <div class="hero-actions">
+            <a class="btn primary" id="start-btn" href="#/">Start practicing</a>
+            <a class="btn ghost" href="#/playground">Open the playground</a>
+          </div>
+        </div>
+        <div id="topic-grid" class="topic-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/clike/clike.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
+  <script src="assets/exercises.js"></script>
+  <script src="assets/runner.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

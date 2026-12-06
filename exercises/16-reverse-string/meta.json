@@ -1,0 +1,25 @@
+{
+  "title": "Reverse a String",
+  "topic": "Strings",
+  "difficulty": "medium",
+  "description": "<p>Read one line of text (at most 255 characters) and print it reversed.</p>\n<h4>Example</h4>\n<pre>Input:  hello world\nOutput: dlrow olleh</pre>",
+  "hint": "Read with <code>fgets</code>, strip the trailing <code>'\\n'</code>, then swap characters from both ends moving toward the middle (or just print from the back).",
+  "tests": [
+    {
+      "stdin": "hello\n",
+      "expected": "olleh\n"
+    },
+    {
+      "stdin": "hello world\n",
+      "expected": "dlrow olleh\n"
+    },
+    {
+      "stdin": "a\n",
+      "expected": "a\n"
+    },
+    {
+      "stdin": "C programming!\n",
+      "expected": "!gnimmargorp C\n"
+    }
+  ]
+}

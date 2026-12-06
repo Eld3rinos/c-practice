@@ -1,0 +1,37 @@
+{
+  "title": "Prime Check",
+  "topic": "Functions",
+  "difficulty": "medium",
+  "description": "<p>Implement the function</p>\n<pre>int is_prime(int n);</pre>\n<p>that returns <code>1</code> if <code>n</code> is a prime number and <code>0</code> otherwise. <code>main</code> is already written for you: it reads <code>n</code> and prints <code>prime</code> or <code>not prime</code>.</p>\n<p>Numbers smaller than 2 are not prime.</p>",
+  "hint": "You only need to try divisors <code>d</code> while <code>d * d &lt;= n</code>.",
+  "tests": [
+    {
+      "stdin": "2\n",
+      "expected": "prime\n"
+    },
+    {
+      "stdin": "1\n",
+      "expected": "not prime\n"
+    },
+    {
+      "stdin": "0\n",
+      "expected": "not prime\n"
+    },
+    {
+      "stdin": "17\n",
+      "expected": "prime\n"
+    },
+    {
+      "stdin": "100\n",
+      "expected": "not prime\n"
+    },
+    {
+      "stdin": "7919\n",
+      "expected": "prime\n"
+    },
+    {
+      "stdin": "7917\n",
+      "expected": "not prime\n"
+    }
+  ]
+}

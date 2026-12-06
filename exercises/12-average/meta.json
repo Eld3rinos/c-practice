@@ -1,0 +1,25 @@
+{
+  "title": "Average",
+  "topic": "Arrays",
+  "difficulty": "easy",
+  "description": "<p>Read <code>n</code> (<code>1 &le; n &le; 100</code>) followed by <code>n</code> integers. Print their average with exactly two decimal places.</p>\n<h4>Example</h4>\n<pre>Input:  3\n        1 2 4\nOutput: 2.33</pre>",
+  "hint": "Integer division truncates: <code>7 / 3</code> is <code>2</code>. Convert to <code>double</code> before dividing and print with <code>%.2f</code>.",
+  "tests": [
+    {
+      "stdin": "3\n1 2 4\n",
+      "expected": "2.33\n"
+    },
+    {
+      "stdin": "1\n5\n",
+      "expected": "5.00\n"
+    },
+    {
+      "stdin": "4\n-2 2 -4 4\n",
+      "expected": "0.00\n"
+    },
+    {
+      "stdin": "2\n1 2\n",
+      "expected": "1.50\n"
+    }
+  ]
+}

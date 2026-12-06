@@ -1,0 +1,21 @@
+{
+  "title": "Top Student",
+  "topic": "Structs",
+  "difficulty": "medium",
+  "description": "<p>The input starts with <code>n</code> (<code>1 &le; n &le; 50</code>). Each of the next <code>n</code> lines contains a student's name (one word, at most 31 characters) and an integer score.</p>\n<p>Store them in an array of structs and print the name and score of the student with the highest score. If several students share the top score, print the one that appears first.</p>\n<h4>Example</h4>\n<pre>Input:\n3\nAlice 82\nBob 95\nCarol 90\nOutput: Bob 95</pre>",
+  "hint": "Define <code>struct Student { char name[32]; int score; };</code>. Read with <code>scanf(\"%31s %d\", s[i].name, &amp;s[i].score)</code>. Note that <code>name</code> needs no <code>&amp;</code>: an array already decays to a pointer.",
+  "tests": [
+    {
+      "stdin": "3\nAlice 82\nBob 95\nCarol 90\n",
+      "expected": "Bob 95\n"
+    },
+    {
+      "stdin": "1\nZed 0\n",
+      "expected": "Zed 0\n"
+    },
+    {
+      "stdin": "4\nAnn 70\nBen 88\nCid 88\nDee 60\n",
+      "expected": "Ben 88\n"
+    }
+  ]
+}

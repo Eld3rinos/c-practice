@@ -1,0 +1,21 @@
+{
+  "title": "Swap with Pointers",
+  "topic": "Pointers",
+  "difficulty": "easy",
+  "description": "<p>Implement</p>\n<pre>void swap(int *a, int *b);</pre>\n<p>which exchanges the values of the two integers that <code>a</code> and <code>b</code> point to. <code>main</code> reads two numbers, calls <code>swap</code>, and prints them.</p>\n<h4>Example</h4>\n<pre>Input:  3 8\nOutput: 8 3</pre>",
+  "hint": "<code>*a</code> is the integer that <code>a</code> points to. Save <code>*a</code> in a temporary variable before overwriting it.",
+  "tests": [
+    {
+      "stdin": "3 8\n",
+      "expected": "8 3\n"
+    },
+    {
+      "stdin": "-1 1\n",
+      "expected": "1 -1\n"
+    },
+    {
+      "stdin": "5 5\n",
+      "expected": "5 5\n"
+    }
+  ]
+}

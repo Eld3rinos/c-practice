@@ -1,0 +1,25 @@
+{
+  "title": "Bubble Sort",
+  "topic": "Arrays",
+  "difficulty": "medium",
+  "description": "<p>Implement</p>\n<pre>void sort(int arr[], int n);</pre>\n<p>which sorts the array in ascending order <em>in place</em> (don't use <code>qsort</code>!). <code>main</code> reads <code>n</code> and the numbers, calls your function and prints the result.</p>\n<h4>Example</h4>\n<pre>Input:  5\n        5 1 4 2 8\nOutput: 1 2 4 5 8</pre>",
+  "hint": "Bubble sort: repeatedly walk the array and swap neighbours that are out of order. After pass <code>i</code>, the last <code>i</code> elements are already in place.",
+  "tests": [
+    {
+      "stdin": "5\n5 1 4 2 8\n",
+      "expected": "1 2 4 5 8\n"
+    },
+    {
+      "stdin": "1\n3\n",
+      "expected": "3\n"
+    },
+    {
+      "stdin": "6\n3 -1 3 0 -1 2\n",
+      "expected": "-1 -1 0 2 3 3\n"
+    },
+    {
+      "stdin": "4\n1 2 3 4\n",
+      "expected": "1 2 3 4\n"
+    }
+  ]
+}

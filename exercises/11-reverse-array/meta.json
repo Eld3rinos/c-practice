@@ -1,0 +1,21 @@
+{
+  "title": "Reverse an Array",
+  "topic": "Arrays",
+  "difficulty": "easy",
+  "description": "<p>The first number of the input is <code>n</code> (<code>1 &le; n &le; 100</code>), followed by <code>n</code> integers. Print them in reverse order, separated by single spaces.</p>\n<h4>Example</h4>\n<pre>Input:  5\n        1 2 3 4 5\nOutput: 5 4 3 2 1</pre>",
+  "hint": "Store the numbers in <code>int arr[100];</code>, then loop from <code>n - 1</code> down to <code>0</code>.",
+  "tests": [
+    {
+      "stdin": "5\n1 2 3 4 5\n",
+      "expected": "5 4 3 2 1\n"
+    },
+    {
+      "stdin": "1\n42\n",
+      "expected": "42\n"
+    },
+    {
+      "stdin": "4\n-1 0 7 -3\n",
+      "expected": "-3 7 0 -1\n"
+    }
+  ]
+}

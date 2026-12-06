@@ -1,0 +1,25 @@
+{
+  "title": "Sum of Two Numbers",
+  "topic": "Basics",
+  "difficulty": "easy",
+  "description": "<p>Read two integers <code>a</code> and <code>b</code> from standard input and print their sum.</p>\n<h4>Example</h4>\n<pre>Input:  2 3\nOutput: 5</pre>",
+  "hint": "<code>scanf(\"%d %d\", &amp;a, &amp;b);</code> reads two integers. The <code>&amp;</code> passes the variable's address so <code>scanf</code> can write into it.",
+  "tests": [
+    {
+      "stdin": "2 3\n",
+      "expected": "5\n"
+    },
+    {
+      "stdin": "-7 10\n",
+      "expected": "3\n"
+    },
+    {
+      "stdin": "0 0\n",
+      "expected": "0\n"
+    },
+    {
+      "stdin": "1000000 2000000\n",
+      "expected": "3000000\n"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Even or Odd",
+  "topic": "Conditionals",
+  "difficulty": "easy",
+  "description": "<p>Read an integer <code>n</code>. Print <code>even</code> if it is even, otherwise print <code>odd</code>.</p>\n<h4>Example</h4>\n<pre>Input:  7\nOutput: odd</pre>\n<p>Watch out: <code>n</code> can be negative.</p>",
+  "hint": "The remainder operator <code>%</code> helps. In C, <code>-3 % 2</code> is <code>-1</code>, not <code>1</code>, so compare against <code>0</code>.",
+  "tests": [
+    {
+      "stdin": "4\n",
+      "expected": "even\n"
+    },
+    {
+      "stdin": "7\n",
+      "expected": "odd\n"
+    },
+    {
+      "stdin": "0\n",
+      "expected": "even\n"
+    },
+    {
+      "stdin": "-3\n",
+      "expected": "odd\n"
+    }
+  ]
+}

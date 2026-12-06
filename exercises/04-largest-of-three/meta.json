@@ -1,0 +1,25 @@
+{
+  "title": "Largest of Three",
+  "topic": "Conditionals",
+  "difficulty": "easy",
+  "description": "<p>Read three integers and print the largest one.</p>\n<h4>Example</h4>\n<pre>Input:  4 9 2\nOutput: 9</pre>",
+  "hint": "Start with <code>max = a</code>, then update it if <code>b</code> or <code>c</code> is bigger.",
+  "tests": [
+    {
+      "stdin": "4 9 2\n",
+      "expected": "9\n"
+    },
+    {
+      "stdin": "-1 -5 -3\n",
+      "expected": "-1\n"
+    },
+    {
+      "stdin": "7 7 7\n",
+      "expected": "7\n"
+    },
+    {
+      "stdin": "1 2 3\n",
+      "expected": "3\n"
+    }
+  ]
+}

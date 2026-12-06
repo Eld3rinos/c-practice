@@ -1,0 +1,25 @@
+{
+  "title": "Count Vowels",
+  "topic": "Strings",
+  "difficulty": "easy",
+  "description": "<p>Read one line of text and print how many vowels (<code>a e i o u</code>, upper or lower case) it contains.</p>\n<h4>Example</h4>\n<pre>Input:  Hello World\nOutput: 3</pre>",
+  "hint": "<code>tolower()</code> from <code>&lt;ctype.h&gt;</code> lets you check only the lowercase vowels. <code>strchr(\"aeiou\", c)</code> is a neat trick too.",
+  "tests": [
+    {
+      "stdin": "Hello World\n",
+      "expected": "3\n"
+    },
+    {
+      "stdin": "AEIOU aeiou\n",
+      "expected": "10\n"
+    },
+    {
+      "stdin": "rhythm\n",
+      "expected": "0\n"
+    },
+    {
+      "stdin": "Programming in C\n",
+      "expected": "4\n"
+    }
+  ]
+}

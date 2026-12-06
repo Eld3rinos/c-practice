@@ -1,0 +1,29 @@
+{
+  "title": "Palindrome",
+  "topic": "Strings",
+  "difficulty": "medium",
+  "description": "<p>Read a single word (no spaces, at most 100 characters). Print <code>yes</code> if it reads the same forwards and backwards, otherwise <code>no</code>. The comparison is case-sensitive.</p>\n<h4>Example</h4>\n<pre>Input:  racecar\nOutput: yes</pre>",
+  "hint": "Compare <code>s[i]</code> with <code>s[len - 1 - i]</code> for every <code>i</code> in the first half.",
+  "tests": [
+    {
+      "stdin": "racecar\n",
+      "expected": "yes\n"
+    },
+    {
+      "stdin": "hello\n",
+      "expected": "no\n"
+    },
+    {
+      "stdin": "a\n",
+      "expected": "yes\n"
+    },
+    {
+      "stdin": "abba\n",
+      "expected": "yes\n"
+    },
+    {
+      "stdin": "Abba\n",
+      "expected": "no\n"
+    }
+  ]
+}

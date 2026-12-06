@@ -1,0 +1,25 @@
+{
+  "title": "Factorial",
+  "topic": "Loops",
+  "difficulty": "easy",
+  "description": "<p>Read an integer <code>n</code> (<code>0 &le; n &le; 20</code>) and print <code>n!</code>.</p>\n<p>Remember that <code>0! = 1</code>.</p>\n<h4>Example</h4>\n<pre>Input:  5\nOutput: 120</pre>",
+  "hint": "<code>20!</code> is about 2.4&times;10<sup>18</sup>. An <code>unsigned long long</code> (print with <code>%llu</code>) is big enough.",
+  "tests": [
+    {
+      "stdin": "0\n",
+      "expected": "1\n"
+    },
+    {
+      "stdin": "5\n",
+      "expected": "120\n"
+    },
+    {
+      "stdin": "10\n",
+      "expected": "3628800\n"
+    },
+    {
+      "stdin": "20\n",
+      "expected": "2432902008176640000\n"
+    }
+  ]
+}

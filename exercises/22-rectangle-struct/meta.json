@@ -1,0 +1,21 @@
+{
+  "title": "Rectangle Struct",
+  "topic": "Structs",
+  "difficulty": "easy",
+  "description": "<p>Given the struct</p>\n<pre>struct Rect {\n    int width;\n    int height;\n};</pre>\n<p>implement <code>int area(struct Rect r)</code> and <code>int perimeter(struct Rect r)</code>. <code>main</code> reads the width and height and prints both values.</p>\n<h4>Example</h4>\n<pre>Input:  3 4\nOutput:\nArea: 12\nPerimeter: 14</pre>",
+  "hint": "Access struct members with the dot operator: <code>r.width</code>.",
+  "tests": [
+    {
+      "stdin": "3 4\n",
+      "expected": "Area: 12\nPerimeter: 14\n"
+    },
+    {
+      "stdin": "1 1\n",
+      "expected": "Area: 1\nPerimeter: 4\n"
+    },
+    {
+      "stdin": "10 2\n",
+      "expected": "Area: 20\nPerimeter: 24\n"
+    }
+  ]
+}

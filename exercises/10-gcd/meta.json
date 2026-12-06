@@ -1,0 +1,29 @@
+{
+  "title": "Greatest Common Divisor",
+  "topic": "Functions",
+  "difficulty": "medium",
+  "description": "<p>Implement a <strong>recursive</strong> function</p>\n<pre>int gcd(int a, int b);</pre>\n<p>that returns the greatest common divisor of two non-negative integers (not both zero), using Euclid's algorithm. <code>main</code> reads <code>a</code> and <code>b</code> and prints the result.</p>\n<h4>Example</h4>\n<pre>Input:  12 18\nOutput: 6</pre>",
+  "hint": "Euclid: <code>gcd(a, 0) = a</code>, and <code>gcd(a, b) = gcd(b, a % b)</code>.",
+  "tests": [
+    {
+      "stdin": "12 18\n",
+      "expected": "6\n"
+    },
+    {
+      "stdin": "17 5\n",
+      "expected": "1\n"
+    },
+    {
+      "stdin": "100 75\n",
+      "expected": "25\n"
+    },
+    {
+      "stdin": "0 9\n",
+      "expected": "9\n"
+    },
+    {
+      "stdin": "9 0\n",
+      "expected": "9\n"
+    }
+  ]
+}
